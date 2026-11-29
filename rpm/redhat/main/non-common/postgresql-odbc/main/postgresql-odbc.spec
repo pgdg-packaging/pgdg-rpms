@@ -2,12 +2,12 @@
 
 %global pgodbcmajver 18
 %global pgodbcmidver 00
-%global pgodbcminver 0007
+%global pgodbcminver 0008
 
 Name:		postgresql%{pgmajorversion}-odbc
 Summary:	PostgreSQL ODBC driver
 Version:	%{pgodbcmajver}.%{pgodbcmidver}.%{pgodbcminver}
-Release:	2PGDG%{?dist}
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -108,12 +108,13 @@ popd
 # point to the test server. server_version makes the suite compare with the
 # expected outputs of that PostgreSQL major version in expected/vNN first,
 # where it has them (e.g. v19, where standard_conforming_strings can no
-# longer be turned off).
+# longer be turned off). CFLAGS_ADD is for the threads tests: the test
+# Makefile does not link with libpthread, which RHEL 8's glibc needs.
 export LC_ALL=C.UTF-8
 %pgdg_check_init
 pgdg_check_start main
 cd test
-pgdg_installcheck server_version=%{pgmajorversion}
+pgdg_installcheck server_version=%{pgmajorversion} CFLAGS_ADD=-pthread
 %endif
 
 %post -p /sbin/ldconfig
@@ -128,6 +129,13 @@ pgdg_installcheck server_version=%{pgmajorversion}
 %license license.txt
 
 %changelog
+* Sun Nov 29 2026 Devrim Gündüz <devrim@gunduz.org> - 18.00.0008-1PGDG
+- Update to 18.00.0008 per changes described at:
+  https://github.com/postgresql-interfaces/psqlodbc/blob/REL-18_00_0008/Changelog.md
+  This release fixes CVE-2026-138404, CVE-2026-138405 and CVE-2026-138406.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/764
+- Build the regression tests with -pthread in %%check, needed on RHEL 8.
+
 * Thu Nov 26 2026 Devrim Gündüz <devrim@gunduz.org> - 18.00.0007-2PGDG
 - Add %%check, running the upstream regression tests with the %%check
   helpers from pgdg-srpm-macros 2.0.0. It is disabled by default; enable
