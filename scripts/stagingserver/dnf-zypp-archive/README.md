@@ -8,7 +8,7 @@ These scripts sync PostgreSQL YUM repository packages from a local mirror direct
 |------|---------|
 | `aws_sync_config.sh` | Shared configuration: valid values and the `is_valid()` helper. Sourced by all other scripts. |
 | `aws_sync.sh` | Low-level sync script. Syncs one OS/version combination across one or all architectures. |
-| `aws_sync_archive.sh` | High-level wrapper. Iterates over OS versions and PG versions, calling `aws_sync.sh` for each combination. |
+| `aws_sync_archive.sh` | High-level wrapper. Iterates over OS names, OS versions and PG versions, calling `aws_sync.sh` for each combination. |
 | `aws_sync_archive_completion.sh` | Bash tab-completion for `aws_sync_archive.sh`. |
 
 All scripts must live in the **same directory** — they resolve each other's paths via `BASH_SOURCE[0]`.
@@ -22,8 +22,8 @@ Defines all valid values used for validation across the suite. Edit this file wh
 ```bash
 VALID_ARCH=("aarch64" "ppc64le" "x86_64")
 VALID_PG_VERSIONS=(13 14 15 16 17 18)
-VALID_REDHAT_OS_VERSIONS=(7 8.10 9.6 9.7 10.0 10.1)
-VALID_FEDORA_OS_VERSIONS=(41 42 43)
+VALID_REDHAT_OS_VERSIONS=(7 8.10 9.6 9.7 9.8 9.9 10.0 10.1 10.2 10.3)
+VALID_FEDORA_OS_VERSIONS=(41 42 43 44 45)
 VALID_SLES_OS_VERSIONS=(12.5 15.6 15.7 16.0)
 VALID_OPENSUSE_OS_VERSIONS=(16.0)
 VALID_AMZN_OS_VERSIONS=(2023)
@@ -162,37 +162,42 @@ aws_sync.sh --os amzn --ver 2023 --pg 16
 
 ## `aws_sync_archive.sh` — Bulk Sync Wrapper
 
-A higher-level script that drives `aws_sync.sh` across multiple OS versions and PG versions in one invocation. Each dimension (`--os-version`, `--pg-version`, `--arch`) is optional; omitting one causes that dimension to expand to all valid values.
+A higher-level script that drives `aws_sync.sh` across multiple OS names, OS versions and PG versions in one invocation. Each dimension (`--os-name`, `--os-version`, `--pg-version`, `--arch`) is optional; omitting one causes that dimension to expand to all valid values.
 
-Arch expansion is delegated entirely to `aws_sync.sh`, so `aws_sync_archive.sh` only loops over OS versions and PG versions.
+Arch expansion is delegated entirely to `aws_sync.sh`, so `aws_sync_archive.sh` only loops over OS names, OS versions and PG versions.
 
 For each OS version, it first syncs the **common repo** (and the extras repo, with `--extras=1`) once, since they are not PG specific, and then each PG version repo. With `--non-free`, only the non-free repos are synced.
 
 ### Usage
 
 ```
-aws_sync_archive.sh --os-name <fedora|redhat> [--arch <arch>] [--os-version <ver>] [--pg-version <pg>] [options]
+aws_sync_archive.sh [--os-name <os>] [--arch <arch>] [--os-version <ver>] [--pg-version <pg>] [options]
 ```
 
 ### Parameters
 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
-| `--os-name` | Yes | `redhat`, `fedora`, `sles`, `opensuse`, or `amzn` |
+| `--os-name` | No | `redhat`, `fedora`, `sles`, `opensuse`, or `amzn`. If omitted, all of them are synced; with `--os-version`, only the ones which have that version. |
 | `--arch` | No | Pin to one architecture. If omitted, all architectures are synced (via `aws_sync.sh`). |
 | `--os-version` | No | Pin to one OS version. If omitted, all valid versions for the OS are used. |
 | `--pg-version` | No | Pin to one PG major version. If omitted, all versions in `VALID_PG_VERSIONS` are used. |
 | `--extras=1` | No | Also sync the extras repo, once per OS version. |
-| `--non-free` | No | Pass through to `aws_sync.sh`; sync non-free repos for all PG versions (redhat only). Rejected with an error if `--os-name` is not `redhat`. |
+| `--non-free` | No | Pass through to `aws_sync.sh`; sync non-free repos for all PG versions (redhat only). Rejected with an error if `--os-name` is something other than `redhat`. |
 | `--delete-testing` | No | Passed through to `aws_sync.sh`; remove the matching local testing repos after a sync. Off by default. |
 | `--dry-run` | No | Passed through to `aws_sync.sh`. |
 | `--debug` | No | Passed through to `aws_sync.sh`. |
 
-When either `--os-version` or `--pg-version` is omitted the script will prompt for confirmation before proceeding, since this can result in a large number of sync operations.
+When either `--os-version` or `--pg-version` is omitted, or when more than one OS is going to be synced, the script will prompt for confirmation before proceeding, since this can result in a large number of sync operations.
 
 Failed invocations of `aws_sync.sh` are logged to `aws_sync_archive_failures.log` in the same directory as the scripts rather than aborting the entire run, so a single failure doesn't prevent other combinations from syncing.
 
 ### Examples
+
+Sync the common repos and all PG versions for all OSes, all architectures (will prompt for confirmation):
+```bash
+aws_sync_archive.sh
+```
 
 Sync all PG versions for all RHEL OS versions, all architectures (will prompt for confirmation):
 ```bash
@@ -276,8 +281,8 @@ cp aws_sync_archive_completion.sh /etc/bash_completion.d/
 Edit **only** `aws_sync_config.sh`. All scripts and tab-completion pick up the change automatically.
 
 ```bash
-# Example: add RHEL 10.2, PG 19, SLES 15.8, and openSUSE Leap 16.1
-VALID_REDHAT_OS_VERSIONS=(7 8.10 9.6 9.7 10.0 10.1 10.2)
+# Example: add RHEL 10.4, PG 19, SLES 15.8, and openSUSE Leap 16.1
+VALID_REDHAT_OS_VERSIONS=(7 8.10 9.6 9.7 9.8 9.9 10.0 10.1 10.2 10.3 10.4)
 VALID_PG_VERSIONS=(13 14 15 16 17 18 19)
 VALID_SLES_OS_VERSIONS=(12.5 15.6 15.7 15.8 16.0)
 VALID_OPENSUSE_OS_VERSIONS=(16.0 16.1)

@@ -18,12 +18,11 @@ delete_testing=0
 
 usage() {
   cat <<EOF
-Usage: $0 --os-name <fedora|redhat> [--arch <arch>] [--os-version <ver>] [--pg-version <pg>] [--delete-testing] [--dry-run] [--debug]
-
-Required:
-  --os-name        fedora, redhat, sles, opensuse, or amzn
+Usage: $0 [--os-name <os>] [--arch <arch>] [--os-version <ver>] [--pg-version <pg>] [--delete-testing] [--dry-run] [--debug]
 
 Optional:
+  --os-name        fedora, redhat, sles, opensuse, or amzn (if omitted, runs
+                   for all)
   --arch           aarch64, ppc64le, x86_64 (default: all)
   --os-version     OS version (if omitted, runs for all valid versions)
   --pg-version     PostgreSQL version (if omitted, runs for all)
@@ -56,39 +55,44 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-# Validate OS_NAME
-if [[ -z "$OS_NAME" ]]; then
-  echo "--os-name is required."
-  usage
-fi
-
-if [[ "$OS_NAME" != "fedora" && "$OS_NAME" != "redhat" && "$OS_NAME" != "sles" && "$OS_NAME" != "opensuse" && "$OS_NAME" != "amzn" ]]; then
+# Validate OS_NAME if provided
+if [[ -n "$OS_NAME" ]] && ! is_valid "$OS_NAME" "${VALID_OS[@]}"; then
   echo "Invalid OS name: $OS_NAME"
+  echo "Valid OS names: ${VALID_OS[*]}"
   exit 1
 fi
 
-# Set OS-specific variables
-if [[ "$OS_NAME" == "redhat" ]]; then
-  osdistro="redhat"
-  os="rhel"
-  VALID_OS_VERSIONS=("${VALID_REDHAT_OS_VERSIONS[@]}")
-elif [[ "$OS_NAME" == "sles" ]]; then
-  osdistro="suse"
-  os="sles"
-  VALID_OS_VERSIONS=("${VALID_SLES_OS_VERSIONS[@]}")
-elif [[ "$OS_NAME" == "opensuse" ]]; then
-  osdistro="opensuse"
-  os="opensuse"
-  VALID_OS_VERSIONS=("${VALID_OPENSUSE_OS_VERSIONS[@]}")
-elif [[ "$OS_NAME" == "amzn" ]]; then
-  osdistro="amzn"
-  os="amzn"
-  VALID_OS_VERSIONS=("${VALID_AMZN_OS_VERSIONS[@]}")
-else
-  osdistro="fedora"
-  os="fedora"
-  VALID_OS_VERSIONS=("${VALID_FEDORA_OS_VERSIONS[@]}")
-fi
+# Set OS-specific variables: os (the name that aws_sync.sh expects) and
+# VALID_OS_VERSIONS
+# Usage: set_os_vars <os name>
+set_os_vars() {
+  case "$1" in
+    redhat)
+      os="rhel"
+      VALID_OS_VERSIONS=("${VALID_REDHAT_OS_VERSIONS[@]}")
+      ;;
+    fedora)
+      os="fedora"
+      VALID_OS_VERSIONS=("${VALID_FEDORA_OS_VERSIONS[@]}")
+      ;;
+    sles)
+      os="sles"
+      VALID_OS_VERSIONS=("${VALID_SLES_OS_VERSIONS[@]}")
+      ;;
+    opensuse)
+      os="opensuse"
+      VALID_OS_VERSIONS=("${VALID_OPENSUSE_OS_VERSIONS[@]}")
+      ;;
+    amzn)
+      os="amzn"
+      VALID_OS_VERSIONS=("${VALID_AMZN_OS_VERSIONS[@]}")
+      ;;
+    *)
+      echo "Unsupported OS name: $1"
+      exit 1
+      ;;
+  esac
+}
 
 # Validate arch if provided
 if [[ -n "$ARCH" ]] && ! is_valid "$ARCH" "${VALID_ARCH[@]}"; then
@@ -105,7 +109,7 @@ if [[ -n "$PG_VERSION" ]] && ! is_valid "$PG_VERSION" "${VALID_PG_VERSIONS[@]}";
 fi
 
 # Validate non-free is only used with redhat
-if [[ $non_free -eq 1 && "$OS_NAME" != "redhat" ]]; then
+if [[ $non_free -eq 1 && -n "$OS_NAME" && "$OS_NAME" != "redhat" ]]; then
   echo "--non-free is only supported with --os-name redhat."
   exit 1
 fi
@@ -116,9 +120,28 @@ if [[ $non_free -eq 1 && -n "$extras" ]]; then
   exit 1
 fi
 
+# Build the list of OS names: all of them, unless --os-name is given. The
+# non-free repos exist only for redhat. If only --os-version is given, use
+# the OS names which have that version.
+os_names=("$OS_NAME")
+if [[ -z "$OS_NAME" ]]; then
+  os_names=()
+  for name in "${VALID_OS[@]}"; do
+    [[ $non_free -eq 1 && "$name" != "redhat" ]] && continue
+    set_os_vars "$name"
+    if [[ -z "$OS_VERSION" ]] || is_valid "$OS_VERSION" "${VALID_OS_VERSIONS[@]}"; then
+      os_names+=("$name")
+    fi
+  done
+  if [[ ${#os_names[@]} -eq 0 ]]; then
+    echo "Invalid os-version: $OS_VERSION"
+    exit 1
+  fi
+fi
+
 # Confirm before looping over multiple combinations
-if [[ -z "$PG_VERSION" || -z "$OS_VERSION" ]]; then
-  echo "You're about to run sync for multiple combinations."
+if [[ -z "$PG_VERSION" || -z "$OS_VERSION" || ${#os_names[@]} -gt 1 ]]; then
+  echo "You're about to run sync for multiple combinations (${os_names[*]})."
   echo -n "Are you sure? [Y/n]: "
   read -r ans
   [[ "$ans" != "Y" ]] && echo "Aborted." && exit 1
@@ -127,9 +150,6 @@ fi
 # Build combinations (use all valid values when a dimension is unspecified)
 pg_versions=("${PG_VERSION:-}")
 [[ -z "$PG_VERSION" ]] && pg_versions=("${VALID_PG_VERSIONS[@]}")
-
-os_versions=("$OS_VERSION")
-[[ -z "$OS_VERSION" ]] && os_versions=("${VALID_OS_VERSIONS[@]}")
 
 # Run one aws_sync.sh invocation, logging failures instead of aborting.
 # Usage: run_sync <extra aws_sync.sh args>...
@@ -147,24 +167,31 @@ run_sync() {
 }
 
 # Run syncs — arch is handled inside aws_sync.sh when --arch is omitted.
-for osv in "${os_versions[@]}"; do
-  if [[ $non_free -eq 1 ]]; then
+for name in "${os_names[@]}"; do
+  set_os_vars "$name"
+
+  os_versions=("$OS_VERSION")
+  [[ -z "$OS_VERSION" ]] && os_versions=("${VALID_OS_VERSIONS[@]}")
+
+  for osv in "${os_versions[@]}"; do
+    if [[ $non_free -eq 1 ]]; then
+      for pg in "${pg_versions[@]}"; do
+        run_sync --pg "$pg" --non-free
+      done
+      continue
+    fi
+
+    # The common and extras repos are not PG specific: sync them once per
+    # OS version. aws_sync.sh syncs the common repo when --pg is omitted.
+    if [[ -n "$extras" ]]; then
+      run_sync "--extras=$extras"
+    else
+      run_sync
+    fi
+
     for pg in "${pg_versions[@]}"; do
-      run_sync --pg "$pg" --non-free
+      run_sync --pg "$pg"
     done
-    continue
-  fi
-
-  # The common and extras repos are not PG specific: sync them once per
-  # OS version. aws_sync.sh syncs the common repo when --pg is omitted.
-  if [[ -n "$extras" ]]; then
-    run_sync "--extras=$extras"
-  else
-    run_sync
-  fi
-
-  for pg in "${pg_versions[@]}"; do
-    run_sync --pg "$pg"
   done
 done
 
