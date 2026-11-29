@@ -1,6 +1,6 @@
 Summary:	a unix pager optimized for psql
 Name:		pspg
-Version:	5.9.1
+Version:	5.9.2
 Release:	42PGDG%{?dist}
 License:	BSD
 URL:		https://github.com/okbob/%{name}
@@ -36,6 +36,10 @@ CFLAGS="%{optflags} -I/usr/include/ncurses/"
 %{_bindir}/*
 
 %changelog
+* Sun Nov 29 2026 Devrim Gündüz <devrim@gunduz.org> - 5.9.2-42PGDG
+- Update to 5.9.2 per changes described at:
+  https://github.com/okbob/pspg/releases/tag/5.9.2
+
 * Mon Nov 2 2026 Devrim Gündüz <devrim@gunduz.org> - 5.9.1-42PGDG
 - Update to 5.9.1 per changes described at:
   https://github.com/okbob/pspg/releases/tag/5.9.1
