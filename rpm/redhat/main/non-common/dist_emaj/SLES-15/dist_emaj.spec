@@ -1,0 +1,1 @@
+../main/dist_emaj.spec
