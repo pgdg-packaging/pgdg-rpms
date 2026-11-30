@@ -16,8 +16,8 @@
 %endif
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	5.5.1
-Release:	2PGDG%{?dist}
+Version:	5.5.2
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -76,6 +76,11 @@ Requires(preun):	systemd
 Requires(postun):	systemd
 
 BuildRequires:	postgresql%{pgmajorversion} postgresql%{pgmajorversion}-devel
+# The static libraries (libpgcommon, libpgport) are in the -static subpackage
+# as of PostgreSQL 19:
+%if %{pgmajorversion} >= 19
+BuildRequires:	postgresql%{pgmajorversion}-static
+%endif
 BuildRequires:	libxslt-devel pam-devel readline-devel
 BuildRequires:	libicu-devel
 Requires:	postgresql%{pgmajorversion}-server
@@ -228,6 +233,15 @@ fi
 %endif
 
 %changelog
+* Mon Nov 30 2026 Devrim Gunduz <devrim@gunduz.org> - 5.5.2-1PGDG
+- Update to 5.5.2 per changes described at
+  https://github.com/EnterpriseDB/repmgr/releases/tag/v5.5.2 . It properly
+  escapes the values used in the commands that are executed over SSH, and
+  the values read from the configuration file (security fix). Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/773
+- BuildRequire postgresql-static on PostgreSQL 19 and above, as repmgrd links
+  to libpgcommon and libpgport.
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 5.5.1-2PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is

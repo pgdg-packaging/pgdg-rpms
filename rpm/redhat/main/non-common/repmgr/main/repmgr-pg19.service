@@ -1,0 +1,45 @@
+# It's not recommended to modify this file in-place, because it will be
+# overwritten during package upgrades.  If you want to customize, the
+# best way is to create a file "/etc/systemd/system/repmgr-19.service",
+# containing
+#	.include /lib/systemd/system/repmgr-19.service
+#	...make your changes here...
+# For more info about custom unit files, see
+# http://fedoraproject.org/wiki/Systemd#How_do_I_customize_a_unit_file.2F_add_a_custom_unit_file.3F
+
+[Unit]
+Description=A replication manager, and failover management tool for PostgreSQL
+After=syslog.target
+After=network.target
+After=postgresql-19.service
+StartLimitIntervalSec=120
+StartLimitBurst=10
+
+[Service]
+Type=forking
+
+User=postgres
+Group=postgres
+
+# PID file
+PIDFile=/run/repmgr/repmgrd-19.pid
+
+# Location of repmgr conf file:
+Environment=REPMGRDCONF=/etc/repmgr/19/repmgr.conf
+Environment=PIDFILE=/run/repmgr/repmgrd-19.pid
+
+# Where to send early-startup messages from the server 
+# This is normally controlled by the global default set by systemd
+# StandardOutput=syslog
+ExecStart=/usr/pgsql-19/bin/repmgrd -f ${REPMGRDCONF} -p ${PIDFILE} -d --verbose 
+ExecStop=/usr/bin/kill -TERM $MAINPID
+ExecReload=/usr/bin/kill -HUP $MAINPID
+
+Restart=on-failure
+RestartSec=5s
+
+# Give a reasonable amount of time for the server to start up/shut down
+TimeoutSec=300
+
+[Install]
+WantedBy=multi-user.target
