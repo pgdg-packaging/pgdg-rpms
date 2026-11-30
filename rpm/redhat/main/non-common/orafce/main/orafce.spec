@@ -4,7 +4,7 @@
 %global sname orafce
 %global orafcemajver 4
 %global orafcemidver 17
-%global orafceminver 2
+%global orafceminver 3
 
 %{!?llvm:%global llvm 1}
 %{!?runselftest:%global runselftest 0}
@@ -90,6 +90,10 @@ export PATH=%{pginstdir}/bin:$PATH
 %{pginstdir}/share/extension/%{sname}--*.sql
 
 %changelog
+* Mon Nov 30 2026 Devrim Gunduz <devrim@gunduz.org> - 4.17.3-1PGDG
+- Update to 4.17.3 per changes described at:
+  https://github.com/orafce/orafce/releases/tag/VERSION_4_17_3
+
 * Sun Nov 22 2026 Devrim Gunduz <devrim@gunduz.org> - 4.17.2-1PGDG
 - Update to 4.17.2 per changes described at:
   https://github.com/orafce/orafce/releases/tag/VERSION_4_17_2
