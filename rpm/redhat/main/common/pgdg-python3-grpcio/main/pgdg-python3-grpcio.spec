@@ -55,7 +55,7 @@
 
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
-Version:	1.85.4
+Version:	1.86.0
 Release:	1PGDG%{?dist}
 Summary:	HTTP/2-based RPC framework
 %if ! 0%{?suse_version}
@@ -113,6 +113,9 @@ This package installs the module into the private PGDG Python tree,
 # 10 builds for x86-64-v3), which GCC does not allow: use <immintrin.h>:
 %{__sed} -i 's|^#include <bmi2intrin.h>$|#include <immintrin.h>|' third_party/abseil-cpp/absl/container/internal/raw_hash_set.h
 ! grep -q 'bmi2intrin.h' third_party/abseil-cpp/absl/container/internal/raw_hash_set.h
+# X509_get_subject_name() returns a const pointer in OpenSSL 4 (Fedora 45):
+%{__sed} -i 's|^  X509_NAME\* subject_name = X509_get_subject_name(cert);$|  const X509_NAME* subject_name = X509_get_subject_name(cert);|' src/core/tsi/ssl_transport_security_utils.cc
+grep -q '^  const X509_NAME\* subject_name = ' src/core/tsi/ssl_transport_security_utils.cc
 
 %build
 # Use the system OpenSSL and zlib; abseil, c-ares, re2 and upb are bundled.
@@ -154,6 +157,12 @@ export CC=/opt/rh/gcc-toolset-14/root/usr/bin/gcc CXX=/opt/rh/gcc-toolset-14/roo
 %{pgdg_pysitelib}/
 
 %changelog
+* Mon Nov 30 2026 Devrim Gunduz <devrim@gunduz.org> - 1.86.0-1PGDG
+- Update to 1.86.0 per changes described at:
+  https://github.com/grpc/grpc/releases/tag/v1.86.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/772
+- Fix the build with the OpenSSL 4 of Fedora 45.
+
 * Fri Nov 27 2026 Devrim Gündüz <devrim@gunduz.org> - 1.85.4-1PGDG
 - Update to 1.85.4 per changes described at:
   https://github.com/grpc/grpc/releases/tag/v1.85.4
