@@ -4,8 +4,8 @@
 # Source this file in all related scripts to maintain consistency
 
 # PostgreSQL versions
-PG_ALL_VERSIONS=(18 17 16 15 14)     # All supported stable versions
-PG_TEST_VERSIONS=(20 19 18 17 16 15 14)    # Versions available in testing repos
+PG_ALL_VERSIONS=(19 18 17 16 15)     # All supported stable versions
+PG_TEST_VERSIONS=(20 19 18 17 16 15)    # Versions available in testing repos
 
 # Maximum number of OS/version syncs that sync_pgdg_rpms_cron.sh runs at the
 # same time (1 = sequential). Each OS/version pair uses its own source hosts
@@ -33,8 +33,8 @@ VALID_ARCH_amzn=("x86_64" "aarch64")
 
 # Valid versions per OS
 VALID_VER_redhat=("10.3" "10.2" "10.1" "9.9" "9.8" "9.7" "8.10")
-VALID_VER_fedora=("45" "44" "43")
-VALID_VER_sles=("15.6" "15.7" "16.0")
+VALID_VER_fedora=("45" "44")
+VALID_VER_sles=("15.7" "16.0")
 VALID_VER_opensuse=("16.0")
 VALID_VER_amzn=("2023")
 
@@ -69,7 +69,7 @@ SYNCNONFREEREPOS_amzn=0
 # describe the regular repos). Only list versions/architectures here that
 # actually have a non-free repo; anything not listed is skipped when
 # syncing non-free.
-VALID_NONFREE_VER_redhat=("10.2" "10.1" "9.8" "9.7" "8.10")
+VALID_NONFREE_VER_redhat=("10.3" "10.2" "10.1" "9.9" "9.8" "9.7" "8.10")
 VALID_NONFREE_VER_fedora=()
 VALID_NONFREE_VER_sles=()
 VALID_NONFREE_VER_opensuse=()
@@ -107,8 +107,8 @@ OSDISTRO_amzn="amzn"
 # Example:
 #   [redhat:10.0]="x86_64 aarch64"    # ppc64le not yet available for 10.0
 declare -A VALID_ARCH_OVERRIDES=(
-	[redhat:10.3]="x86_64"	# no ppc64le and arm64 builds for 10.3 yet
-	[redhat:9.9]="x86_64"	# no ppc64le and arm64 builds for 9.9 yet
+	[redhat:10.3]="x86_64 aarch64"	# no ppc64le builds for 10.3 yet
+	[redhat:9.9]="x86_64 aarch64"	# no ppc64le builds for 9.9 yet
 )
 
 # Resolve the valid architecture list for a given OS/version pair into the
