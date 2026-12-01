@@ -12,7 +12,7 @@
 %endif
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	1.44.15
+Version:	1.44.16
 Release:	42PGDG%{?dist}
 Summary:	The AWS SDK for Python
 
@@ -100,6 +100,10 @@ hardlink -c '%{buildroot}%{python3_sitelib}/%{modname}'
 %{python3_sitelib}/%{modname}/s3/__pycache__/*
 
 %changelog
+* Tue Dec 1 2026 Devrim Gunduz <devrim@gunduz.org> - 1.44.16-42PGDG
+- Update to 1.44.16 per changes described at:
+  https://pypi.org/project/boto3/1.44.16/
+
 * Mon Nov 30 2026 Devrim Gunduz <devrim@gunduz.org> - 1.44.15-42PGDG
 - Update to 1.44.15 per changes described at:
   https://pypi.org/project/boto3/1.44.15/
