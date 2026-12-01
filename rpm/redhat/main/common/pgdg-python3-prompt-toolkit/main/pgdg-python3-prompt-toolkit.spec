@@ -5,7 +5,7 @@
 
 Name:		python%{python3_pkgversion}-%{modname}
 Version:	3.0.53
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 Summary:	Library for building powerful interactive command lines in Python
 
 License:	BSD-3-Clause
@@ -28,6 +28,11 @@ and terminal applications in Python.
 
 %prep
 %autosetup -n %{pymodname}-%{version}
+%if 0%{?amzn}
+# Classifiers are informational only; drop the Free Threading one, which the
+# trove-classifiers release of Amazon Linux 2023 does not know yet:
+%{__sed} -i '/"Programming Language :: Python :: Free Threading :: /d' pyproject.toml
+%endif
 
 %build
 %pyproject_wheel
@@ -42,6 +47,10 @@ and terminal applications in Python.
 %{python3_sitelib}/%{pymodname}-%{version}.dist-info/
 
 %changelog
+* Wed Dec 2 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.53-3PGDG
+- Drop the Free Threading classifier on Amazon Linux 2023, as the
+  trove-classifiers package there does not know it.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.53-2PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
