@@ -19,7 +19,7 @@
 %endif
 
 Name:		pgdg-%{sname}
-Version:	1.26
+Version:	1.27
 Release:	1PGDG%{?dist}
 Summary:	Fast implementation of DEFLATE, gzip, and zlib
 License:	MIT
@@ -107,6 +107,11 @@ Binaries from libdeflate.
 %{libdeflateinstdir}/bin/libdeflate-gunzip
 
 %changelog
+* Tue Dec 1 2026 Devrim Gunduz <devrim@gunduz.org> - 1.27-1PGDG
+- Update to 1.27 per changes described at:
+  https://github.com/ebiggers/libdeflate/blob/v1.27/NEWS.md
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/778
+
 * Wed Oct 21 2026 Devrim Gunduz <devrim@gunduz.org> - 1.26-1PGDG
 - Initial packaging for the PostgreSQL RPM repository, installed under
   /usr/pgdg-libdeflate, so that the GIS stack does not need the EPEL
