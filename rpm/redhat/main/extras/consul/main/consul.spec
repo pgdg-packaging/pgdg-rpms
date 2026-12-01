@@ -14,8 +14,8 @@ ExcludeArch:	ppc64le
 %endif
 
 Name:		consul
-Version:	2.1.0
-Release:	2PGDG%{?dist}
+Version:	2.1.1
+Release:	1PGDG%{?dist}
 Summary:	Consul is a tool for service discovery and configuration. Consul is distributed, highly available, and extremely scalable.
 
 License:	MPLv2.0
@@ -99,6 +99,12 @@ any number of regions without complex configuration.
 %doc
 
 %changelog
+* Tue Dec 1 2026 Devrim Gündüz <devrim@gunduz.org> 2.1.1-1PGDG
+- Update to 2.1.1 per changes described at:
+  https://github.com/hashicorp/consul/releases/tag/v2.1.1
+  This release includes security fixes.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/782
+
 * Wed Nov 11 2026 Devrim Gündüz <devrim@gunduz.org> 2.1.0-2PGDG
 - Mark /etc/consul.d/consul.json-dist.hcl as %%config(noreplace). Consul
   loads every file in /etc/consul.d, so package updates overwrote local
