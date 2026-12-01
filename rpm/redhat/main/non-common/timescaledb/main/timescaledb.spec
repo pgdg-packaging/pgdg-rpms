@@ -2,7 +2,7 @@
 
 Summary:	A time-series database for high-performance real-time analytics
 Name:		%{sname}_%{pgmajorversion}
-Version:	2.32.1
+Version:	2.32.2
 Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -66,6 +66,13 @@ cd build; %{__make} %{?_smp_mflags} DESTDIR=%{buildroot} install
 %{pginstdir}/share/extension/%{sname}.control
 
 %changelog
+* Tue Dec 1 2026 Devrim Gündüz <devrim@gunduz.org> - 2.32.2-1PGDG
+- Update to 2.32.2, per changes described at:
+  https://github.com/timescale/timescaledb/releases/tag/2.32.2
+- One of the fixes is in the loader, which PostgreSQL loads at server
+  start: restart PostgreSQL after the update for it to take effect.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/784
+
 * Thu Nov 19 2026 Devrim Gündüz <devrim@gunduz.org> - 2.32.1-1PGDG
 - Update to 2.32.1, per changes described at:
   https://github.com/timescale/timescaledb/releases/tag/2.32.1
