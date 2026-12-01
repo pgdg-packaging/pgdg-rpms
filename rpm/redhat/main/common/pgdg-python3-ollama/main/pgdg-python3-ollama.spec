@@ -3,8 +3,8 @@
 %global pypi_name ollama
 
 Name:		python%{python3_pkgversion}-%{pypi_name}
-Version:	0.6.2
-Release:	3PGDG%{?dist}
+Version:	0.6.4
+Release:	1PGDG%{?dist}
 Summary:	The official Python client for Ollama
 
 License:	MIT
@@ -58,6 +58,12 @@ projects with Ollama.
 %doc README.md
 
 %changelog
+* Tue Dec 1 2026 Devrim Gunduz <devrim@gunduz.org> - 0.6.4-1PGDG
+- Update to 0.6.4 per changes described at:
+  https://github.com/ollama/ollama-python/releases/tag/v0.6.4
+  https://github.com/ollama/ollama-python/releases/tag/v0.6.3
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/786
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 0.6.2-3PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
