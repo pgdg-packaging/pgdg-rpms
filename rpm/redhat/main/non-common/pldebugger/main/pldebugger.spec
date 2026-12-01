@@ -14,8 +14,8 @@
 %endif
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	1.10
-Release:	5PGDG%{?dist}
+Version:	1.11
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -104,6 +104,18 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_ar
 %endif
 
 %changelog
+* Tue Dec 1 2026 Devrim Gunduz <devrim@gunduz.org> - 1.11-1PGDG
+- Update to 1.11 per changes described at:
+  https://github.com/EnterpriseDB/pldebugger/releases/tag/v1.11
+  This release includes security fixes: only the role being debugged or a
+  superuser can attach to a debug target, and version 1.2 of the pldbgapi
+  extension revokes the EXECUTE privilege on the debugger functions from
+  PUBLIC.
+- Restart PostgreSQL and run "ALTER EXTENSION pldbgapi UPDATE" in each
+  database after the update for the fixes to take effect, and GRANT EXECUTE
+  on the pldbg_* functions to the non-superuser roles that use the debugger.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/779
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 1.10-5PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
