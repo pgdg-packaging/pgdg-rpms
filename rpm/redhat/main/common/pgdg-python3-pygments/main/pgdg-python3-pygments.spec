@@ -5,7 +5,7 @@
 
 Name:		python%{python3_pkgversion}-%{modname}
 Version:	2.21.0
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 Summary:	Syntax highlighting engine written in Python
 
 License:	BSD-2-Clause
@@ -29,13 +29,18 @@ forums, wikis or other applications that need to prettify source code.
 # up the same files:
 %{__sed} -i -e '/^license-files = /d' -e 's/"hatchling>=1.27"/"hatchling"/' pyproject.toml
 if grep -q '^license-files\|hatchling>=1.27' pyproject.toml; then exit 1; fi
+%if 0%{?amzn}
+# Classifiers are informational only; drop the Python 3.15 one, which the
+# trove-classifiers release of Amazon Linux 2023 does not know yet:
+%{__sed} -i '/"Programming Language :: Python :: 3.15"/d' pyproject.toml
+%endif
 
 %build
 %pyproject_wheel
 
 %install
 %pyproject_install
-%if 0%{?rhel} == 8 || 0%{?rhel} == 9
+%if 0%{?rhel} == 8 || 0%{?rhel} == 9 || 0%{?amzn}
 # The OS python3-pygments ships pygmentize; only the module is needed:
 %{__rm} -f %{buildroot}%{_bindir}/pygmentize
 %endif
@@ -43,13 +48,19 @@ if grep -q '^license-files\|hatchling>=1.27' pyproject.toml; then exit 1; fi
 %files
 %license LICENSE AUTHORS
 %doc README.rst
-%if 0%{?rhel} != 8 && 0%{?rhel} != 9
+%if 0%{?rhel} != 8 && 0%{?rhel} != 9 && ! 0%{?amzn}
 %{_bindir}/pygmentize
 %endif
 %{python3_sitelib}/%{pymodname}/
 %{python3_sitelib}/%{pymodname}-%{version}.dist-info/
 
 %changelog
+* Wed Dec 2 2026 Devrim Gunduz <devrim@gunduz.org> - 2.21.0-4PGDG
+- Add Amazon Linux 2023 support (python3.13), for pgcli. Drop the Python
+  3.15 classifier, which its trove-classifiers does not know, and do not
+  ship pygmentize there, as it conflicts with the one in the OS
+  python3-pygments package.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 2.21.0-3PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
