@@ -18,7 +18,7 @@
 Summary:	A PostgreSQL extension for storing point cloud (LIDAR) data
 Name:		%{sname}_%{pgmajorversion}
 Version:	%{pointcloudmajorversion}.5
-Release:	10PGDG%{?dist}
+Release:	11PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -33,6 +33,8 @@ Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 URL:		https://github.com/pgpointcloud/%{sname}
 Source0:	https://github.com/pgpointcloud/%{sname}/archive/v%{version}.tar.gz
 Patch0:		%{sname}-zlib-ng-memsize-tests.patch
+# Fix build against PostgreSQL 19, from upstream PR #383 (merged after 1.2.5):
+Patch1:		%{sname}-pg19.patch
 License:	BSD
 BuildRequires:	postgresql%{pgmajorversion}-devel libxml2-devel
 BuildRequires:	automake autoconf
@@ -85,6 +87,7 @@ This package provides JIT support for pointcloud
 %prep
 %setup -q -n %{sname}-%{version}
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 autoupdate
@@ -124,6 +127,10 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Wed Dec 2 2026 Devrim Gunduz <devrim@gunduz.org> - 1.2.5-11PGDG
+- Add PostgreSQL 19 support, by adding the upstream patch from
+  https://github.com/pgpointcloud/pointcloud/pull/383
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 1.2.5-10PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
