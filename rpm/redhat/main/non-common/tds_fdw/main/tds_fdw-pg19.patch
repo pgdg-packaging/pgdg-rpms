@@ -1,0 +1,20 @@
+--- a/src/tds_fdw.c
++++ b/src/tds_fdw.c
+@@ -110,7 +110,7 @@
+ 
+ /* signal handling */
+ static volatile bool interrupt_flag = false;
+-static void tds_signal_handler(int signum);
++static void tds_signal_handler(SIGNAL_ARGS);
+ static void tds_clear_signals(void);
+ static int tds_chkintr_func(void* vdbproc);
+ static int tds_hndlintr_func(void* vdbproc);
+@@ -4182,7 +4182,7 @@
+ 	return 0;
+ }
+ 
+-void tds_signal_handler(int signum)
++void tds_signal_handler(SIGNAL_ARGS)
+ {
+ 	interrupt_flag = true;
+ }

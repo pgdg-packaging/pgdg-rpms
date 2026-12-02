@@ -16,7 +16,7 @@
 Summary:	TDS Foreign Data Wrapper for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	2.0.5
-Release:	7PGDG%{?dist}
+Release:	8PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -30,6 +30,8 @@ Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 %endif
 License:	PostgreSQL
 Source0:	https://github.com/tds-fdw/%{sname}/archive/v%{version}.zip
+# Fix build against PostgreSQL 19, from upstream PR #422 (merged after 2.0.5):
+Patch0:		%{sname}-pg19.patch
 URL:		https://github.com/tds-fdw/%{sname}
 BuildRequires:	postgresql%{pgmajorversion}-devel
 Requires:	postgresql%{pgmajorversion}-server
@@ -79,6 +81,7 @@ This package provides JIT support for tds_fdw
 
 %prep
 %setup -q -n %{sname}-%{version}
+%patch -P0 -p1
 %if 0%{?rhel} && ! 0%{?amzn}
 # Link to pgdg-freetds by its full path, so that the FreeTDS library of EPEL
 # is not used even if it is installed:
@@ -125,6 +128,10 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} DESTDIR=%{buildroot} %{?_smp_m
 %endif
 
 %changelog
+* Wed Dec 2 2026 Devrim Gunduz <devrim@gunduz.org> - 2.0.5-8PGDG
+- Add PostgreSQL 19 support, by adding the upstream patch from
+  https://github.com/tds-fdw/tds_fdw/pull/422
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 2.0.5-7PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
