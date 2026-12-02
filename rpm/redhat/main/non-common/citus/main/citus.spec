@@ -16,8 +16,8 @@
 
 Summary:	PostgreSQL extension that transforms Postgres into a distributed database
 Name:		%{sname}_%{pgmajorversion}
-Version:	14.3.0
-Release:	2PGDG%{dist}
+Version:	14.4.0
+Release:	1PGDG%{dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -154,6 +154,11 @@ make %{?_smp_mflags} %{with_llvm_arg}
 %endif
 
 %changelog
+* Wed Dec 2 2026 Devrim Gunduz <devrim@gunduz.org> - 14.4.0-1PGDG
+- Update to 14.3.0 per changes described at:
+  https://github.com/citusdata/citus/releases/tag/v14.4.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/788
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 14.3.0-2PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
