@@ -16,8 +16,8 @@
 
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	1.0
-Release:	6PGDG%{?dist}
+Version:	2.0
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -102,6 +102,11 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Thu Dec 3 2026 Devrim Gunduz <devrim@gunduz.org> - 2.0-1PGDG
+- Update to 2.0 per changes described at:
+  https://github.com/HexaCluster/pg_kpart/releases/tag/v2.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/807
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 1.0-6PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
