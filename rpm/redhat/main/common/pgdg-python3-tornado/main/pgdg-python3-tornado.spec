@@ -7,7 +7,7 @@
 # packages use Python 3.12 there.
 
 Name:		python%{python3_pkgversion}-%{sname}
-Version:	6.6.1
+Version:	6.6.2
 Release:	1PGDG%{?dist}
 Summary:	Scalable, non-blocking web server and tools
 
@@ -17,6 +17,7 @@ Source0:	https://files.pythonhosted.org/packages/source/t/%{sname}/%{sname}-%{ve
 
 BuildRequires:	gcc
 BuildRequires:	python%{python3_pkgversion}-devel
+BuildRequires:	python%{python3_pkgversion}-packaging
 BuildRequires:	python%{python3_pkgversion}-pip
 BuildRequires:	python%{python3_pkgversion}-setuptools
 BuildRequires:	python%{python3_pkgversion}-wheel
@@ -52,6 +53,13 @@ ideal for real-time web services.
 %{python3_sitearch}/%{sname}-%{version}.dist-info/
 
 %changelog
+* Thu Dec 3 2026 Devrim Gunduz <devrim@gunduz.org> - 6.6.2-1PGDG
+- Update to 6.6.2 per changes described at:
+  https://www.tornadoweb.org/en/stable/releases/v6.6.2.html
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/801
+- Add python3.12-packaging BuildRequires, needed by the pyproject macros on
+  RHEL 9.
+
 * Tue Nov 10 2026 Devrim Gunduz <devrim@gunduz.org> - 6.6.1-1PGDG
 - Update to 6.6.1 per changes described at:
   https://www.tornadoweb.org/en/stable/releases/v6.6.1.html
