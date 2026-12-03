@@ -3,14 +3,14 @@
 %{!?runselftest:%global runselftest 0}
 
 %global pg_fdmajorver 19
-%global pg_fdminorver 0
+%global pg_fdminorver 1
 
 %global sversion REL_%{pg_fdmajorver}_%{pg_fdminorver}
 
 Summary:	PostgreSQL File Dump Utility
 Name:		%{sname}_%{pgmajorversion}
 Version:	%{pg_fdmajorver}.%{pg_fdminorver}
-Release:	6PGDG%{?dist}
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -92,6 +92,11 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags}
 %doc README.pg_filedump.md
 
 %changelog
+* Thu Dec 3 2026 Devrim Gunduz <devrim@gunduz.org> - 19.1-1PGDG
+- Update to 19.1 per changes described at:
+  https://github.com/df7cb/pg_filedump/releases/tag/REL_19_1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/803
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 19.0-6PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
