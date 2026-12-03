@@ -16,7 +16,7 @@ Name:		python3-%{sname}
 Epoch:		1
 Version:	14.2.1
 %else
-Version:	40.63.0
+Version:	40.69.0
 %endif
 Release:	1PGDG%{?dist}
 Summary:	Faker is a Python package that generates fake data for you
@@ -59,6 +59,17 @@ Summary:	Documentation for %{name}
 %doc README.rst CHANGELOG.md CONTRIBUTING.rst RELEASE_PROCESS.rst docs/*.rst
 
 %changelog
+* Thu Dec 3 2026 Devrim Gunduz <devrim@gunduz.org> - 40.69.0-1PGDG
+- Update to 40.69.0 per changes described at:
+  https://github.com/joke2k/faker/releases/tag/v40.64.0
+  https://github.com/joke2k/faker/releases/tag/v40.65.0
+  https://github.com/joke2k/faker/releases/tag/v40.66.0
+  https://github.com/joke2k/faker/releases/tag/v40.67.0
+  https://github.com/joke2k/faker/releases/tag/v40.68.0
+  https://github.com/joke2k/faker/releases/tag/v40.69.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/798
+  RHEL 8 stays on 14.2.1.
+
 * Sun Nov 22 2026 Devrim Gunduz <devrim@gunduz.org> - 40.63.0-1PGDG
 - Update to 40.63.0 per changes described at:
   https://github.com/joke2k/faker/releases/tag/v40.55.0
