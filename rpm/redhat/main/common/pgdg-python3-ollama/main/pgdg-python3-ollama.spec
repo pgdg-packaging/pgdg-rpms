@@ -3,7 +3,7 @@
 %global pypi_name ollama
 
 Name:		python%{python3_pkgversion}-%{pypi_name}
-Version:	0.6.4
+Version:	0.6.5
 Release:	1PGDG%{?dist}
 Summary:	The official Python client for Ollama
 
@@ -58,6 +58,11 @@ projects with Ollama.
 %doc README.md
 
 %changelog
+* Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 0.6.5-1PGDG
+- Update to 0.6.5 per changes described at:
+  https://github.com/ollama/ollama-python/releases/tag/v0.6.5
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/812
+
 * Tue Dec 1 2026 Devrim Gunduz <devrim@gunduz.org> - 0.6.4-1PGDG
 - Update to 0.6.4 per changes described at:
   https://github.com/ollama/ollama-python/releases/tag/v0.6.4
