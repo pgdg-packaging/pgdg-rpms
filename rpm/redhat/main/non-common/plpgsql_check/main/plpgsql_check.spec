@@ -6,7 +6,7 @@
 %{!?llvm:%global llvm 0}
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	2.11.1
+Version:	2.11.3
 Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -103,6 +103,13 @@ export LC_ALL=C.UTF-8
 %endif
 
 %changelog
+* Thu Dec 3 2026 Devrim Gunduz <devrim@gunduz.org> - 2.11.3-1PGDG
+- Update to 2.11.3 per changes described at:
+  https://github.com/okbob/plpgsql_check/releases/tag/v2.11.2
+  https://github.com/okbob/plpgsql_check/releases/tag/v2.11.3
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/805
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/806
+
 * Mon Nov 23 2026 Devrim Gündüz <devrim@gunduz.org> - 2.11.1-1PGDG
 - Update to 2.11.1 per changes described at:
   https://github.com/okbob/plpgsql_check/releases/tag/v2.11.1
