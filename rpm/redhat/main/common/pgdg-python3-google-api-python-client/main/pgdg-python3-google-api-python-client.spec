@@ -53,7 +53,7 @@
 %global	pymodname google_api_python_client
 
 Name:		%{pgdg_pyname}-%{modname}
-Version:	2.202.0
+Version:	2.203.0
 Release:	1PGDG%{?dist}
 Summary:	Google API Client Library for Python
 
@@ -102,6 +102,11 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 2.203.0-1PGDG
+- Update to 2.203.0 per changes described at:
+  https://github.com/googleapis/google-api-python-client/releases/tag/v2.203.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/810
+
 * Tue Nov 10 2026 Devrim Gunduz <devrim@gunduz.org> - 2.202.0-1PGDG
 - Update to 2.202.0 per changes described at:
   https://github.com/googleapis/google-api-python-client/releases/tag/v2.202.0
