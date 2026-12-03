@@ -5,7 +5,7 @@
 %global python3_sitelib %(%{__python3} -Esc "import sysconfig; print(sysconfig.get_path('purelib', vars={'platbase': '/usr', 'base': '%{_prefix}'}))")
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	0.9.5
+Version:	0.9.6
 Release:	1PGDG%{?dist}
 Summary:	Measures number of Terminal column cells of wide-character codes
 
@@ -25,6 +25,8 @@ BuildRequires:	python-rpm-packaging
 %endif
 %else
 BuildRequires:	pyproject-rpm-macros
+# Needed by the pyproject macros on RHEL 9:
+BuildRequires:	python%{python3_pkgversion}-packaging
 %endif
 # python%%{python3_pkgversion}-devel is what pulls the Python RPM dependency
 # generators into the buildroot; the macros packages alone do not. Without
@@ -64,6 +66,13 @@ export WCWIDTH_NO_EXTENSION=1
 %{python3_sitelib}/%{modname}/
 
 %changelog
+* Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 0.9.6-1PGDG
+- Update to 0.9.6 per changes described at:
+  https://github.com/jquast/wcwidth/releases/tag/0.9.6
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/808
+- Add python3-packaging BuildRequires, needed by the pyproject macros on
+  RHEL 9.
+
 * Sun Nov 22 2026 Devrim Gunduz <devrim@gunduz.org> - 0.9.5-1PGDG
 - Update to 0.9.5 per changes described at:
   https://github.com/jquast/wcwidth/releases/tag/0.9.5
