@@ -57,8 +57,8 @@
 
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
-Version:	1.9.0
-Release:	4PGDG%{?dist}
+Version:	1.9.1
+Release:	1PGDG%{?dist}
 Summary:	A python wrapper of the C library 'Google CRC32C'
 %if ! 0%{?suse_version}
 # This package was called python3.X-<module> before this release, and was
@@ -89,6 +89,10 @@ This package installs the module into the private PGDG Python tree,
 
 %prep
 %autosetup -n %{pymodname}-%{version} -a 1
+# setuptools older than 77 (everywhere but Fedora) does not support PEP 639
+# license metadata:
+%{__sed} -i 's/^license = "Apache-2.0"\(\r\?\)$/license = {text = "Apache-2.0"}\1/' pyproject.toml
+grep -q '^license = {text = "Apache-2.0"}' pyproject.toml
 # The test-only extra in setup.cfg breaks the metadata generation with the
 # setuptools 69.0 of RHEL 10, and is not needed:
 %{__sed} -i '/^\[options.extras_require\]\r\?$/,/^\r\?$/d' setup.cfg
@@ -131,6 +135,11 @@ export LDFLAGS="%{?build_ldflags} -L$PWD/pgdg-crc32c/lib"
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 1.9.1-1PGDG
+- Update to 1.9.1 per changes described at:
+  https://pypi.org/project/google-crc32c/1.9.1/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/813
+
 * Wed Nov 04 2026 Devrim Gunduz <devrim@gunduz.org> - 1.9.0-4PGDG
 - Fedora 45: Obsolete the Fedora 44 package, pgdg-python3.14-google-crc32c, with
   %%pgdg_python3_obsoletes_prev from pgdg-srpm-macros 2.6.0. It was not
