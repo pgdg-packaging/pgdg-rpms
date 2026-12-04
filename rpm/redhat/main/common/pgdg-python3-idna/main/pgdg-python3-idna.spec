@@ -4,8 +4,8 @@
 %global	pymodname idna
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	3.10
-Release:	2PGDG%{?dist}
+Version:	3.21
+Release:	1PGDG%{?dist}
 Summary:	Internationalized Domain Names in Applications (IDNA)
 
 License:	BSD-3-Clause
@@ -23,6 +23,11 @@ protocol as specified in RFC 5891.
 
 %prep
 %autosetup -n %{pymodname}-%{version}
+# flit-core of Amazon Linux 2023 is 3.9, which does not support PEP 639
+# license metadata:
+%{__sed} -i -e 's/flit_core >=3.11,<5/flit_core >=3.9,<5/' \
+	-e 's/^license = "BSD-3-Clause"$/license = {text = "BSD-3-Clause"}/' \
+	-e '/^license-files = /d' pyproject.toml
 
 %build
 %pyproject_wheel
@@ -32,11 +37,17 @@ protocol as specified in RFC 5891.
 
 %files
 %license LICENSE.md
-%doc README.rst
+%doc README.md HISTORY.md
+%{_bindir}/idna
 %{python3_sitelib}/%{pymodname}/
 %{python3_sitelib}/%{pymodname}-%{version}.dist-info/
 
 %changelog
+* Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 3.21-1PGDG
+- Update to 3.21 per changes described at:
+  https://github.com/kjd/idna/releases/tag/v3.21
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/814
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 3.10-2PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
