@@ -16,7 +16,12 @@
 
 Summary:	PostgreSQL extension that transforms Postgres into a distributed database
 Name:		%{sname}_%{pgmajorversion}
-Version:	14.4.0
+# Citus 15 dropped PostgreSQL 16 support:
+%if 0%{?pgmajorversion} == 16
+Version:	14.4.1
+%else
+Version:	15.0.0
+%endif
 Release:	1PGDG%{dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -111,10 +116,20 @@ This package provides JIT support for citus
 %setup -q -n %{sname}-%{version}
 
 %build
+%if 0%{?pgmajorversion} >= 19
+# Citus compiles with -std=gnu99, in which typeof_unqual (used by copyObject()
+# of PostgreSQL 19 headers) is not a keyword:
+export COPT="-Dtypeof_unqual=__typeof_unqual__"
+%endif
 %configure PG_CONFIG=%{pginstdir}/bin/pg_config
 make %{?_smp_mflags} %{with_llvm_arg}
 
 %install
+%if 0%{?pgmajorversion} >= 19
+# Citus compiles with -std=gnu99, in which typeof_unqual (used by copyObject()
+# of PostgreSQL 19 headers) is not a keyword:
+export COPT="-Dtypeof_unqual=__typeof_unqual__"
+%endif
 %make_install %{with_llvm_arg}
 # Install documentation with a better name:
 %{__mkdir} -p %{buildroot}%{pginstdir}/doc/extension
@@ -154,6 +169,16 @@ make %{?_smp_mflags} %{with_llvm_arg}
 %endif
 
 %changelog
+* Sun Dec 6 2026 Devrim Gunduz <devrim@gunduz.org> - 15.0.0-1PGDG
+- Update to 15.0.0 per changes described at:
+  https://github.com/citusdata/citus/releases/tag/v15.0.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/822
+- PostgreSQL 16 stays on 14.4.1, as 15.0.0 dropped it:
+  https://github.com/citusdata/citus/releases/tag/v14.4.1
+- Fix the PostgreSQL 19 build: define typeof_unqual, which is not a keyword
+  with -std=gnu99.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/821
+
 * Wed Dec 2 2026 Devrim Gunduz <devrim@gunduz.org> - 14.4.0-1PGDG
 - Update to 14.3.0 per changes described at:
   https://github.com/citusdata/citus/releases/tag/v14.4.0
