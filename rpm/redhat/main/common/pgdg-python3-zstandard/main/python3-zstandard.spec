@@ -6,8 +6,8 @@
 %global python3_sitearch %(%{__python3} -Esc "import sysconfig; print(sysconfig.get_path('platlib', vars={'platbase': '/usr', 'base': '%{_prefix}'}))")
 
 Name:		python%{python3_pkgversion}-%{pypi_name}
-Version:	0.25.0
-Release:	4PGDG%{?dist}
+Version:	0.26.0
+Release:	1PGDG%{?dist}
 Summary:	Zstandard bindings for Python
 License:	(BSD-3-Clause OR GPL-2.0-only) AND MIT
 URL:		https://github.com/indygreg/python-%{pypi_name}
@@ -25,7 +25,7 @@ BuildRequires:	python%{python3_pkgversion}-setuptools python%{python3_pkgversion
 BuildRequires:	python%{python3_pkgversion}-cffi
 
 # https://github.com/indygreg/python-zstandard/issues/48
-Provides:	bundled(zstd) = 1.5.6
+Provides:	bundled(zstd) = 1.6.0
 
 %description
 This project provides Python bindings for interfacing with the Zstandard\
@@ -62,6 +62,13 @@ compression library. A C extension and CFFI interface are provided.
 %endif
 
 %changelog
+* Sun Dec 6 2026 Devrim Gunduz <devrim@gunduz.org> - 0.26.0-1PGDG
+- Update to 0.26.0 per changes described at:
+  https://github.com/indygreg/python-zstandard/releases/tag/0.26.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/820
+- Update the legacy license metadata patch, and also drop the Python 3.15
+  classifier with it.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 0.25.0-4PGDG
 - SLES 16: Apply the legacy license metadata patch too: its
   trove-classifiers rejects the free-threading classifier, so the build
