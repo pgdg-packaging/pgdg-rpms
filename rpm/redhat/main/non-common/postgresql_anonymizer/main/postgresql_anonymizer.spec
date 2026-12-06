@@ -7,8 +7,8 @@
 
 Summary:	Anonymization & Data Masking for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
-Version:	3.3.0
-Release:	3PGDG%{?dist}
+Version:	3.4.0
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -127,6 +127,12 @@ install -pm 0644 data/*.csv data/en_US/fake/*.csv %{buildroot}%{pginstdir}/share
 %{pginstdir}/share/extension/anon/
 
 %changelog
+* Sun Dec 6 2026 Devrim Gunduz <devrim@gunduz.org> - 3.4.0-1PGDG
+- Update to 3.4.0 per changes described at:
+  https://gitlab.com/dalibo/postgresql_anonymizer/-/blob/3.4.0/CHANGELOG.md
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/818
+  This is a security release.
+
 * Fri Nov 13 2026 Devrim Gündüz <devrim@gunduz.org> - 3.3.0-3PGDG
 - Build with pgrx 0.19.4, to match cargo-pgrx019 0.19.4. This pgrx release
   checks the version of composite datums before reading their attributes
