@@ -20,8 +20,8 @@
 
 Summary:	PostgreSQL DB2 Foreign Data Wrapper
 Name:		%{sname}_%{pgmajorversion}
-Version:	18.2.0
-Release:	3PGDG%{?dist}
+Version:	19.0.0
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -96,6 +96,10 @@ PATH=%{pginstdir}/bin:$PATH %{__make} DESTDIR=%{buildroot} USE_PGXS=1 %{?_smp_mf
 %endif
 
 %changelog
+* Tue Dec 8 2026 - Devrim Gündüz <devrim@gunduz.org> 19.0.0-1PGDG
+- Update to 19.0.0 per changes described at:
+  https://github.com/Living-Mainframe/db2_fdw/releases/tag/19.0.0
+
 * Thu Nov 12 2026 Devrim Gunduz <devrim@gunduz.org> - 18.2.0-3PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
