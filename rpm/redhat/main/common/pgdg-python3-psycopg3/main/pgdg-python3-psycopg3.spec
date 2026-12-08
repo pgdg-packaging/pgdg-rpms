@@ -62,7 +62,7 @@ Epoch:		1
 Version:	3.2.13
 Release:	4PGDG%{?dist}
 %else
-Version:	3.3.9
+Version:	3.3.10
 Release:	42PGDG%{?dist}
 %endif
 # The exceptions allow linking to OpenSSL and PostgreSQL's libpq
@@ -401,6 +401,12 @@ fi
 %{python3_sitearch}/psycopg_c/py.typed
 
 %changelog
+* Tue Dec 08 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.10-42PGDG
+- Update to 3.3.10 per changes described at:
+  https://github.com/psycopg/psycopg/releases/tag/3.3.10
+  RHEL 9 stays on 3.2.13.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/845
+
 * Thu Nov 12 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.9-42PGDG
 - Update to 3.3.9 per changes described at:
   https://github.com/psycopg/psycopg/releases/tag/3.3.9
