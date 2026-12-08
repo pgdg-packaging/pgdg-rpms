@@ -16,8 +16,14 @@
 %endif
 
 Name:		%{sname}_%{pgmajorversion}
+# pgvector 1.0.0 dropped PostgreSQL 14 support:
+%if 0%{?pgmajorversion} == 14
 Version:	0.8.7
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
+%else
+Version:	1.0.0
+Release:	1PGDG%{?dist}
+%endif
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -34,9 +40,11 @@ License:	PostgreSQL
 URL:		https://github.com/%{sname}/%{sname}/
 Source0:	https://github.com/%{sname}/%{sname}/archive/refs/tags/v%{version}.tar.gz
 
-# To be removed when upstream releases a version with this patch:
+# 1.0.0 compiles for portability by default, so only 0.8.x needs this:
 # https://github.com/pgvector/pgvector/pull/311
+%if 0%{?pgmajorversion} == 14
 Patch0:		pgvector-0.6.2-fixillegalinstructionrror.patch
+%endif
 
 BuildRequires:	postgresql%{pgmajorversion}-devel
 Requires:	postgresql%{pgmajorversion}-server
@@ -82,7 +90,9 @@ This package provides JIT support for pgvector
 
 %prep
 %setup -q -n %{sname}-%{version}
+%if 0%{?pgmajorversion} == 14
 %patch -P 0 -p0
+%endif
 
 %build
 USE_PGXS=1 PATH=%{pginstdir}/bin:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg}
@@ -115,6 +125,15 @@ USE_PGXS=1 PATH=%{pginstdir}/bin:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg
 %endif
 
 %changelog
+* Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.0-1PGDG
+- Update to 1.0.0 per changes described at:
+  https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md
+- PostgreSQL 14 stays on 0.8.7 (as 0.8.7-3PGDG), as 1.0.0 dropped its
+  support.
+- Apply the portability patch only to 0.8.7: 1.0.0 compiles for
+  portability by default.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/842
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 0.8.7-2PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
