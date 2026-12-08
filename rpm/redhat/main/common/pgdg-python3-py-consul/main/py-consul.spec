@@ -9,8 +9,8 @@
 %endif
 
 Name:		py-consul
-Version:	1.8.0
-Release:	43PGDG%{?dist}
+Version:	1.9.0
+Release:	42PGDG%{?dist}
 Summary:	Python client for Consul
 License:	MIT
 URL:		https://github.com/criteo/%{name}
@@ -61,6 +61,11 @@ Python client for Consul
 %prep
 %setup -q -n %{name}-%{version}
 
+%if ! 0%{?fedora} || 0%{?amzn}
+# setuptools older than 77 cannot read the PEP 639 license metadata:
+sed -i -e 's/^license = "MIT"$/license = {text = "MIT"}/' -e '/^license-files =/d' pyproject.toml
+%endif
+
 %build
 # The version comes from git, which the GitHub tarball does not have:
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
@@ -80,6 +85,13 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %{python3_sitelib}/consul/
 
 %changelog
+* Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 1.9.0-42PGDG
+- Update to 1.9.0 per changes described at:
+  https://github.com/criteo/py-consul/releases/tag/v1.9.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/840
+- Use the older license metadata format where setuptools is older than
+  77, which cannot read the new one.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 1.8.0-43PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
