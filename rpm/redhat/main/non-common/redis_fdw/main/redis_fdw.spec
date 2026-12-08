@@ -1,6 +1,15 @@
 %global sname	redis_fdw
 
 %{!?llvm:%global llvm 1}
+%{!?runselftest:%global runselftest 0}
+
+# The tests need a running Valkey server. They are run on Fedora and on
+# RHEL 9 and later, which ship it:
+%if ( 0%{?fedora} || 0%{?rhel} >= 9 ) && ! 0%{?amzn}
+%global have_valkey 1
+%else
+%global have_valkey 0
+%endif
 
 # Propagate %%llvm into the actual build: PGXS decides whether to invoke
 # clang/llvm-config based on with_llvm from the installed postgresql*-devel's
@@ -15,8 +24,8 @@
 
 Summary:	A PostgreSQL Foreign Data Wrapper for Redis
 Name:		%{sname}_%{pgmajorversion}
-Version:	1.1
-Release:	10PGDG%{?dist}
+Version:	3.0.0
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -29,26 +38,23 @@ BuildRequires:	postgresql%{pgmajorversion}-devel >= %{pgminorversion}
 Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 %endif
 License:	PostgreSQL
-URL:		https://github.com/nahanni/rw_redis_fdw/
-Source0:	https://github.com/nahanni/rw_redis_fdw/archive/v%{version}.tar.gz
+URL:		https://github.com/pg-redis-fdw/%{sname}
+Source0:	https://github.com/pg-redis-fdw/%{sname}/archive/v%{version}/%{sname}-%{version}.tar.gz
 BuildRequires:	postgresql%{pgmajorversion}-devel hiredis-devel
-BuildRequires:	postgresql%{pgmajorversion}-server
 Requires:	postgresql%{pgmajorversion}-server
-
-%if 0%{?fedora} && 0%{?rhel} >= 8
-Requires:	libnsl hiredis
-%endif
-%if 0%{?suse_version} >= 1500
-Requires:	libnsl2 libhiredis1_1_0
+%if %runselftest && %have_valkey
+# The tests use the hstore extension, too:
+BuildRequires:	postgresql%{pgmajorversion}-server pgdg-srpm-macros >= 2.0.0
+BuildRequires:	postgresql%{pgmajorversion}-contrib
+BuildRequires:	valkey
 %endif
 
 %description
-Writable Foreign Data Wrapper for Redis
+Foreign data wrapper for Redis and Valkey
 
-This PostgreSQL extension provides a Foreign Data Wrapper for read (SELECT)
-and write (INSERT, UPDATE, DELETE) access to Redis databases
-(http://redis.io). Supported Redis data types include: string, set, hash,
-list, zset, and pubsub.
+This PostgreSQL extension provides a foreign data wrapper for reading and
+writing Redis (6.0 or later) and Valkey databases. Supported table types
+are scalar (string), hash, list, set, sorted set and geospatial index.
 
 %if %llvm
 %package llvmjit
@@ -76,7 +82,7 @@ This package provides JIT support for redis_fdw
 %endif
 
 %prep
-%setup -q -n rw_redis_fdw-%{version}
+%setup -q -n %{sname}-%{version}
 
 %build
 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg}
@@ -85,13 +91,28 @@ PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg}
 %{__rm} -rf %{buildroot}
 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg} install DESTDIR=%{buildroot}
 
+%{__install} -d %{buildroot}%{pginstdir}/doc/extension
+%{__install} -m 644 README.md %{buildroot}%{pginstdir}/doc/extension/README-%{sname}.md
+
+%check
+%if %runselftest && %have_valkey
+# The tests connect to the default port, and call redis-cli:
+%{__mkdir_p} pgdg_valkey/bin
+ln -s %{_bindir}/valkey-cli pgdg_valkey/bin/redis-cli
+export PATH=$PWD/pgdg_valkey/bin:$PATH
+valkey-server --bind 127.0.0.1 --port 6379 --daemonize yes --save '' \
+	--dir $PWD/pgdg_valkey
+%pgdg_check_installcheck
+valkey-cli shutdown nosave
+%endif
+
 %files
 %defattr(-,root,root,-)
-%license LICENSE
-%doc README.md
-%{pginstdir}/lib/*.so
-%{pginstdir}/share/extension/*.sql
-%{pginstdir}/share/extension/*.control
+%license License
+%doc %{pginstdir}/doc/extension/README-%{sname}.md
+%{pginstdir}/lib/%{sname}.so
+%{pginstdir}/share/extension/%{sname}--*.sql
+%{pginstdir}/share/extension/%{sname}.control
 
 %if %llvm
 %files llvmjit
@@ -100,6 +121,15 @@ PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg} install 
 %endif
 
 %changelog
+* Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.0-1PGDG
+- Update to 3.0.0 per changes described at:
+  https://github.com/pg-redis-fdw/redis_fdw/releases/tag/v3.0.0
+- Switch to the new upstream, https://github.com/pg-redis-fdw/redis_fdw,
+  from nahanni/rw_redis_fdw. This is a different code base, with different
+  options: e.g. the server option "host" is now "address", and foreign
+  tables need to be redefined.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/848
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 1.1-10PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
