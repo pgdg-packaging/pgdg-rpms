@@ -11,8 +11,7 @@
 # against. They are passed to rpmbuild as the pgminorversion macro, and the
 # specs then BuildRequire postgresqlNN-devel and Require postgresqlNN-libs of
 # at least that version, so that a package built against a new minor release
-# is not installed with an older one. Update them for every minor release,
-# after the PostgreSQL packages themselves are built on the build servers.
+# is not installed with an older one.
 PG14MINORVERSION = 14.25
 PG15MINORVERSION = 15.20
 PG16MINORVERSION = 16.16
