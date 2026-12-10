@@ -23,8 +23,8 @@
 
 Summary:		Pgpool is a connection pooling/replication server for PostgreSQL
 Name:			%{sname}
-Version:		4.7.3
-Release:		5PGDG%{?dist}
+Version:		4.7.4
+Release:		1PGDG%{?dist}
 License:		BSD
 URL:			https://pgpool.net
 Source0:		https://www.pgpool.net/source/%{sname}-%{version}.tar.gz
@@ -294,6 +294,11 @@ fi
 %{_libdir}/libpgpoolpcp.so*
 
 %changelog
+* Thu Dec 10 2026 Devrim Gunduz <devrim@gunduz.org> - 4.7.4-1PGDG
+- Update to 4.7.4 per changes described at:
+  https://www.pgpool.net/docs/latest/en/html/release-4-7-4.html
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/864
+
 * Wed Nov 4 2026 Devrim Gunduz <devrim@gunduz.org> - 4.7.3-5PGDG
 - EL-10 and Fedora 44+: Ship a local SELinux policy module (loaded in %%post)
   that allows sshd_session_t to search/read postgresql_db_t, fixing SSH
