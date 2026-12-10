@@ -22,7 +22,7 @@ Name:		python%{python3_pkgversion}-anthropic
 Version:	0.40.0
 Release:	4PGDG%{?dist}
 %else
-Version:	2.18.0
+Version:	2.19.0
 Release:	1PGDG%{?dist}
 %endif
 Summary:	The official Python library for the anthropic API
@@ -119,6 +119,11 @@ The Claude SDK for Python provides access to the Claude API from Python applicat
 %endif
 
 %changelog
+* Thu Dec 10 2026 Devrim Gunduz <devrim@gunduz.org> - 2.19.0-1PGDG
+- Update to 2.19.0 on Fedora, per changes described at:
+  https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/858
+
 * Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 2.18.0-1PGDG
 - Update to 2.18.0 on Fedora, per changes described at:
   https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0
