@@ -29,7 +29,7 @@ Name:		python%{python3_pkgversion}-%{modname}
 Version:	2.47.0
 Release:	44PGDG%{?dist}
 %else
-Version:	2.63.3
+Version:	2.63.4
 Release:	42PGDG%{?dist}
 %endif
 %if 0%{?rhel} == 10
@@ -199,6 +199,11 @@ echo rpm > $(echo %{buildroot}%{python3_sitelib}/*.dist-info)/INSTALLER
 %{python3_sitelib}/%{pymodname}-%{version}.dist-info/
 
 %changelog
+* Thu Dec 10 2026 Devrim Gunduz <devrim@gunduz.org> - 2.63.4-42PGDG
+- Update to 2.63.4 on RHEL 8 and 10, per changes described at:
+  https://pypi.org/project/google-auth/2.63.4/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/853
+
 * Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 1:2.63.3-42PGDG
 - Update to 2.63.3 on RHEL 8 and 10, per changes described at:
   https://pypi.org/project/google-auth/2.63.3/
