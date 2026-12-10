@@ -9,7 +9,7 @@
 %global		__requires_exclude ^lib(sybdb|ct)\\.so
 
 Name:		pgdg-%{sname}
-Version:	1.6
+Version:	1.6.3
 Release:	1PGDG%{?dist}
 Summary:	Implementation of the TDS (Tabular DataStream) protocol
 License:	LGPL-2.0-or-later AND GPL-2.0-or-later
@@ -91,6 +91,11 @@ for %{name}.
 %{freetdsinstdir}/lib64/lib*.so
 
 %changelog
+* Thu Dec 10 2026 Devrim Gunduz <devrim@gunduz.org> - 1.6.3-1PGDG
+- Update to 1.6.3 per changes described at:
+  https://github.com/FreeTDS/freetds/blob/Branch-1_6/NEWS.md
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/863
+
 * Mon Nov 30 2026 Devrim Gunduz <devrim@gunduz.org> - 1.6-1PGDG
 - Update to 1.6 per changes described at:
   https://github.com/FreeTDS/freetds/blob/Branch-1_6/NEWS.md
