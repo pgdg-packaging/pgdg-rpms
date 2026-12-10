@@ -13,8 +13,8 @@
 
 Summary:	Manages a virtual IP for Patroni based on state kept in etcd or Consul
 Name:		vip-manager
-Version:	5.0.0
-Release:	2PGDG%{?dist}
+Version:	5.1.0
+Release:	1PGDG%{?dist}
 License:	BSD2
 URL:		https://github.com/cybertec-postgresql/%{name}
 
@@ -62,6 +62,12 @@ Manages a virtual IP for Patroni based on state kept in etcd or Consul
 %doc
 
 %changelog
+* Thu Dec 10 2026 Devrim Gunduz <devrim@gunduz.org> - 5.1.0-1PGDG
+- Update to 5.1.0 per changes described at:
+  https://github.com/cybertec-postgresql/vip-manager/releases/tag/v5.1.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/868
+- Pull in network-online.target in the service file, as upstream does.
+
 * Fri Aug 28 2026 Devrim Gündüz <devrim@gunduz.org> 5.0.0-2PGDG
 - Add RestartSec and StartLimitIntervalSec/StartLimitBurst to the
   service file, so that Restart=on-failure cannot crash-loop
