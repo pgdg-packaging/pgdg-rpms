@@ -1,4 +1,7 @@
 %global sname postgres-decoderbufs
+# Pre-release tag. The RPM version uses a tilde, so that the final release
+# sorts newer; upstream tag and tarball use a dot.
+%global prerel Beta1
 
 %{!?llvm:%global llvm 1}
 
@@ -14,8 +17,8 @@
 %endif
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	3.6.1
-Release:	4PGDG%{?dist}
+Version:	3.8.0~%{prerel}
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -32,8 +35,7 @@ Summary:	PostgreSQL Protocol Buffers logical decoder plugin
 License:	MIT
 URL:		https://github.com/debezium/%{sname}
 
-Source0:	https://github.com/debezium/%{sname}/archive/refs/tags/v%{version}.Final.tar.gz
-
+Source0:	https://github.com/debezium/%{sname}/archive/refs/tags/v3.8.0.%{prerel}.tar.gz
 BuildRequires:	gcc
 BuildRequires:	postgresql%{pgmajorversion}-devel
 %if 0%{?suse_version} >= 1500
@@ -82,7 +84,7 @@ This package provides JIT support for postgres-decoderbufs
 
 
 %prep
-%setup -qn %{sname}-%{version}.Final
+%setup -qn %{sname}-3.8.0.%{prerel}
 
 %build
 PATH=%{pginstdir}/bin/:$PATH %make_build %{with_llvm_arg}
@@ -103,6 +105,10 @@ PATH=%{pginstdir}/bin/:$PATH %make_install %{with_llvm_arg}
 %endif
 
 %changelog
+* Thu Dec 10 2026 Devrim Gündüz <devrim@gunduz.org> - 3.8.0~Beta1-1PGDG
+- Update to 3.8.0 Beta1 per changes described at:
+  https://github.com/debezium/postgres-decoderbufs/releases/tag/v3.8.0.Beta1
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 3.6.1-4PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
