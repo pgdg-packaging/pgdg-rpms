@@ -13,7 +13,7 @@
 
 Name:		python%{python3_pkgversion}-%{pypi_name}
 # NOTICE - Updating this package requires updating python-boto3
-Version:	1.44.22
+Version:	1.44.23
 Release:	42PGDG%{?dist}
 Summary:	Low-level, data-driven core of boto 3
 
@@ -88,6 +88,11 @@ grep -q "'python-dateutil>=2.1'," setup.py
 %{python3_sitelib}/%{pypi_name}/*
 
 %changelog
+* Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 1.44.23-42PGDG
+- Update to 1.44.23 per changes described at:
+  https://pypi.org/project/botocore/1.44.23/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/876
+
 * Thu Dec 10 2026 Devrim Gunduz <devrim@gunduz.org> - 1.44.22-42PGDG
 - Update to 1.44.22 per changes described at:
   https://pypi.org/project/botocore/1.44.22/
