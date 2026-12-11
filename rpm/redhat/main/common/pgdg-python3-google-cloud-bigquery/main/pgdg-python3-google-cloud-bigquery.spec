@@ -55,7 +55,7 @@
 
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
-Version:	3.47.1
+Version:	3.47.2
 Release:	1PGDG%{?dist}
 Summary:	Google BigQuery API client library
 %if ! 0%{?suse_version}
@@ -122,6 +122,11 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 3.47.2-1PGDG
+- Update to 3.47.2 per changes described at:
+  https://pypi.org/project/google-cloud-bigquery/3.47.2/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/879
+
 * Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 3.47.1-1PGDG
 - Update to 3.47.1 per changes described at:
   https://pypi.org/project/google-cloud-bigquery/3.47.1/
