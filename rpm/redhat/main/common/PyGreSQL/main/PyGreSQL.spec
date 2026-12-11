@@ -1,8 +1,14 @@
 %global lcname	pygresql
 
 Name:		PyGreSQL
+# 6.3.0 and later need Python >= 3.10. RHEL 9 and Amazon Linux 2023 have 3.9:
+%if 0%{?rhel} == 9 || 0%{?amzn} == 2023
 Version:	6.2.3
 Release:	3PGDG%{?dist}
+%else
+Version:	6.3.0
+Release:	1PGDG%{?dist}
+%endif
 Summary:	A Python client library for PostgreSQL
 
 URL:		http://www.PyGreSQL.org/
@@ -41,6 +47,13 @@ Python code for accessing a PostgreSQL database.
 
 # PyGreSQL releases have execute bits on all files
 find -type f -exec chmod 644 {} +
+%if 0%{?rhel} == 10
+# setuptools of RHEL 10 is 69, which does not support PEP 639 license
+# metadata:
+sed -i -e 's/"setuptools>=77"/"setuptools>=69"/' \
+	-e 's/^license = "PostgreSQL"$/license = {text = "PostgreSQL"}/' \
+	-e '/^license-files = /d' pyproject.toml
+%endif
 
 %build
 %pyproject_wheel
@@ -60,6 +73,11 @@ find -type f -exec chmod 644 {} +
 %{python3_sitearch}/pgdb/*py*
 
 %changelog
+* Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 6.3.0-1PGDG
+- Update to 6.3.0 on Fedora, RHEL 10 and SLES 16, per changes described at:
+  https://pygresql.org/contents/changelog.html
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/871
+
 * Thu Sep 10 2026 Devrim Gündüz <devrim@gunduz.org> - 6.2.3-3PGDG
 - Add missing BR
 
