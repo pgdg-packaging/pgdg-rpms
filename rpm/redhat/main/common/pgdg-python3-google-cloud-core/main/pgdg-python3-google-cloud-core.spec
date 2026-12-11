@@ -55,7 +55,7 @@
 
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
-Version:	2.9.0
+Version:	2.9.1
 Release:	1PGDG%{?dist}
 Summary:	Google Cloud API client core library
 %if ! 0%{?suse_version}
@@ -106,6 +106,11 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.1-1PGDG
+- Update to 2.9.1 per changes described at:
+  https://pypi.org/project/google-cloud-core/2.9.1/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/880
+
 * Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.0-1PGDG
 - Update to 2.9.0 per changes described at:
   https://pypi.org/project/google-cloud-core/2.9.0/
