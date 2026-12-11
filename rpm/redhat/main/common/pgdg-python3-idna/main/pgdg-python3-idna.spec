@@ -4,7 +4,7 @@
 %global	pymodname idna
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	3.21
+Version:	3.22
 Release:	1PGDG%{?dist}
 Summary:	Internationalized Domain Names in Applications (IDNA)
 
@@ -43,6 +43,11 @@ protocol as specified in RFC 5891.
 %{python3_sitelib}/%{pymodname}-%{version}.dist-info/
 
 %changelog
+* Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 3.22-1PGDG
+- Update to 3.22 per changes described at:
+  https://github.com/kjd/idna/releases/tag/v3.22
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/882
+
 * Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 3.21-1PGDG
 - Update to 3.21 per changes described at:
   https://github.com/kjd/idna/releases/tag/v3.21
