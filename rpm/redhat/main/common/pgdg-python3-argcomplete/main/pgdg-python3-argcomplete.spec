@@ -4,7 +4,7 @@
 
 Name:		python%{python3_pkgversion}-%{modname}
 Summary:	Bash tab completion for argparse
-Version:	3.8.0
+Version:	3.9.1
 Release:	1PGDG%{?dist}
 License:	Apache-2.0
 URL:		https://github.com/kislyuk/%{modname}
@@ -81,6 +81,12 @@ sed -i '/^#!/d' argcomplete/scripts/*.py
 %{python3_sitelib}/argcomplete/scripts/__pycache__/*.py*
 
 %changelog
+* Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 3.9.1-1PGDG
+- Update to 3.9.1 per changes described at:
+  https://github.com/kislyuk/argcomplete/releases/tag/v3.9.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/870 and
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/872
+
 * Sun Nov 22 2026 Devrim Gunduz <devrim@gunduz.org> - 3.8.0-1PGDG
 - Update to 3.8.0 per changes described at:
   https://github.com/kislyuk/argcomplete/releases/tag/v3.8.0
