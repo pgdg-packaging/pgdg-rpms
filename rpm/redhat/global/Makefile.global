@@ -19,6 +19,14 @@ PG17MINORVERSION = 17.12
 PG18MINORVERSION = 18.7
 PG19MINORVERSION = 19.0
 
+# The PostgreSQL major release that the common packages are built against.
+# PostgreSQL 19 and later are not supported on RHEL 8, so use 18 there.
+ifeq ($(shell rpm --eval '%{?rhel}'),8)
+COMMONPGVERSION = 18
+else
+COMMONPGVERSION = 19
+endif
+
 prep:
 	if [ -f dead.package ]; then echo "This package is marked as dead. Build won't continue"; exit 1; fi
 
