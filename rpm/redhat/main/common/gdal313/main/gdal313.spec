@@ -523,6 +523,10 @@ done
 %{__mv} %{buildroot}/%{gdalinstdir}/lib64/python%{pyver}/site-packages/GDAL-%{version}-py*.egg-info/ %{buildroot}/%{python3_sitearch}/GDAL-%{version}-py*.egg-info/
 %{__mv} %{buildroot}/%{gdalinstdir}/lib64/python%{pyver}/site-packages/osgeo %{buildroot}/%{python3_sitearch}/osgeo/
 %{__mv} %{buildroot}/%{gdalinstdir}/lib64/python%{pyver}/site-packages/osgeo_utils %{buildroot}/%{python3_sitearch}/osgeo_utils
+%if 0%{?suse_version}
+# SUSE does not rewrite the "#!python" shebang of the scripts:
+sed -i '1s|^#!python$|#!%{__python3}|' %{buildroot}%{gdalinstdir}/bin/*.py
+%endif
 %endif
 
 # Install linker config file:
@@ -641,6 +645,8 @@ done
 - Add the missing BuildRequires, which the builders happened to have:
   blosc (RHEL, SLES 15), SFCGAL (Amazon Linux 2023), zstd, MariaDB and
   libxml2 (SUSE), and OpenSSL (SLES 16). Require pgdg-blosc on RHEL.
+- SLES 16: fix the shebang of the Python scripts, which was "#!python",
+  so they could not be run directly.
 
 * Wed Nov 11 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.3-11PGDG
 - Remove the unused libdap-devel BuildRequires. GDAL removed the DODS
