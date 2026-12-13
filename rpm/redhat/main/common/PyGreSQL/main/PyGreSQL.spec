@@ -7,7 +7,7 @@ Version:	6.2.3
 Release:	3PGDG%{?dist}
 %else
 Version:	6.3.0
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %endif
 Summary:	A Python client library for PostgreSQL
 
@@ -47,6 +47,9 @@ Python code for accessing a PostgreSQL database.
 
 # PyGreSQL releases have execute bits on all files
 find -type f -exec chmod 644 {} +
+# The trove-classifiers module of SLES 16 does not know Python 3.15 yet, and
+# setuptools rejects pyproject.toml when it is installed:
+%{__sed} -i '/"Programming Language :: Python :: 3\.15",/d' pyproject.toml
 %if 0%{?rhel} == 10
 # setuptools of RHEL 10 is 69, which does not support PEP 639 license
 # metadata:
@@ -73,6 +76,10 @@ sed -i -e 's/"setuptools>=77"/"setuptools>=69"/' \
 %{python3_sitearch}/pgdb/*py*
 
 %changelog
+* Sun Dec 13 2026 Devrim Gunduz <devrim@gunduz.org> - 6.3.0-2PGDG
+- Fix build on SLES 16: Remove the Python 3.15 classifier, which the
+  trove-classifiers module there does not know yet.
+
 * Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 6.3.0-1PGDG
 - Update to 6.3.0 on Fedora, RHEL 10 and SLES 16, per changes described at:
   https://pygresql.org/contents/changelog.html
