@@ -49,8 +49,8 @@
 # https://bugzilla.redhat.com/show_bug.cgi?id=1490492
 
 Name:		%{sname}313
-Version:	%{gdalmajorversion}.3
-Release:	11PGDG%{?dist}
+Version:	%{gdalmajorversion}.4
+Release:	1PGDG%{?dist}
 Summary:	GIS file format library
 License:	MIT
 URL:		https://www.gdal.org
@@ -81,14 +81,24 @@ BuildRequires:	ant cmake gcc-c++ bison pgdg-srpm-macros >= 1.0.52
 %if 0%{?suse_version} == 1500
 # %%build and %%install use GCC 13 there
 BuildRequires:	gcc13 gcc13-c++
+BuildRequires:	blosc-devel
 %endif
+%if 0%{?suse_version}
+BuildRequires:	libmariadb-devel libxml2-devel
+%endif
+%if 0%{?suse_version} >= 1600
+# Otherwise libressl-devel may be picked
+BuildRequires:	libopenssl-devel
+%endif
+BuildRequires:	libzstd-devel
 
 # Amazon Linux 2023 does not have armadillo, cfitsio, freexl, libarrow,
-# libdeflate, libkml, netcdf, shapelib, SFCGAL and gpsbabel. GDAL builds
+# libdeflate, libkml, netcdf, shapelib and gpsbabel. GDAL builds
 # without the drivers that need them there.
 # RHEL: our pgdg-* packages under /usr/pgdg-*, instead of the EPEL ones:
 %if 0%{?rhel}
-BuildRequires:	pgdg-armadillo-devel pgdg-cfitsio-devel pgdg-freexl-devel
+BuildRequires:	pgdg-armadillo-devel pgdg-blosc-devel pgdg-cfitsio-devel
+BuildRequires:	pgdg-freexl-devel
 BuildRequires:	pgdg-hdf-devel pgdg-hdf5-devel pgdg-libdeflate-devel
 BuildRequires:	pgdg-libgta-devel pgdg-libkml-devel pgdg-netcdf-devel
 BuildRequires:	pgdg-xerces-c-devel
@@ -252,12 +262,10 @@ BuildRequires:	libtirpc-devel
 %if ! 0%{?rhel} || 0%{?rhel} < 10
 BuildRequires:	qhull-devel
 %endif
-%if 0%{?fedora} >= 42 || 0%{?rhel} >= 9
+%if 0%{?fedora} >= 42 || 0%{?rhel} >= 9 || 0%{?amzn} == 2023
 BuildRequires:	SFCGAL-devel >= 2.0.0
 %else
-%if ! 0%{?amzn}
 BuildRequires:	SFCGAL-devel
-%endif
 %endif
 %if 0%{?suse_version} == 1500
 %endif
@@ -311,7 +319,8 @@ Requires:	geos%{geosmajorversion} >= %{geosfullversion}
 %if 0%{?rhel}
 # These are found through the rpath, so require them by name (their sonames
 # are filtered out below):
-Requires:	pgdg-armadillo%{?_isa} pgdg-cfitsio%{?_isa} pgdg-freexl%{?_isa}
+Requires:	pgdg-armadillo%{?_isa} pgdg-blosc%{?_isa} pgdg-cfitsio%{?_isa}
+Requires:	pgdg-freexl%{?_isa}
 Requires:	pgdg-hdf%{?_isa} pgdg-hdf5%{?_isa} pgdg-libdeflate%{?_isa}
 Requires:	pgdg-libgta%{?_isa} pgdg-libkml%{?_isa} pgdg-netcdf%{?_isa}
 Requires:	pgdg-xerces-c%{?_isa} pgdg-gpsbabel
@@ -520,6 +529,12 @@ done
 %{__mkdir} -p %{buildroot}%{_sysconfdir}/ld.so.conf.d/
 %{__install} %{SOURCE6} %{buildroot}%{_sysconfdir}/ld.so.conf.d/
 
+%if 0%{?suse_version}
+# SUSE does not refresh the linker cache by itself:
+%post libs -p /sbin/ldconfig
+%postun libs -p /sbin/ldconfig
+%endif
+
 %files -f gdal_python_manpages_excludes.txt
 %{gdalinstdir}/bin/gdal
 %{gdalinstdir}/bin/gdal_contour
@@ -618,6 +633,15 @@ done
 %endif
 
 %changelog
+* Sat Dec 12 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.4-1PGDG
+- Update to 3.13.4 per changes described at:
+  https://github.com/OSGeo/gdal/blob/v3.13.4/NEWS.md
+- SUSE: run ldconfig after installing and removing the -libs subpackage.
+  libgdal was not found after a fresh install.
+- Add the missing BuildRequires, which the builders happened to have:
+  blosc (RHEL, SLES 15), SFCGAL (Amazon Linux 2023), zstd, MariaDB and
+  libxml2 (SUSE), and OpenSSL (SLES 16). Require pgdg-blosc on RHEL.
+
 * Wed Nov 11 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.3-11PGDG
 - Remove the unused libdap-devel BuildRequires. GDAL removed the DODS
   driver, the only user of libdap, in 3.5.0.
