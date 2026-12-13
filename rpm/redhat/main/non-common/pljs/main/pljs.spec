@@ -19,7 +19,7 @@
 %endif
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	1.0.6
+Version:	1.0.7
 Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -81,11 +81,13 @@ This package provides JIT support for pljs
 %prep
 %setup -q -n %{sname}-%{version}
 # The GitHub archive has no submodules, so put QuickJS in its place, and
-# apply the patches that the upstream Makefile would apply after cloning it:
+# apply the patches that the upstream Makefile would apply after cloning it
+# (QUICKJS_PATCHES). The Makefile skips the ones that are already applied:
 %{__mkdir_p} deps/quickjs
 tar -xzf %{SOURCE1} -C deps/quickjs --strip-components=1
 patch -p1 < patches/01-shared-lib-build
 patch -p1 < patches/02-unicode-conflict
+patch -p1 < patches/03-bigint-to-string
 %{__cp} -p deps/quickjs/LICENSE LICENSE.quickjs
 
 %build
@@ -132,6 +134,11 @@ sed -i 's/debug_parallel_query/force_parallel_mode/g' sql/pg_parallel_mode.sql e
 %endif
 
 %changelog
+* Sun Dec 13 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.7-1PGDG
+- Update to 1.0.7 per changes described at:
+  https://github.com/plv8/pljs/compare/v1.0.6...v1.0.7
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/884
+
 * Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.6-1PGDG
 - Initial packaging for the PostgreSQL RPM repository.
   Per https://github.com/pgdg-packaging/pgdg-rpms/issues/843
