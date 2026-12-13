@@ -61,6 +61,10 @@ Python client for Consul
 %prep
 %setup -q -n %{name}-%{version}
 
+# The trove-classifiers of SLES 16 and Amazon Linux 2023 do not know Python
+# 3.15 yet, and setuptools refuses to build then:
+sed -i -e '/"Programming Language :: Python :: 3\.15",/d' pyproject.toml
+
 %if ! 0%{?fedora} || 0%{?amzn}
 # setuptools older than 77 cannot read the PEP 639 license metadata:
 sed -i -e 's/^license = "MIT"$/license = {text = "MIT"}/' -e '/^license-files =/d' pyproject.toml
@@ -91,6 +95,8 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
   Per https://github.com/pgdg-packaging/pgdg-rpms/issues/840
 - Use the older license metadata format where setuptools is older than
   77, which cannot read the new one.
+- Remove the Python 3.15 classifier, which SLES 16 and Amazon Linux 2023
+  do not know yet, so the build failed there.
 
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 1.8.0-43PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
