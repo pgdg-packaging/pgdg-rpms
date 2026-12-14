@@ -13,7 +13,7 @@
 
 Name:		python%{python3_pkgversion}-%{pypi_name}
 # NOTICE - Updating this package requires updating python-boto3
-Version:	1.44.23
+Version:	1.45.0
 Release:	42PGDG%{?dist}
 Summary:	Low-level, data-driven core of boto 3
 
@@ -60,10 +60,6 @@ rm -vr tests/integration
 # unable to import "botocore". I'm not 100% sure why this happened but for now
 # just exclude this one test and run all the other functional tests.
 rm -vr tests/functional/leak
-# Allow dateutil 3.x. botocore only uses dateutil.parser, tzutc and tzlocal,
-# which did not change in 3.0.0:
-sed -i 's/python-dateutil>=2.1,<3.0.0/python-dateutil>=2.1/' setup.py setup.cfg
-grep -q "'python-dateutil>=2.1'," setup.py
 
 %build
 %{__python3} setup.py build
@@ -88,6 +84,13 @@ grep -q "'python-dateutil>=2.1'," setup.py
 %{python3_sitelib}/%{pypi_name}/*
 
 %changelog
+* Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 1.45.0-42PGDG
+- Update to 1.45.0 per changes described at:
+  https://pypi.org/project/botocore/1.45.0/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/900
+- Remove the python-dateutil upper bound workaround: upstream allows
+  dateutil < 5 now.
+
 * Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 1.44.23-42PGDG
 - Update to 1.44.23 per changes described at:
   https://pypi.org/project/botocore/1.44.23/
