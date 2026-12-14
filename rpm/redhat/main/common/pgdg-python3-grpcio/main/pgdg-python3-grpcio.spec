@@ -55,7 +55,7 @@
 
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
-Version:	1.86.0
+Version:	1.86.1
 Release:	1PGDG%{?dist}
 Summary:	HTTP/2-based RPC framework
 %if ! 0%{?suse_version}
@@ -157,6 +157,11 @@ export CC=/opt/rh/gcc-toolset-14/root/usr/bin/gcc CXX=/opt/rh/gcc-toolset-14/roo
 %{pgdg_pysitelib}/
 
 %changelog
+* Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 1.86.1-1PGDG
+- Update to 1.86.1 per changes described at:
+  https://github.com/grpc/grpc/releases/tag/v1.86.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/895
+
 * Mon Nov 30 2026 Devrim Gunduz <devrim@gunduz.org> - 1.86.0-1PGDG
 - Update to 1.86.0 per changes described at:
   https://github.com/grpc/grpc/releases/tag/v1.86.0
