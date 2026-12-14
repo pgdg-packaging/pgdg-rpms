@@ -1,9 +1,9 @@
 %global sname check_pgbackrest
 
-%global		_tag REL2_4
+%global		_tag REL2_5
 
 Name:		nagios-plugins-pgbackrest
-Version:	2.4
+Version:	2.5
 Release:	1PGDG%{dist}
 Summary:	pgBackRest backup check plugin for Nagios
 License:	PostgreSQL
@@ -13,11 +13,9 @@ BuildArch:	noarch
 Requires:	perl-JSON
 Requires:	nagios-plugins
 
-%if 0%{?rhel} && 0%{?rhel} >= 8
+%if !0%{?suse_version}
 BuildRequires:	perl-generators
 BuildRequires:	perl-interpreter
-%else
-Requires:	perl-Data-Dumper
 %endif
 Provides:	%{name} = %{version}
 Obsoletes:	check_pgbackrest = 1.7
@@ -40,6 +38,13 @@ check_pgbackrest is designed to monitor pgBackRest backups from Nagios.
 %license LICENSE
 
 %changelog
+* Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> 2.5-1PGDG
+- Update to 2.5 per changes described at:
+  https://github.com/pgstef/check_pgbackrest/releases/tag/REL2_5
+  This version supports pgBackRest 2.55.0 and above only.
+- Remove the perl-Data-Dumper dependency, which is not used anymore.
+- BuildRequire perl-generators on Fedora and Amazon Linux too.
+
 * Fri Jul 5 2024 Devrim Gündüz <devrim@gunduz.org> 2.4-1PGDG
 - Update to 2.4 per changes described at:
   https://github.com/pgstef/check_pgbackrest/releases/tag/REL2_4
