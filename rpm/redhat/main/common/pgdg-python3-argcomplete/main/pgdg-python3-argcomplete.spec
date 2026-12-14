@@ -4,18 +4,17 @@
 
 Name:		python%{python3_pkgversion}-%{modname}
 Summary:	Bash tab completion for argparse
-Version:	3.9.1
+Version:	3.9.2
 Release:	1PGDG%{?dist}
 License:	Apache-2.0
 URL:		https://github.com/kislyuk/%{modname}
-Source0:	https://files.pythonhosted.org/packages/source/a/%{modname}/%{modname}-%{version}.tar.gz
+Source0:	https://github.com/kislyuk/%{modname}/archive/v%{version}/%{modname}-%{version}.tar.gz
 
 # hatchling/hatch-vcs (upstream's real build-system) aren't packaged for
 # every alt-interpreter stack this spec targets (e.g. python3.12 on
 # RHEL 9/10); drop the [build-system]/[tool.hatch.version] tables so
 # this falls back to the PEP 517 default (setuptools+wheel, always
-# available), which is enough since the PyPI sdist already ships a
-# frozen PKG-INFO with the correct version.
+# available). The version is then pinned in %%prep.
 Patch0:		pgdg-python3-argcomplete-removehatchling.patch
 
 BuildRequires: python%{python3_pkgversion}-devel
@@ -46,8 +45,7 @@ resources over the network).}
 %prep
 %autosetup -n argcomplete-%{version} -p0
 # Without hatch-vcs, dynamic=["version"] has nothing to resolve it from
-# and setuptools silently falls back to "0.0.0"; pin it statically since
-# the PyPI sdist's frozen PKG-INFO already confirms this is %{version}.
+# and setuptools silently falls back to "0.0.0"; pin it statically.
 sed -i 's/^dynamic = \["version"\]$/version = "%{version}"/' pyproject.toml
 # Remove useless BRs (aka linters)
 sed -i -r -e '/test = /s/"(coverage|ruff|mypy)"[, ]*//g' pyproject.toml
@@ -81,6 +79,12 @@ sed -i '/^#!/d' argcomplete/scripts/*.py
 %{python3_sitelib}/argcomplete/scripts/__pycache__/*.py*
 
 %changelog
+* Mon Dec 14 2026 Devrim Gunduz <devrim@gunduz.org> - 3.9.2-1PGDG
+- Update to 3.9.2 per changes described at:
+  https://github.com/kislyuk/argcomplete/releases/tag/v3.9.2
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/886
+- Use the GitHub tarball, as 3.9.2 is not available on PyPI.
+
 * Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 3.9.1-1PGDG
 - Update to 3.9.1 per changes described at:
   https://github.com/kislyuk/argcomplete/releases/tag/v3.9.1
