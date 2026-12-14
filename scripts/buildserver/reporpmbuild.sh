@@ -47,12 +47,13 @@ packagename="pgdg-yum"
 
 osrelease="${osmajorversion}"
 
-# The repobuild<major> make targets load ~/.rpmmacros-<major> (RHEL / Rocky Linux /
-# AlmaLinux only), which sets the dist used in Release. Load it for the rpmspec
+# The repobuild<major> make targets set dist to the bare OS major version (RHEL /
+# Rocky Linux / AlmaLinux only), which is used in Release. Set it for the rpmspec
 # calls in global.sh as well, or they expect different RPM names than the ones
-# built, and then nothing is signed or detected as already built:
-if [ -f ~/.rpmmacros-"${osmajorversion}" ]; then
-	rpmspec_extra_args=(--load ~/.rpmmacros-"${osmajorversion}")
+# built, and then nothing is signed or detected as already built. Do not use
+# --load here: rpm on RHEL 8 does not have it.
+if [[ "$git_os" == EL-* ]]; then
+	rpmspec_extra_args=(--define "dist ${osmajorversion}")
 fi
 
 #################################

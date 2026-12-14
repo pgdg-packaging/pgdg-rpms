@@ -13,14 +13,14 @@
 repobfsrpm8testing: prep
 	rpmbuild --define "_sourcedir ." --define "_specdir ." \
 	--define "_builddir ." --define "_srcrpmdir $(HOME)/rpmcommontesting/SRPMS" \
-	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --load ~/.rpmmacros-8 \
+	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --define "dist 8" \
 	--define "pgmajorversion 18" --define "pginstdir /usr/pgsql-18" --define "pgpackageversion 18" \
 	--define "_rpmdir ." --nodeps -bs $(SPECFILE)
 
 repobuild8testing: prep
 	rpmbuild --define "_sourcedir $(PWD)" \
 	--define "_specdir $(PWD)" \
-	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --load ~/.rpmmacros-8 \
+	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --define "dist 8" \
 	--define "_builddir $(HOME)/rpmcommontesting/BUILD" \
 	--define "_srcrpmdir $(HOME)/rpmcommontesting/SRPMS" \
 	--define "_rpmdir $(HOME)/rpmcommontesting/RPMS/" \
@@ -31,14 +31,14 @@ repobuild8testing: prep
 repobfsrpm9testing: prep
 	rpmbuild --define "_sourcedir ." --define "_specdir ." \
 	--define "_builddir ." --define "_srcrpmdir $(HOME)/rpmcommontesting/SRPMS" \
-	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --load ~/.rpmmacros-9 \
+	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --define "dist 9" \
 	--define "pgmajorversion 18" --define "pginstdir /usr/pgsql-18" --define "pgpackageversion 18" \
 	--define "_rpmdir ." --nodeps -bs $(SPECFILE)
 
 repobuild9testing: prep
 	rpmbuild --define "_sourcedir $(PWD)" \
 	--define "_specdir $(PWD)" \
-	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --load ~/.rpmmacros-9 \
+	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --define "dist 9" \
 	--define "_builddir $(HOME)/rpmcommontesting/BUILD" \
 	--define "_srcrpmdir $(HOME)/rpmcommontesting/SRPMS" \
 	--define "_rpmdir $(HOME)/rpmcommontesting/RPMS/" \
@@ -49,14 +49,14 @@ repobuild9testing: prep
 repobfsrpm10testing: prep
 	rpmbuild --define "_sourcedir ." --define "_specdir ." \
 	--define "_builddir ." --define "_srcrpmdir $(HOME)/rpmcommontesting/SRPMS" \
-	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --load ~/.rpmmacros-10 \
+	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --define "dist 10" \
 	--define "pgmajorversion 18" --define "pginstdir /usr/pgsql-18" --define "pgpackageversion 18" \
 	--define "_rpmdir ." --nodeps -bs $(SPECFILE)
 
 repobuild10testing: prep
 	rpmbuild --define "_sourcedir $(PWD)" \
 	--define "_specdir $(PWD)" \
-	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --load ~/.rpmmacros-10 \
+	--define "_buildrootdir $(HOME)/rpmcommontesting/BUILDROOT" --define "dist 10" \
 	--define "_builddir $(HOME)/rpmcommontesting/BUILD" \
 	--define "_srcrpmdir $(HOME)/rpmcommontesting/SRPMS" \
 	--define "_rpmdir $(HOME)/rpmcommontesting/RPMS/" \

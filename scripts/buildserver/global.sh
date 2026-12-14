@@ -143,8 +143,8 @@ log_build_failure() {
 
 # Extra arguments for every rpmspec call below, for builds that rpmbuild with
 # more than the default macros, so that the RPM names match what was built.
-# reporpmbuild.sh sets it to (--load ~/.rpmmacros-<OS major version>), the
-# same file its make targets load.
+# reporpmbuild.sh sets it to (--define "dist <OS major version>"), like its make
+# targets do.
 rpmspec_extra_args=()
 
 # Run rpmspec with rpmspec_extra_args and the defines of the given PostgreSQL
