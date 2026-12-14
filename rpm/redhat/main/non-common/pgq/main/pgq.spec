@@ -15,8 +15,8 @@
 
 Summary:	Generic Queue for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
-Version:	3.5.2
-Release:	4PGDG%{?dist}
+Version:	3.5.3
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -98,6 +98,10 @@ export PG_CONFIG=%{pginstdir}/bin/pg_config
 %endif
 
 %changelog
+* Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 3.5.3-1PGDG
+- Update to 3.5.3 per changes described at:
+  https://github.com/pgq/pgq/releases/tag/v3.5.3
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 3.5.2-4PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
