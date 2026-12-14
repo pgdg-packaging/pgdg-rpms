@@ -3,8 +3,8 @@
 %global		debug_package %{nil}
 
 Name:		CGAL
-Version:	6.1.2
-Release:	3PGDG%{?dist}
+Version:	6.1.4
+Release:	1PGDG%{?dist}
 Summary:	Computational Geometry Algorithms Library
 License:	GPL-3.0-or-later AND LGPL-3.0-or-later
 URL:		https://www.cgal.org/
@@ -137,6 +137,11 @@ export CXX="g++-13"
 %doc %{_docdir}/%{name}-doc/CHANGES.md
 
 %changelog
+* Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 6.1.4-1PGDG
+- Update to 6.1.4 per changes described at:
+  https://github.com/CGAL/cgal/releases/tag/v6.1.3
+  https://github.com/CGAL/cgal/releases/tag/v6.1.4
+
 * Wed Oct 21 2026 Devrim Gunduz <devrim@gunduz.org> - 6.1.2-3PGDG
 - Add RHEL 9 and 10 support, so that SFCGAL does not need the EPEL CGAL
   package there. Per https://github.com/pgdg-packaging/pgdg-rpms/issues/422
