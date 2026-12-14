@@ -4,11 +4,11 @@
 %global srcname python-%{modname}
 
 %{expand: %%global py3ver %(echo `%{__python3} -c "import sys; sys.stdout.write(sys.version[:4])"`)}
-%global python3_sitelib %(%{__python3} -c "from distutils.sysconfig import get_python_lib; print(get_python_lib())")
+%global python3_sitelib %(%{__python3} -Esc "import sysconfig; print(sysconfig.get_path('purelib', vars={'platbase': '/usr', 'base': '%{_prefix}'}))")
 
 Name:		python%{python3_pkgversion}-%{modname}
 Version:	0.4.5
-Release:	53PGDG%{?dist}
+Release:	54PGDG%{?dist}
 Summary:	A python client library for etcd
 
 License:	MIT
@@ -46,6 +46,12 @@ Requires:	python%{python3_pkgversion}-dnspython >= 1.13.0
 %endif
 %endif
 
+%if 0%{?fedora} && 0%{?fedora} >= 45
+# Fedora 45 dropped python3-etcd. Replace the Fedora 44 one on upgrades:
+Provides:	python3-%{modname} = %{version}-%{release}
+Obsoletes:	python3-%{modname} < 0.5.0
+%endif
+
 %description
 Client library for interacting with an etcd service, providing Python
 access to the full etcd REST API. Includes authentication, accessing
@@ -68,6 +74,13 @@ election.
 %{python3_sitelib}/*
 
 %changelog
+* Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 0.4.5-54PGDG
+- Add Fedora 45 support: Fedora 45 does not ship python3-etcd anymore, so
+  patroni-etcd could not be installed there. Obsolete the python3-etcd of
+  Fedora 44 on upgrades.
+- Do not use distutils to find the site-packages directory, as it is not
+  in Python 3.12 and later.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 0.4.5-53PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
