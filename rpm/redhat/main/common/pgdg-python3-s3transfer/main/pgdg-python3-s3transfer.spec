@@ -10,8 +10,8 @@
 %global	modname s3transfer
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	0.19.3
-Release:	43PGDG%{?dist}
+Version:	0.19.4
+Release:	42PGDG%{?dist}
 Summary:	An Amazon S3 Transfer Manager
 
 License:	Apache-2.0
@@ -48,6 +48,11 @@ S3transfer is a Python library for managing Amazon S3 transfers.
 %{python3_sitelib}/%{modname}/
 
 %changelog
+* Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 0.19.4-42PGDG
+- Update to 0.19.4 per changes described at:
+  https://pypi.org/project/s3transfer/0.19.4/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/902
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 0.19.3-43PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
