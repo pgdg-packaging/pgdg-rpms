@@ -6,8 +6,8 @@
 
 Summary:	A Template for PostgreSQL HA with ZooKeeper, etcd or Consul
 Name:		patroni
-Version:	4.1.5
-Release:	9PGDG%{?dist}
+Version:	4.1.6
+Release:	1PGDG%{?dist}
 License:	MIT
 Source0:	https://github.com/patroni/%{name}/archive/v%{version}.tar.gz
 Source1:	%{name}.service
@@ -286,6 +286,11 @@ fi
 %files -n %{name}-zookeeper
 
 %changelog
+* Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 4.1.6-1PGDG
+- Update to 4.1.6, per changes described at:
+  https://github.com/patroni/patroni/blob/master/docs/releases.rst#version-416
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/901
+
 * Wed Nov 18 2026 Devrim Gunduz <devrim@gunduz.org> - 4.1.5-9PGDG
 - Do not restart patroni.service on package upgrade when
   /etc/patroni/no-restart-on-upgrade exists. Restarting Patroni stops the
