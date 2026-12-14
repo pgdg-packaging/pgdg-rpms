@@ -1,6 +1,6 @@
 Name:		pgdg-redhat-repo
 Version:	42.0
-Release:	71.rhel%{dist}PGDG
+Release:	72.rhel%{dist}PGDG
 Summary:	PostgreSQL PGDG RPMs - Yum Repository Configuration for Red Hat / Rocky Linux / AlmaLinux
 License:	PostgreSQL
 URL:		https://yum.postgresql.org
@@ -83,6 +83,9 @@ exit 0
 %{_sysconfdir}/pki/rpm-gpg/*
 
 %changelog
+* Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-72PGDG
+- Remove v14 repos
+
 * Thu Nov 19 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-71PGDG
 - Add PostgreSQL 19 stable repos
 

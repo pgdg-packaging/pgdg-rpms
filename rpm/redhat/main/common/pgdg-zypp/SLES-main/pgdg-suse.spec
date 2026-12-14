@@ -1,6 +1,6 @@
 Name:		pgdg-suse-repo
 Version:	42.0
-Release:	53PGDG
+Release:	54PGDG
 Summary:	PostgreSQL PGDG RPMs - Zypper Repository Configuration for SuSE Enterprise Linux
 License:	PostgreSQL
 URL:		https://zypp.postgresql.org
@@ -40,6 +40,9 @@ This package contains zypper configuration for SuSE Enterprise Linux.
 %{_sysconfdir}/pki/PGDG-RPM-GPG-KEY-SLES1*
 
 %changelog
+* Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-54PGDG
+- Remove v14 repos
+
 * Thu Nov 19 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-53PGDG
 - Add PostgreSQL 19 stable repos
 

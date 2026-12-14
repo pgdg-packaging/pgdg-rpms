@@ -1,6 +1,6 @@
 Name:		pgdg-redhat-nonfree-repo
 Version:	42.0
-Release:	23PGDG
+Release:	24PGDG
 Summary:	PostgreSQL PGDG RPMs - DNF Repository Configuration for RHEL / Rocky Linux / AlmaLinux NonFree
 License:	PostgreSQL
 URL:		https://yum.postgresql.org
@@ -71,6 +71,9 @@ exit 0
 %{_sysconfdir}/pki/rpm-gpg/*
 
 %changelog
+* Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-24PGDG
+- Remove v14 repos
+
 * Thu Nov 19 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-23PGDG
 - Add v19 stable repo.
 

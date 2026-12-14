@@ -51,16 +51,8 @@ gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
 repo_gpgcheck = 1
 
-[pgdg14-nonfree]
-name=PostgreSQL 14 for RHEL / Rocky Linux / AlmaLinux $releasever_major.$releasever_minor - $basearch - NonFree
-baseurl=https://download.postgresql.org/pub/repos/yum/non-free/14/redhat/rhel-$releasever_major.$releasever_minor-$basearch
-enabled=1
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
-repo_gpgcheck = 1
-
 # PGDG for RHEL / Rocky Linux / AlmaLinux Updates Testing repositories. (These packages should not be used in production)
-# Available for 14 and above.
+# Available for 15 and above.
 
 [pgdg20-updates-testing-nonfree]
 name=PostgreSQL 20 for RHEL / Rocky Linux / AlmaLinux $releasever_major.$releasever_minor - $basearch - NonFree - Updates testing
@@ -105,14 +97,6 @@ repo_gpgcheck = 1
 [pgdg15-updates-testing-nonfree]
 name=PostgreSQL 15 for RHEL / Rocky Linux / AlmaLinux $releasever_major.$releasever_minor - $basearch - NonFree - Updates testing
 baseurl=https://download.postgresql.org/pub/repos/yum/non-free/testing/15/redhat/rhel-$releasever_major.$releasever_minor-$basearch
-enabled=0
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
-repo_gpgcheck = 1
-
-[pgdg14-updates-testing-nonfree]
-name=PostgreSQL 14 for RHEL / Rocky Linux / AlmaLinux $releasever_major.$releasever_minor - $basearch - NonFree - Updates testing
-baseurl=https://download.postgresql.org/pub/repos/yum/non-free/testing/14/redhat/rhel-$releasever_major.$releasever_minor-$basearch
 enabled=0
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
@@ -200,22 +184,6 @@ gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
 repo_gpgcheck = 1
 
-[pgdg14-nonfree-source]
-name=PostgreSQL 14 for RHEL / Rocky Linux / AlmaLinux $releasever_major.$releasever_minor - $basearch - NonFree - Source
-baseurl=https://dnf-srpms.postgresql.org/srpms/non-free/14/redhat/rhel-$releasever_major.$releasever_minor-$basearch
-enabled=0
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
-repo_gpgcheck = 1
-
-[pgdg14-nonfree-updates-testing-source]
-name=PostgreSQL 14 for RHEL / Rocky Linux / AlmaLinux $releasever_major.$releasever_minor - $basearch - NonFree - Source update testing
-baseurl=https://dnf-srpms.postgresql.org/srpms/non-free/testing/14/redhat/rhel-$releasever_major.$releasever_minor-$basearch
-enabled=0
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
-repo_gpgcheck = 1
-
 # Debuginfo/debugsource packages for non-free repos
 
 [pgdg18-nonfree-debuginfo]
@@ -249,12 +217,3 @@ enabled=0
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
 repo_gpgcheck = 1
-
-[pgdg14-nonfree-debuginfo]
-name=PostgreSQL 14 for RHEL / Rocky / AlmaLinux $releasever_major.$releasever_minor - $basearch - NonFree - Debuginfo
-baseurl=https://dnf-debuginfo.postgresql.org/debug/non-free/14/redhat/rhel-$releasever_major.$releasever_minor-$basearch
-enabled=0
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL-nonfree
-repo_gpgcheck = 1
-

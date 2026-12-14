@@ -1,6 +1,6 @@
 Name:		pgdg-amazonlinux-repo
 Version:	42.0
-Release:	69.al%{dist}PGDG
+Release:	70.al%{dist}PGDG
 Summary:	PostgreSQL PGDG RPMs - DNF Repository Configuration for Amazon Linux 2023
 License:	PostgreSQL
 URL:		https://yum.postgresql.org
@@ -46,6 +46,9 @@ key for PGDG RPMs.
 %{_sysconfdir}/pki/rpm-gpg/*
 
 %changelog
+* Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-70PGDG
+- Remove v14 repos
+
 * Thu Nov 19 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-69PGDG
 - Add PostgreSQL 19 stable repos
 

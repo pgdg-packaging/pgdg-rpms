@@ -1,6 +1,6 @@
 Name:		pgdg-fedora-repo
 Version:	42.0
-Release:	49PGDG
+Release:	50PGDG
 Summary:	PostgreSQL PGDG RPMs - Yum Repository Configuration for Fedora
 License:	PostgreSQL
 URL:		https://yum.postgresql.org
@@ -35,6 +35,9 @@ key for PGDG RPMs.
 %{_sysconfdir}/pki/rpm-gpg/*
 
 %changelog
+* Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-50PGDG
+- Remove v14 repos
+
 * Thu Nov 19 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-49PGDG
 - Add PostgreSQL 19 stable repos
 
