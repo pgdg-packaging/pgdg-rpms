@@ -59,7 +59,12 @@ BuildRequires:	java-21-openjdk-devel
 Requires:	java-21-openjdk
 %else
 BuildRequires:	java-devel
+%if 0%{?fedora}
+# Fedora only ships JDK 25 and java-latest: no JDK 11/17/21 to pin.
+Requires:	java-headless
+%else
 Requires:	java
+%endif
 %endif
 %endif
 %endif
@@ -174,7 +179,8 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_ar
 %changelog
 * Tue Dec 15 2026 Devrim Gündüz <devrim@gunduz.org> - 2.4.0-2PGDG
 - RHEL: Require any of java-11/17/21-openjdk-headless instead of the
-  pinned full JDK, so that no X11 libraries are pulled in. Per
+  pinned full JDK, so that no X11 libraries are pulled in. Fedora:
+  Require java-headless instead of java, for the same reason. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/907
 
 * Wed Nov 25 2026 Devrim Gündüz <devrim@gunduz.org> - 2.4.0-1PGDG
