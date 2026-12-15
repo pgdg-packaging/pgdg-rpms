@@ -17,7 +17,7 @@
 %endif
 
 Name:		pgdg-%{sname}
-Version:	15.8.0
+Version:	15.8.1
 Release:	1PGDG%{?dist}
 Summary:	Fast C++ matrix library with syntax similar to MATLAB and Octave
 License:	Apache-2.0
@@ -112,6 +112,9 @@ sed -i 's/\r//' README.md
 %{armadilloinstdir}/share/
 
 %changelog
+* Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 15.8.1-1PGDG
+- Update to 15.8.1. Per https://github.com/pgdg-packaging/pgdg-rpms/issues/905
+
 * Sun Nov 22 2026 Devrim Gunduz <devrim@gunduz.org> - 15.8.0-1PGDG
 - Update to 15.8.0
 
