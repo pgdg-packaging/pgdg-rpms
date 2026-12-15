@@ -29,8 +29,8 @@
 %global python3_sitearch %(%{__python3} -Esc "import sysconfig; print(sysconfig.get_path('platlib', vars={'platbase': '/usr', 'base': '%{_prefix}'}))")
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	2.7.0
-Release:	3PGDG%{?dist}
+Version:	2.8.1
+Release:	1PGDG%{?dist}
 Summary:	HTTP library with thread-safe connection pooling, file post, and more
 
 License:	MIT
@@ -112,6 +112,12 @@ export HATCH_METADATA_CLASSIFIERS_NO_VERIFY=1
 %{python3_sitelib}/%{modname}/*
 
 %changelog
+* Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 2.8.1-1PGDG
+- Update to 2.8.1 per changes described at
+  https://github.com/urllib3/urllib3/releases/tag/2.8.1 . Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/906
+- Refresh urllib3-pyproject.toml.patch for the 2.8.1 pyproject.toml.
+
 * Wed Oct 07 2026 Devrim Gunduz <devrim@gunduz.org> - 2.7.0-3PGDG
 - Package src/urllib3/_version.py: it is in .gitignore, so hatchling left it
   out of the wheel, and "import urllib3" failed. Per

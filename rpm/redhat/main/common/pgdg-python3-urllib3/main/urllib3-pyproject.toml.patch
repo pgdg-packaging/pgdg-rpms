@@ -9,8 +9,8 @@
  build-backend = "hatchling.build"
  
  [project]
-@@ -129,11 +129,8 @@
- "Issue tracker" = "https://github.com/urllib3/urllib3/issues"
+@@ -145,11 +145,8 @@
+ "Security policy" = "https://urllib3.readthedocs.io/en/latest/security.html"
  
  [tool.hatch.version]
 -source = "vcs"
