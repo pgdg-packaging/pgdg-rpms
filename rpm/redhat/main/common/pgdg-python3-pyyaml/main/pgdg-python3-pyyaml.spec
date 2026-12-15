@@ -29,7 +29,7 @@
 %global python3_sitearch %(%{__python3} -Esc "import sysconfig; print(sysconfig.get_path('platlib', vars={'platbase': '/usr', 'base': '%{_prefix}'}))")
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	6.0.4
+Version:	6.0.5
 Release:	1PGDG%{?dist}
 Summary:	HTTP library with thread-safe connection pooling, file post, and more
 
@@ -80,6 +80,13 @@ export HATCH_METADATA_CLASSIFIERS_NO_VERIFY=1
 %{python3_sitearch}/yaml/*
 
 %changelog
+* Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 6.0.5-1PGDG
+- Update to 6.0.5 per changes described at:
+  https://github.com/yaml/pyyaml/releases/tag/6.0.5
+  This release limits the base60 integer parsing (CVE-2026-142207) and fixes
+  merge key regressions of 6.0.4.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/904
+
 * Sun Nov 22 2026 Devrim Gunduz <devrim@gunduz.org> - 6.0.4-1PGDG
 - Update to 6.0.4 per changes described at:
   https://github.com/yaml/pyyaml/releases/tag/6.0.4
