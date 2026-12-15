@@ -117,6 +117,11 @@ export HATCH_METADATA_CLASSIFIERS_NO_VERIFY=1
   https://github.com/urllib3/urllib3/releases/tag/2.8.1 . Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/906
 - Refresh urllib3-pyproject.toml.patch for the 2.8.1 pyproject.toml.
+- Security update: fixes CVE-2026-141412 (proxy headers disclosed through
+  tunnels in low-level redirects), CVE-2026-141413 (multi-member gzip
+  streaming can repeat data and exhaust memory), CVE-2026-141414 (denial of
+  service on chunked responses with negative chunk sizes) and CVE-2026-141415
+  (infinite loop in chunked Brotli streaming with brotlicffi).
 
 * Wed Oct 07 2026 Devrim Gunduz <devrim@gunduz.org> - 2.7.0-3PGDG
 - Package src/urllib3/_version.py: it is in .gitignore, so hatchling left it
