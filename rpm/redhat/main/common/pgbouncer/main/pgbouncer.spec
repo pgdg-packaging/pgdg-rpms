@@ -5,8 +5,8 @@
 %{!?runselftest:%global runselftest 0}
 
 Name:		pgbouncer
-Version:	1.26.1
-Release:	1PGDG%{?dist}
+Version:	1.26.2
+Release:	42PGDG%{?dist}
 Summary:	Lightweight connection pooler for PostgreSQL
 License:	MIT and BSD
 URL:		https://www.pgbouncer.org/
@@ -209,6 +209,15 @@ fi
 %attr(755,pgbouncer,pgbouncer) %dir /var/run/%{name}
 
 %changelog
+* Tue Dec 15 2026 Devrim Gündüz <devrim@gunduz.org> - 1.26.2-42PGDG
+- Update to 1.26.2 per changes described at:
+  https://www.pgbouncer.org/changelog.html#pgbouncer-126x
+  This release fixes ten security issues: CVE-2026-145678,
+  CVE-2026-145679, CVE-2026-145680, CVE-2026-145681, CVE-2026-145682,
+  CVE-2026-145683, CVE-2026-145684, CVE-2026-145685, CVE-2026-145686
+  and CVE-2026-145687. It also fixes a crash when a database is killed
+  while one of its clients is logging in, and the build with OpenSSL 4.0.
+
 * Wed Oct 14 2026 Devrim Gündüz <devrim@gunduz.org> - 1.26.1-1PGDG
 - Update to 1.26.1 per changes described at:
   https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_26_1
