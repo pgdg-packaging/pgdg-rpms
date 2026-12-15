@@ -26,7 +26,7 @@
 Summary:	Java stored procedures, triggers, and functions for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	%{pljavamajver}.%{pljavamidver}.%{pljavaminver}
-Release:	9PGDG%{?dist}
+Release:	10PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -44,9 +44,12 @@ URL:		http://tada.github.io/%{sname}/
 Source0:	https://github.com/tada/%{sname}/archive/V%{relver}.tar.gz
 Source1:	%{sname}.pom
 
+# On RHEL, any of the OpenJDK 11, 17 or 21 headless runtimes is enough: the
+# JVM is loaded at run time, and no X11 libraries are needed. Per
+# https://github.com/pgdg-packaging/pgdg-rpms/issues/907
 %if 0%{?rhel} == 8
 BuildRequires:	java-11-openjdk-devel
-Requires:	java-11-openjdk
+Requires:	(java-11-openjdk-headless or java-17-openjdk-headless or java-21-openjdk-headless)
 %else
 %if 0%{?amzn} == 2023
 BuildRequires:	java-25-amazon-corretto-devel
@@ -59,7 +62,11 @@ BuildRequires:	java-21-openjdk-devel
 Requires:	java-21-openjdk
 %else
 BuildRequires:	java-devel
+%if 0%{?rhel} >= 9
+Requires:	(java-11-openjdk-headless or java-17-openjdk-headless or java-21-openjdk-headless)
+%else
 Requires:	java
+%endif
 %endif
 %endif
 %endif
@@ -154,6 +161,11 @@ done
 %{pginstdir}/share/%{sname}/%{sname}-api-%{version}.jar
 
 %changelog
+* Tue Dec 15 2026 Devrim Gündüz <devrim@gunduz.org> - 1.6.10-10PGDG
+- RHEL: Require any of java-11/17/21-openjdk-headless instead of a
+  pinned or unversioned full JDK, so that no X11 libraries are pulled
+  in. Per https://github.com/pgdg-packaging/pgdg-rpms/issues/907
+
 * Tue Nov 10 2026 Devrim Gündüz <devrim@gunduz.org> - 1.6.10-9PGDG
 - SLES 16: Pin java-21-openjdk and point JAVA_HOME to it, as SLES 16
   has no java-openjdk alternatives link.

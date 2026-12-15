@@ -16,7 +16,7 @@
 Summary:	PostgreSQL Foreign Data Wrapper (FDW) for the hdfs
 Name:		%{sname}_%{pgmajorversion}
 Version:	2.4.0
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -33,19 +33,22 @@ Source0:	https://github.com/EnterpriseDB/%{sname}/archive/v%{version}.tar.gz
 URL:		https://github.com/EnterpriseDB/%{sname}
 BuildRequires:	postgresql%{pgmajorversion}-devel
 BuildRequires:	libxml2-devel javapackages-tools gcc-c++
+# On RHEL, any of the OpenJDK 11, 17 or 21 headless runtimes is enough: the
+# JVM is loaded at run time, and no X11 libraries are needed. Per
+# https://github.com/pgdg-packaging/pgdg-rpms/issues/907
 %if 0%{?rhel} == 8
 BuildRequires:	java-11-openjdk-devel
-Requires:	java-11-openjdk
+Requires:	(java-11-openjdk-headless or java-17-openjdk-headless or java-21-openjdk-headless)
 # %%javac and %%jar use %%{java_home}, which defaults to JDK 8 on RHEL 8:
 %global java_home /usr/lib/jvm/java-11-openjdk
 %else
 %if 0%{?rhel} == 9
 BuildRequires:	java-17-openjdk-devel
-Requires:	java-17-openjdk
+Requires:	(java-11-openjdk-headless or java-17-openjdk-headless or java-21-openjdk-headless)
 %else
 %if 0%{?rhel} == 10
 BuildRequires:	java-21-openjdk-devel
-Requires:	java-21-openjdk
+Requires:	(java-11-openjdk-headless or java-17-openjdk-headless or java-21-openjdk-headless)
 %else
 %if 0%{?amzn} == 2023
 BuildRequires:	java-25-amazon-corretto-devel
@@ -169,6 +172,11 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_ar
 %endif
 
 %changelog
+* Tue Dec 15 2026 Devrim Gündüz <devrim@gunduz.org> - 2.4.0-2PGDG
+- RHEL: Require any of java-11/17/21-openjdk-headless instead of the
+  pinned full JDK, so that no X11 libraries are pulled in. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/907
+
 * Wed Nov 25 2026 Devrim Gündüz <devrim@gunduz.org> - 2.4.0-1PGDG
 - Update to 2.4.0 per changes described at:
   https://github.com/EnterpriseDB/hdfs_fdw/releases/tag/v2.4.0
