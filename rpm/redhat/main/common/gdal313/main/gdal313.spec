@@ -50,7 +50,7 @@
 
 Name:		%{sname}313
 Version:	%{gdalmajorversion}.4
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	GIS file format library
 License:	MIT
 URL:		https://www.gdal.org
@@ -97,7 +97,7 @@ BuildRequires:	libzstd-devel
 # without the drivers that need them there.
 # RHEL: our pgdg-* packages under /usr/pgdg-*, instead of the EPEL ones:
 %if 0%{?rhel}
-BuildRequires:	pgdg-armadillo-devel pgdg-blosc-devel pgdg-cfitsio-devel
+BuildRequires:	pgdg-armadillo-devel pgdg-blosc-devel pgdg-cfitsio-devel >= 4.8.0
 BuildRequires:	pgdg-freexl-devel
 BuildRequires:	pgdg-hdf-devel pgdg-hdf5-devel pgdg-libdeflate-devel
 BuildRequires:	pgdg-libgta-devel pgdg-libkml-devel pgdg-netcdf-devel
@@ -319,7 +319,7 @@ Requires:	geos%{geosmajorversion} >= %{geosfullversion}
 %if 0%{?rhel}
 # These are found through the rpath, so require them by name (their sonames
 # are filtered out below):
-Requires:	pgdg-armadillo%{?_isa} pgdg-blosc%{?_isa} pgdg-cfitsio%{?_isa}
+Requires:	pgdg-armadillo%{?_isa} pgdg-blosc%{?_isa} pgdg-cfitsio%{?_isa} >= 4.8.0
 Requires:	pgdg-freexl%{?_isa}
 Requires:	pgdg-hdf%{?_isa} pgdg-hdf5%{?_isa} pgdg-libdeflate%{?_isa}
 Requires:	pgdg-libgta%{?_isa} pgdg-libkml%{?_isa} pgdg-netcdf%{?_isa}
@@ -637,6 +637,11 @@ sed -i '1s|^#!python$|#!%{__python3}|' %{buildroot}%{gdalinstdir}/bin/*.py
 %endif
 
 %changelog
+* Wed Dec 16 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.4-2PGDG
+- RHEL: Rebuild against pgdg-cfitsio 4.8.0, whose library soname changed
+  from 10 to 11, and require at least that version. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/925
+
 * Sat Dec 12 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.4-1PGDG
 - Update to 3.13.4 per changes described at:
   https://github.com/OSGeo/gdal/blob/v3.13.4/NEWS.md

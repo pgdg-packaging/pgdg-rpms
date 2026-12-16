@@ -60,7 +60,7 @@
 
 Name:		%{sname}38
 Version:	%{gdalmajorversion}.5
-Release:	16PGDG%{?dist}
+Release:	17PGDG%{?dist}
 Summary:	GIS file format library
 License:	MIT
 URL:		https://www.gdal.org
@@ -90,7 +90,7 @@ BuildRequires:	cmake gcc-c++ pgdg-srpm-macros >= 1.0.37
 BuildRequires:	ant
 # RHEL: our pgdg-* packages under /usr/pgdg-*, instead of the EPEL ones:
 %if 0%{?rhel}
-BuildRequires:	pgdg-armadillo-devel pgdg-cfitsio-devel pgdg-freexl-devel
+BuildRequires:	pgdg-armadillo-devel pgdg-cfitsio-devel >= 4.8.0 pgdg-freexl-devel
 BuildRequires:	pgdg-hdf-devel pgdg-hdf5-devel pgdg-libdeflate-devel
 BuildRequires:	pgdg-libgta-devel pgdg-libkml-devel pgdg-netcdf-devel
 BuildRequires:	pgdg-xerces-c-devel
@@ -268,7 +268,7 @@ Requires:	geos%{geosmajorversion} >= %{geosfullversion}
 %if 0%{?rhel}
 # These are found through the rpath, so require them by name (their sonames
 # are filtered out below):
-Requires:	pgdg-armadillo%{?_isa} pgdg-cfitsio%{?_isa} pgdg-freexl%{?_isa}
+Requires:	pgdg-armadillo%{?_isa} pgdg-cfitsio%{?_isa} >= 4.8.0 pgdg-freexl%{?_isa}
 Requires:	pgdg-hdf%{?_isa} pgdg-hdf5%{?_isa} pgdg-libdeflate%{?_isa}
 Requires:	pgdg-libgta%{?_isa} pgdg-libkml%{?_isa} pgdg-netcdf%{?_isa}
 Requires:	pgdg-xerces-c%{?_isa}
@@ -546,6 +546,11 @@ done
 %endif
 
 %changelog
+* Wed Dec 16 2026 Devrim Gunduz <devrim@gunduz.org> - 3.8.5-17PGDG
+- RHEL: Rebuild against pgdg-cfitsio 4.8.0, whose library soname changed
+  from 10 to 11, and require at least that version. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/925
+
 * Wed Nov 11 2026 Devrim Gunduz <devrim@gunduz.org> - 3.8.5-16PGDG
 - Remove the unused libdap-devel BuildRequires. GDAL removed the DODS
   driver, the only user of libdap, in 3.5.0.

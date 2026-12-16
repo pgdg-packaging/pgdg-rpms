@@ -13,12 +13,13 @@
 %{!?runselftest:%global runselftest 0}
 
 Name:		pgdg-%{sname}
-Version:	4.7.0
+Version:	4.8.0
 Release:	1PGDG%{?dist}
 Summary:	Library for manipulating FITS data files
 License:	CFITSIO
 URL:		https://heasarc.gsfc.nasa.gov/fitsio/
-Source0:	https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/%{sname}-%{version}.tar.gz
+# HEASARC has not published the 4.8.0 tarball yet, so use the GitHub tag:
+Source0:	https://github.com/HEASARC/%{sname}/archive/refs/tags/%{sname}-%{version}.tar.gz
 
 BuildRequires:	pgdg-srpm-macros >= 2.1.0
 BuildRequires:	gcc gcc-gfortran make
@@ -52,7 +53,7 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 This package contains utility programs provided by CFITSIO.
 
 %prep
-%setup -q -n %{sname}-%{version}
+%setup -q -n %{sname}-%{sname}-%{version}
 
 %build
 export LDFLAGS="%{build_ldflags} -Wl,-rpath,%{cfitsioinstdir}/lib64"
@@ -82,7 +83,7 @@ cmp -s testprog.fit testprog.std
 %license licenses/License.txt
 %dir %{cfitsioinstdir}
 %dir %{cfitsioinstdir}/lib64
-%{cfitsioinstdir}/lib64/libcfitsio.so.10*
+%{cfitsioinstdir}/lib64/libcfitsio.so.11*
 
 %files devel
 %doc utilities/cookbook.*
@@ -100,6 +101,13 @@ cmp -s testprog.fit testprog.std
 %{cfitsioinstdir}/bin/imcopy
 
 %changelog
+* Wed Dec 16 2026 Devrim Gunduz <devrim@gunduz.org> - 4.8.0-1PGDG
+- Update to 4.8.0, which fixes CVE-2026-111124, CVE-2026-111125 and
+  CVE-2026-115504, per changes described at:
+  https://github.com/HEASARC/cfitsio/blob/cfitsio-4.8.0/ChangeLog
+  The library soname changes from 10 to 11.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/925
+
 * Wed Oct 21 2026 Devrim Gunduz <devrim@gunduz.org> - 4.7.0-1PGDG
 - Initial packaging for the PostgreSQL RPM repository, installed under
   /usr/pgdg-cfitsio, so that the GIS stack does not need the EPEL cfitsio
