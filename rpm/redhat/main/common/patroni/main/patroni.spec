@@ -6,7 +6,7 @@
 
 Summary:	A Template for PostgreSQL HA with ZooKeeper, etcd or Consul
 Name:		patroni
-Version:	4.1.6
+Version:	5.0.0
 Release:	1PGDG%{?dist}
 License:	MIT
 Source0:	https://github.com/patroni/%{name}/archive/v%{version}.tar.gz
@@ -286,6 +286,11 @@ fi
 %files -n %{name}-zookeeper
 
 %changelog
+* Wed Dec 16 2026 Devrim Gunduz <devrim@gunduz.org> - 5.0.0-1PGDG
+- Update to 5.0.0, per changes described at:
+  https://github.com/patroni/patroni/blob/master/docs/releases.rst#version-500
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/923
+
 * Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 4.1.6-1PGDG
 - Update to 4.1.6, per changes described at:
   https://github.com/patroni/patroni/blob/master/docs/releases.rst#version-416
