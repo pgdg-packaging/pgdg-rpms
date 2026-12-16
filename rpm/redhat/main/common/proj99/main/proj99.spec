@@ -6,7 +6,7 @@
 %pgdg_set_gis_variables
 
 Name:		%{sname}99
-Version:	9.9.0
+Version:	9.9.1
 Release:	1PGDG%{?dist}
 Summary:	Cartographic projection software (PROJ)
 
@@ -120,5 +120,10 @@ popd
 %{projinstdir}/lib64/cmake/%{sname}4/*cmake
 
 %changelog
+* Wed Dec 16 2026 Devrim Gündüz <devrim@gunduz.org> - 9.9.1-1PGDG
+- Update to 9.9.1 per changes described at:
+  https://github.com/OSGeo/PROJ/releases/tag/9.9.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/910
+
 * Mon Oct 12 2026 Devrim Gündüz <devrim@gunduz.org> - 9.9.0-1PGDG
 - Initial 9.9 packaging for the PostgreSQL RPM Repository.
