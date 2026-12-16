@@ -55,8 +55,8 @@
 
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
-Version:	2.11.0
-Release:	4PGDG%{?dist}
+Version:	2.11.1
+Release:	1PGDG%{?dist}
 Summary:	Utilities for Google Media Downloads and Resumable Uploads
 %if ! 0%{?suse_version}
 # This package was called python3.X-<module> before this release, and was
@@ -105,6 +105,11 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Wed Dec 16 2026 Devrim Gunduz <devrim@gunduz.org> - 2.11.1-1PGDG
+- Update to 2.11.1 per changes described at:
+  https://pypi.org/project/google-resumable-media/2.11.1/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/915
+
 * Wed Nov 04 2026 Devrim Gunduz <devrim@gunduz.org> - 2.11.0-4PGDG
 - Fedora 45: Obsolete the Fedora 44 package, pgdg-python3.14-google-resumable-media, with
   %%pgdg_python3_obsoletes_prev from pgdg-srpm-macros 2.6.0. It was not
