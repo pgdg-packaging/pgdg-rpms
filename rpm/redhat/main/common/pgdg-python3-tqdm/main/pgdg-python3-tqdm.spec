@@ -4,8 +4,8 @@
 %global	pymodname tqdm
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	4.70.1
-Release:	43PGDG%{?dist}
+Version:	4.70.2
+Release:	42PGDG%{?dist}
 Summary:	Fast, extensible progress bar for Python
 
 License:	MPL-2.0 AND MIT
@@ -59,6 +59,11 @@ tqdm shows a smart progress meter for loops and iterables.
 %endif
 
 %changelog
+* Wed Dec 16 2026 Devrim Gunduz <devrim@gunduz.org> - 4.70.2-42PGDG
+- Update to 4.70.2 per changes described at:
+  https://github.com/tqdm/tqdm/releases/tag/v4.70.2
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/917
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 4.70.1-43PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
