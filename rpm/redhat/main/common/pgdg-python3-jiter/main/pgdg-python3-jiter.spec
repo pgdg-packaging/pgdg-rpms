@@ -3,21 +3,19 @@
 %global	modname jiter
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	0.19.0
+Version:	0.20.1
 Release:	1PGDG%{?dist}
 Summary:	Fast iterable JSON parser
 # jiter is MIT. The licenses of the crates that are compiled into the
-# extension, checked with "cargo tree -p jiter-python -e normal" (40 crates):
+# extension, checked with "cargo tree -p jiter-python -e normal" (25 crates):
 License:	MIT AND (MIT OR Apache-2.0) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND Unicode-3.0
 URL:		https://github.com/pydantic/%{modname}
 Source0:	https://files.pythonhosted.org/packages/source/j/%{modname}/%{modname}-%{version}.tar.gz
 # The crates that jiter depends on, for building without network access. Made
 # with "./pgdg-python3-jiter-vendor.sh %%{version}", which runs
 # cargo-vendor-filterer for the Linux architectures that we build on.
-# It has to be made again for every new version. The crates of 0.19.0 are
-# the same as those of 0.18.0, and the script made the same tarball (same
-# sha256), so 0.19.0 uses the 0.18.0 tarball.
-%global	vendorver 0.18.0
+# It has to be made again for every new version.
+%global	vendorver %{version}
 # The CDN cached a 404 for the plain URL. The query string makes it fetch
 # the file again; #/ keeps the local file name unchanged.
 Source1:	https://download.postgresql.org/pub/repos/yum/rust-sources/%{modname}/%{modname}-%{vendorver}-vendor.tar.xz?v=1#/%{modname}-%{vendorver}-vendor.tar.xz
@@ -28,6 +26,11 @@ BuildRequires:	python%{python3_pkgversion}-pip
 BuildRequires:	python-rpm-macros
 %else
 BuildRequires:	pyproject-rpm-macros
+%endif
+%if 0%{?rhel} && 0%{?rhel} <= 9
+# pyproject_save_files runs with the non-default Python here, and needs its
+# packaging module, which pyproject-rpm-macros only pulls in for the OS Python.
+BuildRequires:	python%{python3_pkgversion}-packaging
 %endif
 %if 0%{?amzn} == 2023 || 0%{?rhel} >= 9
 # pyproject.toml of this release asks for maturin >= 1.16.0:
@@ -84,6 +87,15 @@ export MATURIN_PEP517_ARGS="--frozen"
 %{python3_sitearch}/%{modname}-%{version}.dist-info/
 
 %changelog
+* Thu Dec 17 2026 Devrim Gunduz <devrim@gunduz.org> - 0.20.1-1PGDG
+- Update to 0.20.1 per changes described at:
+  https://github.com/pydantic/jiter/releases/tag/v0.20.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/928
+- Make a new tarball of the vendored crates. The licenses of the crates
+  did not change.
+- RHEL 9: BuildRequire python3.12-packaging: pyproject_save_files needs it,
+  so clean builds failed in %%install.
+
 * Sat Nov 7 2026 Devrim Gunduz <devrim@gunduz.org> - 0.19.0-1PGDG
 - Update to 0.19.0 per changes described at:
   https://github.com/pydantic/jiter/releases/tag/v0.19.0
