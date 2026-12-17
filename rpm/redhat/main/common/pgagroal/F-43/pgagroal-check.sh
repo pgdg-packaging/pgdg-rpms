@@ -1,1 +1,0 @@
-../main/pgagroal-check.sh

@@ -1,1 +1,0 @@
-../main/keepalived.spec

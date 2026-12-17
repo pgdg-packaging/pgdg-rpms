@@ -1,1 +1,0 @@
-../main/plpgsql_wrap.spec

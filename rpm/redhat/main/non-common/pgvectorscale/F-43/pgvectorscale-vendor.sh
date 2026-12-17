@@ -1,1 +1,0 @@
-../main/pgvectorscale-vendor.sh

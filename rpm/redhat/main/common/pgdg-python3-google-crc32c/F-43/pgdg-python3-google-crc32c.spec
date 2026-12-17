@@ -1,1 +1,0 @@
-../main/pgdg-python3-google-crc32c.spec
