@@ -32,6 +32,10 @@ tqdm shows a smart progress meter for loops and iterables.
 
 %prep
 %autosetup -n %{pymodname}-%{version}
+# Classifiers are informational only; drop the Python 3.15 one, which the
+# trove-classifiers release of Amazon Linux 2023 does not know yet, and
+# setuptools rejects pyproject.toml when it is installed:
+%{__sed} -i '/"Programming Language :: Python :: 3\.15",/d' pyproject.toml
 
 %build
 %pyproject_wheel
