@@ -148,8 +148,10 @@ USE_PGXS=1 %{__make} %{?_smp_mflags} install INSTALL_DIR=%{buildroot}/%{pginstdi
 popd
 
 pushd libhive/jdbc
-	%javac MsgBuf.java
-	%javac HiveJdbcClient.java
+	# The package runs on JDK 11 and later, so target 11 even when the build
+	# JDK is newer:
+	%javac --release 11 MsgBuf.java
+	%javac --release 11 HiveJdbcClient.java
 	%jar cf HiveJdbcClient-1.0.jar *.class
 	%{__cp} HiveJdbcClient-1.0.jar %{buildroot}%{pginstdir}/lib
 popd
@@ -178,6 +180,8 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_ar
 
 %changelog
 * Tue Dec 15 2026 Devrim Gündüz <devrim@gunduz.org> - 2.4.0-2PGDG
+- Compile the Java classes for Java 11, so that they load on every JDK
+  that the package accepts.
 - RHEL: Require any of java-11/17/21-openjdk-headless instead of the
   pinned full JDK, so that no X11 libraries are pulled in. Fedora:
   Require java-headless instead of java, for the same reason. Per
