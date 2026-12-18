@@ -3,7 +3,7 @@
 %global	modname jiter
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	0.20.1
+Version:	0.21.0
 Release:	1PGDG%{?dist}
 Summary:	Fast iterable JSON parser
 # jiter is MIT. The licenses of the crates that are compiled into the
@@ -14,8 +14,10 @@ Source0:	https://files.pythonhosted.org/packages/source/j/%{modname}/%{modname}-
 # The crates that jiter depends on, for building without network access. Made
 # with "./pgdg-python3-jiter-vendor.sh %%{version}", which runs
 # cargo-vendor-filterer for the Linux architectures that we build on.
-# It has to be made again for every new version.
-%global	vendorver %{version}
+# It has to be made again for every new version. The crates of 0.21.0 are
+# the same as those of 0.20.1, and the script made the same tarball (same
+# sha256), so 0.21.0 uses the 0.20.1 tarball.
+%global	vendorver 0.20.1
 # The CDN cached a 404 for the plain URL. The query string makes it fetch
 # the file again; #/ keeps the local file name unchanged.
 Source1:	https://download.postgresql.org/pub/repos/yum/rust-sources/%{modname}/%{modname}-%{vendorver}-vendor.tar.xz?v=1#/%{modname}-%{vendorver}-vendor.tar.xz
@@ -87,6 +89,12 @@ export MATURIN_PEP517_ARGS="--frozen"
 %{python3_sitearch}/%{modname}-%{version}.dist-info/
 
 %changelog
+* Fri Dec 18 2026 Devrim Gunduz <devrim@gunduz.org> - 0.21.0-1PGDG
+- Update to 0.21.0 per changes described at:
+  https://github.com/pydantic/jiter/releases/tag/v0.21.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/945
+- The vendored crates did not change, so use the 0.20.1 vendor tarball.
+
 * Thu Dec 17 2026 Devrim Gunduz <devrim@gunduz.org> - 0.20.1-1PGDG
 - Update to 0.20.1 per changes described at:
   https://github.com/pydantic/jiter/releases/tag/v0.20.1
