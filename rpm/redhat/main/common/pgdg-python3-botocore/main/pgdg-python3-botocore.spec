@@ -13,7 +13,7 @@
 
 Name:		python%{python3_pkgversion}-%{pypi_name}
 # NOTICE - Updating this package requires updating python-boto3
-Version:	1.45.2
+Version:	1.45.3
 Release:	42PGDG%{?dist}
 Summary:	Low-level, data-driven core of boto 3
 
@@ -84,6 +84,11 @@ rm -vr tests/functional/leak
 %{python3_sitelib}/%{pypi_name}/*
 
 %changelog
+* Fri Dec 18 2026 Devrim Gunduz <devrim@gunduz.org> - 1.45.3-42PGDG
+- Update to 1.45.3 per changes described at:
+  https://pypi.org/project/botocore/1.45.3/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/946
+
 * Thu Dec 17 2026 Devrim Gunduz <devrim@gunduz.org> - 1.45.2-42PGDG
 - Update to 1.45.2 per changes described at:
   https://pypi.org/project/botocore/1.45.2/
