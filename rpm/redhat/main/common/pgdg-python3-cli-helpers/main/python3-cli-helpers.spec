@@ -34,7 +34,7 @@ Summary:	Python helpers for common CLI tasks
 Name:		python%{python3_pkgversion}-cli-helpers
 %pgdg_python3_obsoletes_prev
 %pgdg_python3_obsoletes_prev python%{python3_pkgversion}-cli-helpers+styles
-Version:	2.15.7
+Version:	2.16.0
 Release:	1PGDG%{?dist}
 License:	BSD-3-Clause
 URL:		https://github.com/dbcli/cli_helpers
@@ -98,6 +98,11 @@ command-line interfaces.
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Sun Dec 20 2026 Devrim Gunduz <devrim@gunduz.org> - 2.16.0-1PGDG
+- Update to 2.16.0 per changes described at:
+  https://github.com/dbcli/cli_helpers/blob/v2.16.0/CHANGELOG
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/952
+
 * Thu Dec 10 2026 Devrim Gunduz <devrim@gunduz.org> - 2.15.7-1PGDG
 - Update to 2.15.7 per changes described at:
   https://github.com/dbcli/cli_helpers/blob/v2.15.7/CHANGELOG
