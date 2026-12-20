@@ -4,8 +4,8 @@
 
 Summary:	CLI tool for time series analysis and visualization of PostgreSQL internal statistics.
 Name:		%{sname}
-Version:	1.2
-Release:	12PGDG%{?dist}
+Version:	1.3
+Release:	1PGDG%{?dist}
 License:	GPLv2+
 Source0:	https://github.com/vyruss/%{sname}/archive/refs/tags/v%{version}.tar.gz
 URL:		https://github.com/vyruss/%{sname}
@@ -135,6 +135,11 @@ Best served with pg_statviz extensions package, which includes the extension fil
 %{python3_sitelib}/%{sname}
 
 %changelog
+* Sun Dec 20 2026 Devrim Gunduz <devrim@gunduz.org> - 1.3-1PGDG
+- Update to 1.3 per changes described at:
+  https://github.com/vyruss/pg_statviz/releases/tag/v1.3
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/948
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 1.2-12PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
