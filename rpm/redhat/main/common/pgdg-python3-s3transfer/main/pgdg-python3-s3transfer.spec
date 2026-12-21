@@ -10,7 +10,7 @@
 %global	modname s3transfer
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	0.19.4
+Version:	0.19.5
 Release:	42PGDG%{?dist}
 Summary:	An Amazon S3 Transfer Manager
 
@@ -48,6 +48,11 @@ S3transfer is a Python library for managing Amazon S3 transfers.
 %{python3_sitelib}/%{modname}/
 
 %changelog
+* Tue Dec 22 2026 Devrim Gündüz <devrim@gunduz.org> - 0.19.5-42PGDG
+- Update to 0.19.5 per changes described at:
+  https://pypi.org/project/s3transfer/0.19.5/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/962
+
 * Tue Dec 15 2026 Devrim Gunduz <devrim@gunduz.org> - 0.19.4-42PGDG
 - Update to 0.19.4 per changes described at:
   https://pypi.org/project/s3transfer/0.19.4/
