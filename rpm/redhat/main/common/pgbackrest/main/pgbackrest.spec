@@ -20,7 +20,7 @@
 
 Summary:	Reliable PostgreSQL Backup & Restore
 Name:		pgbackrest
-Version:	2.60.1
+Version:	2.60.2
 Release:	1PGDG%{?dist}
 License:	MIT
 Url:		http://www.pgbackrest.org/
@@ -199,6 +199,11 @@ fi
 %attr(-,postgres,postgres) /var/spool/%{name}
 
 %changelog
+* Mon Dec 21 2026 Devrim Gündüz <devrim@gunduz.org> - 2.60.2-1PGDG
+- Update to 2.60.2 per changes described at:
+  https://github.com/pgbackrest/pgbackrest/releases/tag/release/2.60.2
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/960
+
 * Mon Nov 16 2026 Devrim Gündüz <devrim@gunduz.org> - 2.60.1-1PGDG
 - Update to 2.60.1 per changes described at:
   https://github.com/pgbackrest/pgbackrest/releases/tag/release/2.60.1
