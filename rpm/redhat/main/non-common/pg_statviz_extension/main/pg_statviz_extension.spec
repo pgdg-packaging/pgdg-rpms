@@ -4,8 +4,8 @@
 
 Summary:	CLI tool for time series analysis and visualization of PostgreSQL internal statistics.
 Name:		%{sname}_extension_%{pgmajorversion}
-Version:	1.2
-Release:	4PGDG%{dist}
+Version:	1.3
+Release:	1PGDG%{dist}
 License:	GPLv2+
 Source0:	https://github.com/vyruss/%{sname}/archive/refs/tags/v%{version}.tar.gz
 URL:		https://github.com/vyruss/%{sname}
@@ -54,6 +54,10 @@ PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} install DESTDIR=%{buildro
 %{pginstdir}/share/extension/*.sql
 
 %changelog
+* Mon Dec 21 2026 Devrim Gündüz <devrim@gunduz.org> - 1.3-1PGDG
+- Update to 1.3 per changes described at:
+  https://github.com/vyruss/pg_statviz/releases/tag/v1.3
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 1.2-4PGDG
 - Rebuild against latest PostgreSQL minor releases
 
