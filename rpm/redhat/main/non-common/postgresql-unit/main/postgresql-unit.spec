@@ -16,7 +16,7 @@
 
 Summary:	SI Units for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
-Version:	7.11
+Version:	8.0
 Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -112,6 +112,11 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Mon Dec 21 2026 Devrim Gündüz <devrim@gunduz.org> - 8.0-1PGDG
+- Update to 8.0 per changes described at:
+  https://github.com/df7cb/postgresql-unit/releases/tag/upstream/8.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/958
+
 * Thu Nov 26 2026 Devrim Gündüz <devrim@gunduz.org> - 7.11-1PGDG
 - Update to 7.11 per changes described at:
   https://github.com/df7cb/postgresql-unit/releases/tag/7.11
