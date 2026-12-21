@@ -20,8 +20,8 @@
 %endif
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	6.1
-Release:	4PGDG%{?dist}
+Version:	6.2
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -129,6 +129,10 @@ export CUDA_PATH=%{__cuda_path}
 %endif
 
 %changelog
+* Mon Dec 21 2026 Devrim Gündüz <devrim@gunduz.org> - 6.2-1PGDG
+- Update to 6.2 per changes described at:
+  https://heterodb.github.io/pg-strom/release_v6.2/
+
 * Thu Nov 12 2026 Devrim Gunduz <devrim@gunduz.org> - 6.1-4PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
