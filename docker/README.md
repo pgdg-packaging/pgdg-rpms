@@ -35,10 +35,13 @@ on Fedora and RHEL-based systems. Every command works identically with
 
 | Dockerfile | Base OS | PostgreSQL |
 |---|---|---|
+| `Dockerfile-Fedora-PG19` | Fedora latest stable | PostgreSQL 19 |
 | `Dockerfile-Fedora-PG18` | Fedora latest stable | PostgreSQL 18 |
-| `Dockerfile-RHEL-UBI-PG18` | Red Hat UBI 8 minimal | PostgreSQL 18 |
+| `Dockerfile-RHEL-UBI-PG18` | Red Hat UBI 10 minimal | PostgreSQL 18 |
+| `Dockerfile-RockyLinux10-PG19` | Rocky Linux 10 | PostgreSQL 19 |
 | `Dockerfile-RockyLinux10-PG18` | Rocky Linux 10 | PostgreSQL 18 |
-| `Dockerfile-AlmaLinux10-PG18` | AlmaLinux | PostgreSQL 18 |
+| `Dockerfile-AlmaLinux10-PG19` | AlmaLinux 10 | PostgreSQL 19 |
+| `Dockerfile-AlmaLinux10-PG18` | AlmaLinux 10 | PostgreSQL 18 |
 
 ---
 
@@ -102,7 +105,7 @@ $ psql -h pg_yum_test -p 5432 -d docker -U docker --password
 
 ### b) Connecting from your host system
 
-Assuming you have the `postgresql18` packages installed, you can use the
+Assuming you have the `postgresql19` packages installed, you can use the
 host-mapped port to connect. First, find the mapped port:
 
 ```bash
@@ -116,7 +119,7 @@ Example output:
 
 ```
 CONTAINER ID  IMAGE             COMMAND                 CREATED        STATUS        PORTS                    NAMES
-fe9158def36b  pgdg_postgresql   "/usr/pgsql-18/bin/p"  1 minute ago   Up 1 minute   0.0.0.0:32773->5432/tcp  pg_yum_test
+fe9158def36b  pgdg_postgresql   "/usr/pgsql-19/bin/p"  1 minute ago   Up 1 minute   0.0.0.0:32773->5432/tcp  pg_yum_test
 ```
 
 In this example, `32773` is the host-side port mapped to `5432` inside the
@@ -158,6 +161,10 @@ RUN dnf -q -y install openssh-server && \
 
 EXPOSE 22
 ```
+
+The UBI minimal image has no `dnf`. In that Dockerfile, use
+`microdnf -y --disableplugin=subscription-manager install openssh-server`
+in place of the `dnf` command.
 
 Then start the container with port 22 mapped to a host port, for example 2222:
 

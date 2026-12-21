@@ -1,4 +1,4 @@
-w#################################################################################
+#################################################################################
 #										#
 #	Dockerfile for Rocky Linux PostgreSQL Spin, with PGDG RPM packages.	#
 #			Devrim Gündüz <devrim@gunduz.org>			#
