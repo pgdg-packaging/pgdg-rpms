@@ -3,8 +3,8 @@
 %global	modname meson
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	1.12.1
-Release:	2PGDG%{?dist}
+Version:	1.13.0
+Release:	1PGDG%{?dist}
 Summary:	High productivity build system
 
 License:	Apache-2.0
@@ -54,6 +54,11 @@ packages in the PostgreSQL RPM repository.
 %{python3_sitelib}/%{modname}-%{version}.dist-info/
 
 %changelog
+* Mon Dec 21 2026 Devrim Gündüz <devrim@gunduz.org> - 1.13.0-1PGDG
+- Update to 1.13.0 per changes described at
+  https://github.com/mesonbuild/meson/releases/tag/1.13.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/953
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 1.12.1-2PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
