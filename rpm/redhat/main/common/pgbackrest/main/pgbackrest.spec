@@ -60,7 +60,7 @@ BuildRequires:	openssl-devel
 %if 0%{?fedora} >= 42
 Requires:	libssh2
 %endif
-%if 0%{?fedora} >= 42 || 0%{?rhel} >= 8
+%if 0%{?fedora} >= 42 || 0%{?rhel} >= 8 || 0%{?amzn}
 Requires:	lz4-libs libzstd
 BuildRequires:	lz4-devel bzip2-devel ninja-build
 %endif
@@ -203,6 +203,7 @@ fi
 - Update to 2.60.2 per changes described at:
   https://github.com/pgbackrest/pgbackrest/releases/tag/release/2.60.2
   Per https://github.com/pgdg-packaging/pgdg-rpms/issues/960
+- Add the lz4 and bzip2 dependencies on AL2023, meson requires libbz2.
 
 * Mon Nov 16 2026 Devrim Gündüz <devrim@gunduz.org> - 2.60.1-1PGDG
 - Update to 2.60.1 per changes described at:
