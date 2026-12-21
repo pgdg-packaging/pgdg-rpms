@@ -15,7 +15,7 @@
 %if 0%{?rhel} == 8
 %global		arrowversion 15.0.2
 %else
-%global		arrowversion 26.0.1
+%global		arrowversion 27.0.0
 %endif
 
 # Dependencies that RHEL does not ship are built into the Arrow libraries
@@ -29,10 +29,10 @@
 %global		xsimdversion 9.0.1
 %else
 %global		re2version 2023-03-01
-%global		simdjsonversion 4.6.4
-%global		thriftversion 0.24.0
+%global		simdjsonversion 5.2.0
+%global		thriftversion 0.25.0
 %global		utf8procversion 2.10.0
-%global		xsimdversion 14.2.0
+%global		xsimdversion 14.3.0
 %endif
 
 %if 0%{?rhel} == 8
@@ -183,6 +183,12 @@ cd cpp
 %{arrowinstdir}/share/
 
 %changelog
+* Mon Dec 21 2026 Devrim Gündüz <devrim@gunduz.org> - 27.0.0-1PGDG
+- Update to 27.0.0 on RHEL 9 and 10, per changes described at
+  https://github.com/apache/arrow/releases/tag/apache-arrow-27.0.0
+- Update the built-in simdjson to 5.2.0, Thrift to 0.25.0 and xsimd to
+  14.3.0, like upstream. Per https://github.com/pgdg-packaging/pgdg-rpms/issues/956
+
 * Tue Nov 3 2026 Devrim Gunduz <devrim@gunduz.org> - 26.0.1-1PGDG
 - Update to 26.0.1 on RHEL 9 and 10, per changes described at
   https://github.com/apache/arrow/releases/tag/apache-arrow-26.0.1
