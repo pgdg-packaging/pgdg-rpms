@@ -46,7 +46,8 @@ The %{name}-devel package contains libraries and header files for
 developing applications that use %{sname}.
 
 %prep
-%setup -q -n %{sname}-%{version}
+# The 1.0.23 tarball unpacks to libsodium-1,0,23 (upstream packaging slip)
+%setup -q -n %{sname}-%(echo %{version} | tr . ,)
 
 %build
 # --disable-opt: no -march=native
@@ -85,6 +86,7 @@ find %{buildroot} -name '*.la' -delete
 - Update to 1.0.23 per changes described at
   https://github.com/jedisct1/libsodium/releases/tag/1.0.23-RELEASE
   Per https://github.com/pgdg-packaging/pgdg-rpms/issues/959
+- The tarball unpacks to libsodium-1,0,23: adjust %%setup.
 
 * Fri Oct 23 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.22-1PGDG
 - Initial packaging for the PostgreSQL RPM repository, installed under
