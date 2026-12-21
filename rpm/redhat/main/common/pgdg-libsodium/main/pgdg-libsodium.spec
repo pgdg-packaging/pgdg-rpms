@@ -17,7 +17,7 @@
 %{!?runselftest:%global runselftest 0}
 
 Name:		pgdg-%{sname}
-Version:	1.0.22
+Version:	1.0.23
 Release:	1PGDG%{?dist}
 Summary:	The Sodium crypto library
 License:	ISC
@@ -81,6 +81,11 @@ find %{buildroot} -name '*.la' -delete
 %{libsodiuminstdir}/lib64/pkgconfig/
 
 %changelog
+* Mon Dec 21 2026 Devrim Gündüz <devrim@gunduz.org> - 1.0.23-1PGDG
+- Update to 1.0.23 per changes described at
+  https://github.com/jedisct1/libsodium/releases/tag/1.0.23-RELEASE
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/959
+
 * Fri Oct 23 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.22-1PGDG
 - Initial packaging for the PostgreSQL RPM repository, installed under
   /usr/pgdg-libsodium, so that pgsodium does not need the EPEL libsodium
