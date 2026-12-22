@@ -23,7 +23,7 @@
 
 Summary:		Pgpool is a connection pooling/replication server for PostgreSQL
 Name:			%{sname}
-Version:		4.7.4
+Version:		4.8.0
 Release:		1PGDG%{?dist}
 License:		BSD
 URL:			https://pgpool.net
@@ -294,6 +294,11 @@ fi
 %{_libdir}/libpgpoolpcp.so*
 
 %changelog
+* Tue Dec 22 2026 Devrim Gündüz <devrim@gunduz.org> - 4.8.0-1PGDG
+- Update to 4.8.0 per changes described at:
+  https://www.pgpool.net/docs/latest/en/html/release-4-8-0.html
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/963
+
 * Thu Dec 10 2026 Devrim Gunduz <devrim@gunduz.org> - 4.7.4-1PGDG
 - Update to 4.7.4 per changes described at:
   https://www.pgpool.net/docs/latest/en/html/release-4-7-4.html
