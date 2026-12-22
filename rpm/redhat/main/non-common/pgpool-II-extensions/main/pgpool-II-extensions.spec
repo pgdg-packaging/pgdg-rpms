@@ -11,7 +11,7 @@
 
 Summary:	PostgreSQL extensions for pgpool-II
 Name:		%{sname}-pg%{pgmajorversion}-extensions
-Version:	4.7.4
+Version:	4.8.0
 Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -144,6 +144,11 @@ export PATH=%{pginstdir}/bin/:$PATH
 %{pginstdir}/share/extension/pgpool_recovery.control
 
 %changelog
+* Tue Dec 22 2026 Devrim Gündüz <devrim@gunduz.org> - 4.8.0-1PGDG
+- Update to 4.8.0 per changes described at:
+  https://www.pgpool.net/docs/latest/en/html/release-4-8-0.html
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/963
+
 * Thu Dec 10 2026 Devrim Gündüz <devrim@gunduz.org> - 4.7.4-1PGDG
 - Update to 4.7.4 per changes described at:
   https://www.pgpool.net/docs/latest/en/html/release-4-7-4.html
