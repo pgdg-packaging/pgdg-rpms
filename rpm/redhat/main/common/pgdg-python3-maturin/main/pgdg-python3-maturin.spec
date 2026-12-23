@@ -1,25 +1,23 @@
 %pgdg_python3_setup
 
 %global	modname maturin
-%global	errnover 0.3.14
+%global	errnover 0.3.15
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	1.16.0
+Version:	1.17.0
 Release:	42PGDG%{?dist}
 Summary:	Build and publish crates with pyo3, cffi and uniffi bindings as Python packages
 # maturin is MIT OR Apache-2.0. The licenses of the crates that are compiled
 # into the binary (without the default features, as setup.py builds it),
-# checked with "cargo tree -e normal --no-default-features" (195 crates):
-License:	(MIT OR Apache-2.0) AND MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND 0BSD AND BSD-3-Clause AND bzip2-1.0.6 AND MPL-2.0 AND Unicode-3.0 AND Zlib
+# checked with "cargo tree -e normal --no-default-features" (209 crates):
+License:	(MIT OR Apache-2.0) AND MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND 0BSD AND BSD-2-Clause AND BSD-3-Clause AND bzip2-1.0.6 AND MPL-2.0 AND Unicode-3.0 AND Zlib
 URL:		https://github.com/PyO3/%{modname}
 Source0:	https://files.pythonhosted.org/packages/source/m/%{modname}/%{modname}-%{version}.tar.gz
 # The crates that maturin depends on, for building without network access.
 # Made with "./pgdg-python3-maturin-vendor.sh %%{version}", which runs
 # cargo-vendor-filterer for the Linux architectures that we build on.
 # It has to be made again for every new version.
-# The CDN cached a 404 for the plain URL. The query string makes it fetch
-# the file again; #/ keeps the local file name unchanged.
-Source1:	https://download.postgresql.org/pub/repos/yum/rust-sources/%{modname}/%{modname}-%{version}-vendor.tar.xz?v=2#/%{modname}-%{version}-vendor.tar.xz
+Source1:	https://download.postgresql.org/pub/repos/yum/rust-sources/%{modname}/%{modname}-%{version}-vendor.tar.xz
 # cargo-vendor-filterer replaced the errno crate with an empty stub, as it
 # does not know that rustix uses its libc backend (which needs errno) on
 # ppc64le. See %%prep:
@@ -31,6 +29,10 @@ BuildRequires:	python%{python3_pkgversion}-setuptools
 BuildRequires:	python%{python3_pkgversion}-setuptools-rust
 BuildRequires:	python%{python3_pkgversion}-wheel
 BuildRequires:	pyproject-rpm-macros
+%if 0%{?rhel} == 9
+# %%pyproject_install needs it:
+BuildRequires:	python%{python3_pkgversion}-packaging
+%endif
 # rust-version in Cargo.toml of this release:
 BuildRequires:	rust >= 1.89
 BuildRequires:	cargo >= 1.89
@@ -76,7 +78,7 @@ rpath of the libraries it builds.
 rm -rf vendor/errno
 mkdir vendor/errno
 tar -xzf %{SOURCE2} -C vendor/errno --strip-components=1
-echo '{"files":{},"package":"39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"}' > vendor/errno/.cargo-checksum.json
+echo '{"files":{},"package":"e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"}' > vendor/errno/.cargo-checksum.json
 
 # Use the vendored crates, and nothing from the network:
 mkdir -p .cargo
@@ -127,6 +129,14 @@ export CARGO_NET_OFFLINE=true
 %{python3_sitearch}/%{modname}-%{version}.dist-info/
 
 %changelog
+* Wed Dec 23 2026 Devrim Gunduz <devrim@gunduz.org> - 1.17.0-42PGDG
+- Update to 1.17.0, per changes described at:
+  https://github.com/PyO3/maturin/releases/tag/v1.17.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/964
+- Update the vendored crates tarball for the new version.
+- Add BSD-2-Clause to the license tag, for zstd-sys.
+- Add the packaging BuildRequires on RHEL 9, which %%pyproject_install needs.
+
 * Fri Oct 30 2026 Devrim Gunduz <devrim@gunduz.org> - 1.16.0-42PGDG
 - Update to 1.16.0, per changes described at:
   https://github.com/PyO3/maturin/releases/tag/v1.16.0
