@@ -71,8 +71,8 @@ Summary:	Geographic Information Systems Extensions to PostgreSQL
 %endif
 
 Name:		%{sname}%{postgiscurrmajorversion}_%{pgmajorversion}
-Version:	%{postgismajorversion}.4
-Release:	9PGDG%{?dist}
+Version:	%{postgismajorversion}.5
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -88,9 +88,6 @@ License:	GPLv2+
 Source0:	https://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
 Source2:	https://download.osgeo.org/postgis/docs/postgis-%{version}-en.pdf
 Source4:	%{sname}%{postgiscurrmajorversion}-filter-requires-perl-Pg.sh
-# GEOS 3.15 support, backported from the stable branch of PostGIS.
-# Per https://github.com/pgdg-packaging/pgdg-rpms/issues/359 . Remove when PostGIS 3.6.5 is released:
-Patch0:	%{sname}%{postgiscurrmajorversion}-%{version}-geos315-backport.patch
 
 URL:		https://www.postgis.net/
 
@@ -286,7 +283,6 @@ This package provides JIT support for PostGIS 3.6
 
 %prep
 %setup -q -n %{sname}-%{version}
-%patch -P 0 -p1
 # Copy .pdf file to top directory before installing.
 %{__cp} -p %{SOURCE2} %{sname}-%{version}.pdf
 
@@ -488,6 +484,12 @@ fi
 %endif
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.6.5-1PGDG
+- Update to 3.6.5 per changes described at:
+  https://gitea.osgeo.org/postgis/postgis/raw/tag/3.6.5/NEWS
+- Drop patches that are now upstream.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/961
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 3.6.4-9PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
