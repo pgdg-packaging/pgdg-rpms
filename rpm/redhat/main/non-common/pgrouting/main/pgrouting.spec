@@ -32,6 +32,13 @@ BuildRequires:	boost-devel >= 1.74
 %endif
 %endif
 BuildRequires:	gcc-c++ gmp-devel
+# The default compilers of RHEL 8 and SLES 15 cannot build pgRouting 4.1:
+%if 0%{?rhel} == 8
+BuildRequires:	gcc-toolset-14-gcc-c++ gcc-toolset-14-gcc-plugin-annobin
+%endif
+%if 0%{?suse_version} == 1500
+BuildRequires:	gcc13-c++
+%endif
 %if 0%{?fedora} >= 43 || 0%{?rhel} >= 8 || 0%{?suse_version} <= 1500
 BuildRequires:	perl-version
 %endif
@@ -56,6 +63,12 @@ value can come from multiple fields or tables.
 %setup -q -n %{sname}-%{version}
 
 %build
+%if 0%{?rhel} == 8
+export PATH=/opt/rh/gcc-toolset-14/root/usr/bin:$PATH
+%endif
+%if 0%{?suse_version} == 1500
+export CC=gcc-13 CXX=g++-13
+%endif
 %{__install} -d build
 pushd build
 %if 0%{?suse_version}
@@ -102,6 +115,7 @@ popd
   https://github.com/pgRouting/pgrouting/releases/tag/v4.1.0
   Per https://github.com/pgdg-packaging/pgdg-rpms/issues/970
 - Use a newer Boost on RHEL 8 and SLES 15, as Boost 1.74 is now required.
+- Build with gcc-toolset-14 on RHEL 8 and with gcc13 on SLES 15.
 
 * Wed Nov 25 2026 Devrim Gündüz <devrim@gunduz.org> - 4.0.3-1PGDG
 - Update to 4.0.3 per changes described at:
