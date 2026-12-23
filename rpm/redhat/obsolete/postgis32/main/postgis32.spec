@@ -70,14 +70,13 @@
 
 Summary:	Geographic Information Systems Extensions to PostgreSQL
 Name:		%{sname}%{postgiscurrmajorversion}_%{pgmajorversion}
-Version:	%{postgismajorversion}.10
-Release:	5PGDG%{?dist}
+Version:	%{postgismajorversion}.11
+Release:	1PGDG%{?dist}
 License:	GPLv2+
 Source0:	https://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
 Source2:	https://download.osgeo.org/postgis/docs/postgis-%{version}.pdf
 Source4:	%{sname}%{postgiscurrmajorversion}-filter-requires-perl-Pg.sh
 Patch0:		%{sname}%{postgiscurrmajorversion}-%{postgismajorversion}.0-gdalfpic.patch
-Patch1:		%{sname}%{postgiscurrmajorversion}-%{version}-gdal-minmax.patch
 
 URL:		https://www.postgis.net/
 
@@ -248,7 +247,6 @@ This package provides JIT support for PostGIS 3.2
 # Copy .pdf file to top directory before installing.
 %{__cp} -p %{SOURCE2} .
 %patch -P 0 -p0
-%patch -P 1 -p0
 
 %build
 LDFLAGS="-Wl,-rpath,%{geosinstdir}/lib64 ${LDFLAGS}" ; export LDFLAGS
@@ -415,6 +413,12 @@ fi
 %endif
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.2.11-1PGDG
+- Update to 3.2.11 per changes described at:
+  https://gitea.osgeo.org/postgis/postgis/raw/tag/3.2.11/NEWS
+- Drop patches that are now upstream.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/961
+
 * Sun Aug 30 2026 Devrim Gunduz <devrim@gunduz.org> - %{postgismajorversion}.10-5PGDG
 - Make %%llvm actually control the build, not just packaging: pass
   with_llvm=no to make when %%llvm is 0, otherwise setting %%llvm 0 only
