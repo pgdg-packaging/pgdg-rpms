@@ -7,7 +7,7 @@
 %global _hardened_build 1
 
 Name:		haproxy
-Version:	3.4.10
+Version:	3.4.11
 Release:	1PGDG%{?dist}
 Summary:	HAProxy reverse proxy for high availability environments
 
@@ -149,6 +149,11 @@ done
 %{_tmpfilesdir}/%{name}.conf
 
 %changelog
+* Thu Dec 24 2026 Devrim Gündüz <devrim@gunduz.org> 3.4.11-1PGDG
+- Update to 3.4.11 per changes described at:
+  https://www.haproxy.org/download/3.4/src/CHANGELOG
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/972
+
 * Thu Dec 17 2026 Devrim Gündüz <devrim@gunduz.org> 3.4.10-1PGDG
 - Update to 3.4.10 per changes described at:
   https://www.haproxy.org/download/3.4/src/CHANGELOG
