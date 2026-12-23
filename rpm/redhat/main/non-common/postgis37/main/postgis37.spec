@@ -53,8 +53,8 @@ Summary:	Geographic Information Systems Extensions to PostgreSQL
 %endif
 
 Name:		%{sname}%{postgiscurrmajorversion}_%{pgmajorversion}
-Version:	%{postgismajorversion}.0
-Release:	2PGDG%{?dist}
+Version:	%{postgismajorversion}.1
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -460,6 +460,11 @@ fi
 %endif
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.7.1-1PGDG
+- Update to 3.7.1 per changes described at:
+  https://gitea.osgeo.org/postgis/postgis/raw/tag/3.7.1/NEWS
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/961
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 3.7.0-2PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
