@@ -41,6 +41,10 @@ Import tool for OpenStreetMap data to pgRouting database.
 
 %prep
 %setup -q -n %{sname}-%{version}
+%if 0%{?suse_version} == 1600
+# The libpqxx 6.4 headers of SLES 16 need C++17:
+sed -i 's/CMAKE_CXX_STANDARD 14/CMAKE_CXX_STANDARD 17/' CMakeLists.txt
+%endif
 %build
 %if 0%{?rhel} == 9
 export PATH=/opt/rh/gcc-toolset-15/root/usr/bin/:$PATH
@@ -85,6 +89,7 @@ cd build/
   https://github.com/pgRouting/osm2pgrouting/releases/tag/v3.0.1
   Per https://github.com/pgdg-packaging/pgdg-rpms/issues/971
 - Drop the libpqxx 8 patch, now upstream.
+- Build with C++17 on SLES 16, to fix the build against libpqxx 6.4.
 
 * Fri Nov 13 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.0-4PGDG
 - Build with gcc-toolset-15 on RHEL 9 and with gcc14 on AL2023, as
