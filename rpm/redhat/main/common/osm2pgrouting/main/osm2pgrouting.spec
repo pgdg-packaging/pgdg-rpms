@@ -2,11 +2,10 @@
 
 Summary:	Import tool for OpenStreetMap data to pgRouting database
 Name:		%{sname}
-Version:	3.0.0
-Release:	4PGDG%{dist}
+Version:	3.0.1
+Release:	1PGDG%{dist}
 License:	GPLv2
 Source0:	https://github.com/pgRouting/%{sname}/archive/v%{version}.tar.gz
-Patch0:		osm2pgrouting-libpqxx-8.patch
 URL:		https://github.com/pgRouting/%{sname}/
 BuildRequires:	gcc-c++ libpqxx-devel libpq5-devel
 %if 0%{?suse_version} == 1500
@@ -22,7 +21,7 @@ BuildRequires:	expat-devel
 Requires:	boost-program-options libpqxx
 %endif
 
-BuildRequires:	cmake >= 3.12 boost-devel >= 1.53
+BuildRequires:	cmake >= 3.22 boost-devel >= 1.53
 
 # libpqxx 8 needs C++20 <format>, which GCC 11 lacks:
 %if 0%{?rhel} == 9
@@ -42,7 +41,6 @@ Import tool for OpenStreetMap data to pgRouting database.
 
 %prep
 %setup -q -n %{sname}-%{version}
-%patch -P0 -p0
 %build
 %if 0%{?rhel} == 9
 export PATH=/opt/rh/gcc-toolset-15/root/usr/bin/:$PATH
@@ -82,6 +80,12 @@ cd build/
 %{_datadir}/%{sname}/mapconfig_for_pedestrian.xml
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.1-1PGDG
+- Update to 3.0.1 per changes described at:
+  https://github.com/pgRouting/osm2pgrouting/releases/tag/v3.0.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/971
+- Drop the libpqxx 8 patch, now upstream.
+
 * Fri Nov 13 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.0-4PGDG
 - Build with gcc-toolset-15 on RHEL 9 and with gcc14 on AL2023, as
   libpqxx 8 needs C++20 <format>, which GCC 11 lacks.
