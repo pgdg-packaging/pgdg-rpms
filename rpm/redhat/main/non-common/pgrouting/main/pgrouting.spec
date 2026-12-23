@@ -1,10 +1,10 @@
 %global _vpath_builddir .
-%global pgroutingmajorversion 4.0
+%global pgroutingmajorversion 4.1
 %global sname	pgrouting
 
 Summary:	Routing functionality for PostGIS
 Name:		%{sname}_%{pgmajorversion}
-Version:	%{pgroutingmajorversion}.3
+Version:	%{pgroutingmajorversion}.0
 Release:	1PGDG%{dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -20,7 +20,17 @@ Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 License:	GPLv2+
 Source0:	https://github.com/pgRouting/%{sname}/archive/v%{version}.tar.gz
 URL:		https://pgrouting.org/
-BuildRequires:	cmake >= 3.12 boost-devel >= 1.56
+BuildRequires:	cmake >= 3.22
+# pgRouting needs Boost >= 1.74, which is not the default on RHEL 8 and SLES 15:
+%if 0%{?rhel} == 8
+BuildRequires:	boost1.78-devel
+%else
+%if 0%{?suse_version} == 1500
+BuildRequires:	libboost_headers1_75_0-devel
+%else
+BuildRequires:	boost-devel >= 1.74
+%endif
+%endif
 BuildRequires:	gcc-c++ gmp-devel
 %if 0%{?fedora} >= 43 || 0%{?rhel} >= 8 || 0%{?suse_version} <= 1500
 BuildRequires:	perl-version
@@ -56,6 +66,10 @@ cmake .. \
 	-DCMAKE_INSTALL_PREFIX=%{_prefix} \
 	-DPOSTGRESQL_BIN=%{pginstdir}/bin \
 	-DCMAKE_BUILD_TYPE=Release \
+%if 0%{?rhel} == 8
+	-DBOOST_INCLUDEDIR=%{_includedir}/boost1.78 \
+	-DBOOST_LIBRARYDIR=%{_libdir}/boost1.78 \
+%endif
 	-DBUILD_HTML=OFF -DBUILD_DOXY=OFF \
 	-DLIB_SUFFIX=64
 
@@ -83,6 +97,12 @@ popd
 %{pginstdir}/share/extension/%{sname}*
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 4.1.0-1PGDG
+- Update to 4.1.0 per changes described at:
+  https://github.com/pgRouting/pgrouting/releases/tag/v4.1.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/970
+- Use a newer Boost on RHEL 8 and SLES 15, as Boost 1.74 is now required.
+
 * Wed Nov 25 2026 Devrim Gündüz <devrim@gunduz.org> - 4.0.3-1PGDG
 - Update to 4.0.3 per changes described at:
   https://github.com/pgRouting/pgrouting/releases/tag/v4.0.3
