@@ -4,8 +4,8 @@
 %global	pymodname pygments
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	2.21.0
-Release:	4PGDG%{?dist}
+Version:	2.21.1
+Release:	1PGDG%{?dist}
 Summary:	Syntax highlighting engine written in Python
 
 License:	BSD-2-Clause
@@ -55,6 +55,11 @@ if grep -q '^license-files\|hatchling>=1.27' pyproject.toml; then exit 1; fi
 %{python3_sitelib}/%{pymodname}-%{version}.dist-info/
 
 %changelog
+* Wed Dec 23 2026 Devrim Gunduz <devrim@gunduz.org> - 2.21.1-1PGDG
+- Update to 2.21.1, per changes described at:
+  https://github.com/pygments/pygments/releases/tag/2.21.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/966
+
 * Wed Dec 2 2026 Devrim Gunduz <devrim@gunduz.org> - 2.21.0-4PGDG
 - Add Amazon Linux 2023 support (python3.13), for pgcli. Drop the Python
   3.15 classifier, which its trove-classifiers does not know, and do not
