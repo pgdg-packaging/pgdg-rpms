@@ -15,7 +15,7 @@
 
 Summary:	PostgreSQL extension to schedules and manages jobs in a job queue similar to Oracle DBMS_JOB package
 Name:		%{sname}_%{pgmajorversion}
-Version:	2.1
+Version:	2.2
 Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -99,6 +99,12 @@ PATH=%{pginstdir}/bin:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg} PG_CPPFLA
 %endif
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 2.2-1PGDG
+- Update to 2.2 per changes described at:
+  https://github.com/HexaCluster/pg_dbms_job/releases/tag/v2.2
+  This is a security release. PostgreSQL must be restarted after the update.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/969
+
 * Sun Dec 6 2026 Devrim Gunduz <devrim@gunduz.org> - 2.1-1PGDG
 - Update to 2.1 per changes described at:
   https://github.com/HexaCluster/pg_dbms_job/releases/tag/v2.1
