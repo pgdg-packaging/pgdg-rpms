@@ -17,7 +17,7 @@
 
 Summary:	Native BM25 ranked full-text index access method for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
-Version:	1.0.1
+Version:	1.1.0
 Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -109,6 +109,12 @@ pgdg_installcheck %{with_llvm_arg} TAP_TESTS=
 %endif
 
 %changelog
+* Wed Dec 23 2026 Devrim Gunduz <devrim@gunduz.org> - 1.1.0-1PGDG
+- Update to 1.1.0 per changes described at:
+  https://github.com/pgexperts/pgx-bm25/releases/tag/v1.1.0
+  All bm25_native indexes must be rebuilt with REINDEX after upgrading.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/965
+
 * Tue Nov 17 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.1-1PGDG
 - Update to 1.0.1 per changes described at:
   https://github.com/pgexperts/pgx-bm25/releases/tag/v1.0.1
