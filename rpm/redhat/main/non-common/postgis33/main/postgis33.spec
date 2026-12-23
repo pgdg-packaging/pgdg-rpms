@@ -76,8 +76,8 @@ Summary:	Geographic Information Systems Extensions to PostgreSQL
 %endif
 
 Name:		%{sname}%{postgiscurrmajorversion}_%{pgmajorversion}
-Version:	%{postgismajorversion}.10
-Release:	13PGDG%{?dist}
+Version:	%{postgismajorversion}.11
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -94,15 +94,6 @@ Source0:	https://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
 Source2:	https://download.osgeo.org/postgis/docs/postgis-%{version}.pdf
 Source4:	%{sname}%{postgiscurrmajorversion}-filter-requires-perl-Pg.sh
 Patch0:		%{sname}%{postgiscurrmajorversion}-%{postgismajorversion}.0-gdalfpic.patch
-Patch1:		%{sname}%{postgiscurrmajorversion}-%{version}-gdal-minmax.patch
-Patch2:		%{sname}%{postgiscurrmajorversion}-%{version}-pg18-pqsignal.patch
-Patch3:		%{sname}%{postgiscurrmajorversion}-%{version}-pg18-vacuum-delay-point.patch
-Patch4:		%{sname}%{postgiscurrmajorversion}-%{version}-pg18-tupledescattr.patch
-Patch5:		%{sname}%{postgiscurrmajorversion}-%{version}-pg18-json-categorize-type.patch
-Patch6:		%{sname}%{postgiscurrmajorversion}-regress-pg18-geos314.patch
-# GEOS 3.15 support, backported from the stable branch of PostGIS.
-# Per https://github.com/pgdg-packaging/pgdg-rpms/issues/359 . Remove when PostGIS 3.3.11 is released:
-Patch7:	%{sname}%{postgiscurrmajorversion}-%{version}-geos315-backport.patch
 
 URL:		https://www.postgis.net/
 
@@ -301,13 +292,6 @@ This package provides JIT support for PostGIS 3.3
 # Copy .pdf file to top directory before installing.
 %{__cp} -p %{SOURCE2} .
 %patch -P 0 -p0
-%patch -P 1 -p0
-%patch -P 2 -p0
-%patch -P 3 -p0
-%patch -P 4 -p0
-%patch -P 5 -p0
-%patch -P 6 -p0
-%patch -P 7 -p1
 
 %build
 LDFLAGS="-Wl,-rpath,%{geosinstdir}/lib64 ${LDFLAGS}" ; export LDFLAGS
@@ -503,6 +487,12 @@ fi
 %endif
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.11-1PGDG
+- Update to 3.3.11 per changes described at:
+  https://gitea.osgeo.org/postgis/postgis/raw/tag/3.3.11/NEWS
+- Drop patches that are now upstream.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/961
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 3.3.10-13PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
