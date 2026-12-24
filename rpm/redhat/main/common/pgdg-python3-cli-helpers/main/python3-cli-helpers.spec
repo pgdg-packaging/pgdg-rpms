@@ -34,7 +34,7 @@ Summary:	Python helpers for common CLI tasks
 Name:		python%{python3_pkgversion}-cli-helpers
 %pgdg_python3_obsoletes_prev
 %pgdg_python3_obsoletes_prev python%{python3_pkgversion}-cli-helpers+styles
-Version:	2.16.0
+Version:	3.0.1
 Release:	1PGDG%{?dist}
 License:	BSD-3-Clause
 URL:		https://github.com/dbcli/cli_helpers
@@ -84,6 +84,26 @@ command-line interfaces.
 
 %prep
 %autosetup -n %{pypi_name}-%{version}
+# Upstream uses setuptools-scm for the version. RHEL 8 has no
+# python3.12-setuptools_scm, and the tarball has no git metadata anyway, so
+# write the version directly:
+%{__sed} -i -e 's/^dynamic = \["version"\]$/version = "%{version}"/' \
+	-e 's/^requires = \["setuptools>=77", "setuptools-scm>=8", "wheel"\]$/requires = ["setuptools", "wheel"]/' \
+	-e '/^\[tool.setuptools_scm\]$/d' -e '/^version_file = /d' pyproject.toml
+grep -q '^version = "%{version}"$' pyproject.toml
+if grep -qE 'setuptools.scm|setuptools>=|^version_file' pyproject.toml; then exit 1; fi
+# The PEP 639 license metadata needs setuptools >= 77. Use the older license
+# table only where setuptools is older than that, as newer versions deprecate
+# it. setuptools picks up LICENSE and AUTHORS by default there:
+setuptools_major=$(%{_bindir}/python%{pybasever} -c 'import setuptools; print(setuptools.__version__.split(".")[0])')
+if [ "$setuptools_major" -lt 77 ]; then
+	%{__sed} -i -e 's/^license = "BSD-3-Clause"$/license = {text = "BSD-3-Clause"}/' \
+		-e '/^license-files = /d' pyproject.toml
+	grep -q '^license = {text = "BSD-3-Clause"}$' pyproject.toml
+	if grep -q '^license-files' pyproject.toml; then exit 1; fi
+fi
+# setuptools-scm would generate this file, which cli_helpers/__init__.py imports:
+echo '__version__ = version = "%{version}"' > cli_helpers/_version.py
 
 %build
 %pyproject_wheel
@@ -98,6 +118,14 @@ command-line interfaces.
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.1-1PGDG
+- Update to 3.0.1 per changes described at:
+  https://github.com/dbcli/cli_helpers/blob/v3.0.1/CHANGELOG
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/952
+- Write the version in %%prep, as upstream now needs setuptools-scm, which is
+  not available on all platforms. Also use the older license metadata where
+  setuptools is older than 77.
+
 * Sun Dec 20 2026 Devrim Gunduz <devrim@gunduz.org> - 2.16.0-1PGDG
 - Update to 2.16.0 per changes described at:
   https://github.com/dbcli/cli_helpers/blob/v2.16.0/CHANGELOG
