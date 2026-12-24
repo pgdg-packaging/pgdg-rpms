@@ -4,11 +4,13 @@ Summary:	C++ wrapper library around CGAL for PostGIS
 Name:		SFCGAL
 %if 0%{?suse_version} && 0%{?suse_version} == 1500
 Version:	1.4.1
+Release:	5PGDG%{?dist}
 BuildRequires:	cgal-devel
 %endif
 
 %if 0%{?suse_version} && 0%{?suse_version} == 1600
-Version:	2.3.0
+Version:	2.3.1
+Release:	1PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 6.1
 BuildRequires:	nlohmann_json-devel >= 3.11
 %endif
@@ -18,31 +20,34 @@ BuildRequires:	nlohmann_json-devel >= 3.11
 # SFCGAL 1.5 (the latest 1.x release) and CGAL 5.6 (our CGAL56 package):
 %if 0%{?rhel} && 0%{?rhel} == 8
 Version:	1.5.2
+Release:	5PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 5.6
 # Boost 1.66 cannot byte swap floating point values in the WKB writer:
 Patch0:		sfcgal-1.5-boost-endian.patch
 %endif
 
 %if 0%{?rhel} && 0%{?rhel} >= 9
-Version:	2.3.0
+Version:	2.3.1
+Release:	1PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 6.1
 BuildRequires:	nlohmann_json-devel >= 3.11
 %endif
 
 %if 0%{?fedora} && 0%{?fedora} >= 41
-Version:	2.3.0
+Version:	2.3.1
+Release:	1PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 5.6
 BuildRequires:	json-devel >= 3.11
 %endif
 
 # Amazon Linux 2023 does not ship CGAL and nlohmann_json, so we package them:
 %if 0%{?amzn} == 2023
-Version:	2.3.0
+Version:	2.3.1
+Release:	1PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 6.1
 BuildRequires:	nlohmann_json-devel >= 3.11
 %endif
 
-Release:	5PGDG%{?dist}
 License:	GLPLv2
 Source:		https://gitlab.com/sfcgal/SFCGAL/-/archive/v%{version}/SFCGAL-v%{version}.tar.gz
 
@@ -157,6 +162,12 @@ sed -i -e 's/COMPONENTS Core REQUIRED/REQUIRED/' \
 %{_libdir}/libSFCGAL.so*
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 2.3.1-1PGDG
+- Update to 2.3.1 on RHEL 9+, Fedora, SLES 16 and Amazon Linux 2023
+  per changes described at:
+  https://gitlab.com/sfcgal/SFCGAL/-/releases/v2.3.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/976
+
 * Fri Oct 23 2026 Devrim Gunduz <devrim@gunduz.org> - 2.3.0-5PGDG
 - Fix the build on RHEL 9 - ppc64le: CGAL 6 disables its CORE number
   types on POWER with Boost older than 1.80, but CGAL::CGAL_Core still
