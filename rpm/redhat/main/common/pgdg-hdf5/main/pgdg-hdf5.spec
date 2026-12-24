@@ -22,7 +22,7 @@
 %endif
 
 Name:		pgdg-%{sname}
-Version:	2.3.0
+Version:	2.3.1
 Release:	1PGDG%{?dist}
 Summary:	A general purpose library and file format for storing scientific data
 License:	BSD-3-Clause
@@ -171,6 +171,14 @@ grep -q 'pgdg-libaec\|%{pgdg_libaecinstdir}' %{buildroot}%{hdf5instdir}/%{_hdf5l
 %{hdf5instdir}/%{_hdf5libdir}/pkgconfig/
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 2.3.1-1PGDG
+- Update to 2.3.1 per changes described at:
+  https://github.com/HDFGroup/hdf5/blob/2.3.1/release_docs/CHANGELOG.md
+  Fixes CVE-2026-120759, CVE-2026-120760, CVE-2026-159030,
+  CVE-2026-159040, CVE-2026-159041, CVE-2026-159042, CVE-2026-159043,
+  CVE-2026-159044, CVE-2026-159045 and CVE-2026-159087.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/975
+
 * Wed Nov 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.3.0-1PGDG
 - Update to 2.3.0 per changes described at:
   https://github.com/HDFGroup/hdf5/blob/2.3.0/release_docs/CHANGELOG.md
