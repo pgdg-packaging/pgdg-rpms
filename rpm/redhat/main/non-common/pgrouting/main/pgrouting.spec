@@ -1,11 +1,19 @@
 %global _vpath_builddir .
+# SLES 15 stays on 4.0.3: pgRouting 4.1 needs Boost >= 1.74, which SLES 15.7
+# does not have.
+%if 0%{?suse_version} == 1500
+%global pgroutingmajorversion 4.0
+%global pgroutingminorversion 3
+%else
 %global pgroutingmajorversion 4.1
+%global pgroutingminorversion 0
+%endif
 %global sname	pgrouting
 
 Summary:	Routing functionality for PostGIS
 Name:		%{sname}_%{pgmajorversion}
-Version:	%{pgroutingmajorversion}.0
-Release:	1PGDG%{dist}
+Version:	%{pgroutingmajorversion}.%{pgroutingminorversion}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -20,24 +28,21 @@ Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 License:	GPLv2+
 Source0:	https://github.com/pgRouting/%{sname}/archive/v%{version}.tar.gz
 URL:		https://pgrouting.org/
+%if 0%{?suse_version} == 1500
+BuildRequires:	cmake >= 3.12 boost-devel >= 1.56
+%else
 BuildRequires:	cmake >= 3.22
-# pgRouting needs Boost >= 1.74, which is not the default on RHEL 8 and SLES 15:
+# pgRouting needs Boost >= 1.74, which is not the default on RHEL 8:
 %if 0%{?rhel} == 8
 BuildRequires:	boost1.78-devel
-%else
-%if 0%{?suse_version} == 1500
-BuildRequires:	libboost_headers1_75_0-devel
 %else
 BuildRequires:	boost-devel >= 1.74
 %endif
 %endif
 BuildRequires:	gcc-c++ gmp-devel
-# The default compilers of RHEL 8 and SLES 15 cannot build pgRouting 4.1:
+# The default compiler of RHEL 8 cannot build pgRouting 4.1:
 %if 0%{?rhel} == 8
 BuildRequires:	gcc-toolset-14-gcc-c++ gcc-toolset-14-gcc-plugin-annobin
-%endif
-%if 0%{?suse_version} == 1500
-BuildRequires:	gcc13-c++
 %endif
 %if 0%{?fedora} >= 43 || 0%{?rhel} >= 8 || 0%{?suse_version} <= 1500
 BuildRequires:	perl-version
@@ -65,9 +70,6 @@ value can come from multiple fields or tables.
 %build
 %if 0%{?rhel} == 8
 export PATH=/opt/rh/gcc-toolset-14/root/usr/bin:$PATH
-%endif
-%if 0%{?suse_version} == 1500
-export CC=gcc-13 CXX=g++-13
 %endif
 %{__install} -d build
 pushd build
@@ -110,6 +112,10 @@ popd
 %{pginstdir}/share/extension/%{sname}*
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 4.1.0-2PGDG
+- Keep SLES 15 on 4.0.3, as it does not have Boost >= 1.74.
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/970
+
 * Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 4.1.0-1PGDG
 - Update to 4.1.0 per changes described at:
   https://github.com/pgRouting/pgrouting/releases/tag/v4.1.0
