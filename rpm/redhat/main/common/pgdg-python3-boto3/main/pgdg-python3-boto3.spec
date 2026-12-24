@@ -12,7 +12,7 @@
 %endif
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	1.45.7
+Version:	1.45.8
 Release:	42PGDG%{?dist}
 Summary:	The AWS SDK for Python
 
@@ -100,6 +100,11 @@ hardlink -c '%{buildroot}%{python3_sitelib}/%{modname}'
 %{python3_sitelib}/%{modname}/s3/__pycache__/*
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 1.45.8-42PGDG
+- Update to 1.45.8 per changes described at:
+  https://pypi.org/project/boto3/1.45.8/
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/947
+
 * Wed Dec 23 2026 Devrim Gunduz <devrim@gunduz.org> - 1.45.7-42PGDG
 - Update to 1.45.7 per changes described at:
   https://pypi.org/project/boto3/1.45.4/
