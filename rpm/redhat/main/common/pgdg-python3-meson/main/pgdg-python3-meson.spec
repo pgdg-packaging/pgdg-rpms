@@ -3,7 +3,7 @@
 %global	modname meson
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	1.13.0
+Version:	1.13.1
 Release:	1PGDG%{?dist}
 Summary:	High productivity build system
 
@@ -15,6 +15,11 @@ BuildArch:	noarch
 BuildRequires:	python%{python3_pkgversion}-devel
 %if ! 0%{?suse_version}
 BuildRequires:	pyproject-rpm-macros
+%endif
+%if 0%{?rhel} && 0%{?rhel} <= 9
+# pyproject_install runs with the non-default Python here, and needs its
+# packaging module, which pyproject-rpm-macros only pulls in for the OS Python.
+BuildRequires:	python%{python3_pkgversion}-packaging
 %endif
 BuildRequires:	python%{python3_pkgversion}-pip
 BuildRequires:	python%{python3_pkgversion}-setuptools
@@ -54,6 +59,13 @@ packages in the PostgreSQL RPM repository.
 %{python3_sitelib}/%{modname}-%{version}.dist-info/
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 1.13.1-1PGDG
+- Update to 1.13.1 per changes described at
+  https://github.com/mesonbuild/meson/releases/tag/1.13.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/953
+- RHEL 9: BuildRequire python3.12-packaging: %%pyproject_install needs it,
+  so clean builds failed in %%install.
+
 * Mon Dec 21 2026 Devrim Gündüz <devrim@gunduz.org> - 1.13.0-1PGDG
 - Update to 1.13.0 per changes described at
   https://github.com/mesonbuild/meson/releases/tag/1.13.0
