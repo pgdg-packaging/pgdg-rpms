@@ -102,6 +102,9 @@ if [ "$setuptools_major" -lt 77 ]; then
 	grep -q '^license = {text = "BSD-3-Clause"}$' pyproject.toml
 	if grep -q '^license-files' pyproject.toml; then exit 1; fi
 fi
+# The trove-classifiers module of SLES 16 and Amazon Linux 2023 does not know
+# Python 3.15 yet, and setuptools rejects pyproject.toml when it is installed:
+%{__sed} -i '/"Programming Language :: Python :: 3\.15",/d' pyproject.toml
 # setuptools-scm would generate this file, which cli_helpers/__init__.py imports:
 echo '__version__ = version = "%{version}"' > cli_helpers/_version.py
 
@@ -125,6 +128,8 @@ echo '__version__ = version = "%{version}"' > cli_helpers/_version.py
 - Write the version in %%prep, as upstream now needs setuptools-scm, which is
   not available on all platforms. Also use the older license metadata where
   setuptools is older than 77.
+- Remove the Python 3.15 classifier, which the trove-classifiers module on
+  SLES 16 and Amazon Linux 2023 does not know yet.
 
 * Sun Dec 20 2026 Devrim Gunduz <devrim@gunduz.org> - 2.16.0-1PGDG
 - Update to 2.16.0 per changes described at:
