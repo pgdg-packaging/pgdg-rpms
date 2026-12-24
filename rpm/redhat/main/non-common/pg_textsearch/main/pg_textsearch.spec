@@ -16,7 +16,7 @@
 
 Summary:	Modern ranked text search for Postgres
 Name:		%{sname}_%{pgmajorversion}
-Version:	1.6.1
+Version:	1.7.0
 Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -116,6 +116,11 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 1.7.0-1PGDG
+- Update to 1.7.0 per changes described at:
+  https://github.com/timescale/pg_textsearch/releases/tag/v1.7.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/974
+
 * Sun Dec 6 2026 Devrim Gunduz <devrim@gunduz.org> - 1.6.1-1PGDG
 - Update to 1.6.1 per changes described at:
   https://github.com/timescale/pg_textsearch/releases/tag/v1.6.1
