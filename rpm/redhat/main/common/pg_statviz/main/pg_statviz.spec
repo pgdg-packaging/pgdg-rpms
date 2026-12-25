@@ -5,7 +5,7 @@
 Summary:	CLI tool for time series analysis and visualization of PostgreSQL internal statistics.
 Name:		%{sname}
 Version:	1.3
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 License:	GPLv2+
 Source0:	https://github.com/vyruss/%{sname}/archive/refs/tags/v%{version}.tar.gz
 URL:		https://github.com/vyruss/%{sname}
@@ -135,6 +135,10 @@ Best served with pg_statviz extensions package, which includes the extension fil
 %{python3_sitelib}/%{sname}
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.3-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Sun Dec 20 2026 Devrim Gunduz <devrim@gunduz.org> - 1.3-1PGDG
 - Update to 1.3 per changes described at:
   https://github.com/vyruss/pg_statviz/releases/tag/v1.3

@@ -62,9 +62,9 @@ Version:	18.7
 %if 0%{?suse_version} >= 1500
 # SuSE upstream packages have release numbers like 150200.5.19.1
 # which overrides our packages. Increase our release number on SuSE.
-Release:	4200006PGDG%{?dist}
+Release:	4200007PGDG%{?dist}
 %else
-Release:	10PGDG%{?dist}
+Release:	11PGDG%{?dist}
 %endif
 License:	PostgreSQL
 URL:		https://github.com/babelfish-for-postgresql/postgresql_modified_for_babelfish
@@ -1261,6 +1261,10 @@ fi
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 18.7-11PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Nov 4 2026 Devrim Gunduz <devrim@gunduz.org> - 18.7-10PGDG
 - EL-10 and Fedora 44+: Ship a local SELinux policy module (loaded in
   %%post server) that allows sshd_session_t to search/read postgresql_db_t,

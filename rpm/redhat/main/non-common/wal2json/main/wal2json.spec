@@ -18,7 +18,7 @@
 Summary:	JSON output plugin for changeset extraction
 Name:		%{sname}_%{pgmajorversion}
 Version:	2.7
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -117,6 +117,10 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.7-3PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 2.7-2PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is

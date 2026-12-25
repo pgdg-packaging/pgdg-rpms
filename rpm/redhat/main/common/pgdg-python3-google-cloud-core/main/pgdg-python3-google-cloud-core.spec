@@ -56,7 +56,7 @@
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
 Version:	2.9.2
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	Google Cloud API client core library
 %if ! 0%{?suse_version}
 # This package was called python3.X-<module> before this release, and was
@@ -106,6 +106,10 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.2-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Dec 16 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.2-1PGDG
 - Update to 2.9.2 per changes described at:
   https://pypi.org/project/google-cloud-core/2.9.2/

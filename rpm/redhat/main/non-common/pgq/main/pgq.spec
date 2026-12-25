@@ -16,7 +16,7 @@
 Summary:	Generic Queue for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	3.5.3
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -98,6 +98,10 @@ export PG_CONFIG=%{pginstdir}/bin/pg_config
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.5.3-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 3.5.3-1PGDG
 - Update to 3.5.3 per changes described at:
   https://github.com/pgq/pgq/releases/tag/v3.5.3

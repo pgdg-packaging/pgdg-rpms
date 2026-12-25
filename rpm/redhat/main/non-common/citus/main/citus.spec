@@ -22,7 +22,7 @@ Version:	14.4.1
 %else
 Version:	15.0.0
 %endif
-Release:	1PGDG%{dist}
+Release:	2PGDG%{dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -169,6 +169,10 @@ export COPT="-Dtypeof_unqual=__typeof_unqual__"
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 15.0.0-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Sun Dec 6 2026 Devrim Gunduz <devrim@gunduz.org> - 15.0.0-1PGDG
 - Update to 15.0.0 per changes described at:
   https://github.com/citusdata/citus/releases/tag/v15.0.0

@@ -18,7 +18,7 @@
 Summary:	A PostgreSQL extension for storing point cloud (LIDAR) data
 Name:		%{sname}_%{pgmajorversion}
 Version:	%{pointcloudmajorversion}.5
-Release:	11PGDG%{?dist}
+Release:	12PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -127,6 +127,10 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.2.5-12PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Dec 2 2026 Devrim Gunduz <devrim@gunduz.org> - 1.2.5-11PGDG
 - Add PostgreSQL 19 support, by adding the upstream patch from
   https://github.com/pgpointcloud/pointcloud/pull/383

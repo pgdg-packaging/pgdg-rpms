@@ -19,10 +19,10 @@ Name:		%{sname}_%{pgmajorversion}
 # pgvector 1.0.0 dropped PostgreSQL 14 support:
 %if 0%{?pgmajorversion} == 14
 Version:	0.8.7
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 %else
 Version:	1.0.0
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %endif
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
@@ -125,6 +125,10 @@ USE_PGXS=1 PATH=%{pginstdir}/bin:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.0-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.0-1PGDG
 - Update to 1.0.0 per changes described at:
   https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md

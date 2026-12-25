@@ -56,7 +56,7 @@
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
 Version:	7.37.1
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	Protocol Buffers
 %if ! 0%{?suse_version}
 # This package was called python3.X-<module> before this release, and was
@@ -103,6 +103,10 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 7.37.1-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Sun Dec 20 2026 Devrim Gunduz <devrim@gunduz.org> - 7.37.1-1PGDG
 - Update to 7.37.1 per changes described at:
   https://pypi.org/project/protobuf/7.37.1/

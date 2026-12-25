@@ -20,7 +20,7 @@
 
 Name:		%{sname}_%{pgmajorversion}
 Version:	1.0.7
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -134,6 +134,10 @@ sed -i 's/debug_parallel_query/force_parallel_mode/g' sql/pg_parallel_mode.sql e
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.7-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Sun Dec 13 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.7-1PGDG
 - Update to 1.0.7 per changes described at:
   https://github.com/plv8/pljs/compare/v1.0.6...v1.0.7

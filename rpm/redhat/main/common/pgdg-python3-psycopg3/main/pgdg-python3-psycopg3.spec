@@ -60,10 +60,10 @@ Name:		python3-%{sname}
 # 3.3.6-42PGDG packages that were already published for RHEL 9.
 Epoch:		1
 Version:	3.2.13
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 %else
 Version:	3.3.11
-Release:	42PGDG%{?dist}
+Release:	43PGDG%{?dist}
 %endif
 # The exceptions allow linking to OpenSSL and PostgreSQL's libpq
 License:	LGPLv3+ with exceptions
@@ -401,6 +401,10 @@ fi
 %{python3_sitearch}/psycopg_c/py.typed
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.11-43PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.11-42PGDG
 - Update to 3.3.11 per changes described at:
   https://github.com/psycopg/psycopg/releases/tag/3.3.11

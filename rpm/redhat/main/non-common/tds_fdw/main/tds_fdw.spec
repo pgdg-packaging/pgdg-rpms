@@ -16,7 +16,7 @@
 Summary:	TDS Foreign Data Wrapper for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	2.0.6
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -125,6 +125,10 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} DESTDIR=%{buildroot} %{?_smp_m
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.0.6-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 2.0.6-1PGDG
 - Update to 2.0.6 per changes described at:
   https://github.com/tds-fdw/tds_fdw/releases/tag/v2.0.6

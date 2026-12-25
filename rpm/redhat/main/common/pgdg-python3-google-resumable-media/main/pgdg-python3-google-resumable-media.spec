@@ -56,7 +56,7 @@
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
 Version:	2.11.1
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	Utilities for Google Media Downloads and Resumable Uploads
 %if ! 0%{?suse_version}
 # This package was called python3.X-<module> before this release, and was
@@ -105,6 +105,10 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.11.1-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Dec 16 2026 Devrim Gunduz <devrim@gunduz.org> - 2.11.1-1PGDG
 - Update to 2.11.1 per changes described at:
   https://pypi.org/project/google-resumable-media/2.11.1/

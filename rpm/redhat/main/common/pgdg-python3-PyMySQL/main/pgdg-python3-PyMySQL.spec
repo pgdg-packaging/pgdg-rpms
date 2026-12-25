@@ -26,7 +26,7 @@
 
 Name:		python%{python3_pkgversion}-%{sname}
 Version:	1.2.4
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	Pure-Python MySQL client library
 
 License:	MIT
@@ -83,6 +83,10 @@ and Jython.
 %{python3_sitelib}/%{pname}/constants/__pycache__/*.py*
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.2.4-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Mon Nov 9 2026 Devrim Gunduz <devrim@gunduz.org> - 1.2.4-1PGDG
 - Update to 1.2.4 per changes described at:
   https://github.com/PyMySQL/PyMySQL/releases/tag/v1.2.4

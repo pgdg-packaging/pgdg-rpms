@@ -72,7 +72,7 @@ Summary:	Geographic Information Systems Extensions to PostgreSQL
 
 Name:		%{sname}%{postgiscurrmajorversion}_%{pgmajorversion}
 Version:	%{postgismajorversion}.8
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -484,6 +484,10 @@ fi
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.5.8-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.5.8-1PGDG
 - Update to 3.5.8 per changes described at:
   https://gitea.osgeo.org/postgis/postgis/raw/tag/3.5.8/NEWS

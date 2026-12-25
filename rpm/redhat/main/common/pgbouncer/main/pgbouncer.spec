@@ -6,7 +6,7 @@
 
 Name:		pgbouncer
 Version:	1.26.2
-Release:	42PGDG%{?dist}
+Release:	43PGDG%{?dist}
 Summary:	Lightweight connection pooler for PostgreSQL
 License:	MIT and BSD
 URL:		https://www.pgbouncer.org/
@@ -209,6 +209,10 @@ fi
 %attr(755,pgbouncer,pgbouncer) %dir /var/run/%{name}
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.26.2-43PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Dec 15 2026 Devrim Gündüz <devrim@gunduz.org> - 1.26.2-42PGDG
 - Update to 1.26.2 per changes described at:
   https://www.pgbouncer.org/changelog.html#pgbouncer-126x

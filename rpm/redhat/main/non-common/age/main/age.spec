@@ -20,11 +20,11 @@
 # rpm on EL-8 (4.14) does not support %%elif, so use nested %%if blocks.
 %if %{pgmajorversion} == 17
 %global ageversion 1.7.0
-%global agerelease rc0_6
+%global agerelease rc0_7
 %else
 %if %{pgmajorversion} == 18 || %{pgmajorversion} == 19
 %global ageversion 1.8.0
-%global agerelease rc0_3
+%global agerelease rc0_4
 %else
 %{error:age is not available for PostgreSQL %{pgmajorversion}}
 %endif
@@ -135,6 +135,10 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.8.0-rc0_4PGDG (1.7.0-rc0_7PGDG for PostgreSQL 17)
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 1.8.0-rc0_3PGDG (1.7.0-rc0_6PGDG for PostgreSQL 17)
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is

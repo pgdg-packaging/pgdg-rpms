@@ -20,10 +20,10 @@ Name:		python%{python3_pkgversion}-anthropic
 %pgdg_python3_obsoletes_prev
 %if %{oldsdk}
 Version:	0.40.0
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 %else
 Version:	2.25.0
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %endif
 Summary:	The official Python library for the anthropic API
 
@@ -119,6 +119,10 @@ The Claude SDK for Python provides access to the Claude API from Python applicat
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.25.0-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 2.25.0-1PGDG
 - Update to 2.25.0 on Fedora, per changes described at:
   https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0

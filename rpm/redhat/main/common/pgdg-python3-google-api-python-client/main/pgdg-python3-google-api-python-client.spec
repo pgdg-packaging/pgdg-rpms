@@ -54,7 +54,7 @@
 
 Name:		%{pgdg_pyname}-%{modname}
 Version:	2.204.1
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	Google API Client Library for Python
 
 License:	Apache-2.0
@@ -102,6 +102,10 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.204.1-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 2.204.1-1PGDG
 - Update to 2.204.1 per changes described at:
   https://github.com/googleapis/google-api-python-client/releases/tag/v2.204.1

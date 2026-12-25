@@ -76,7 +76,7 @@
 Summary:	A PostgreSQL database adapter for Python 3
 Name:		python3-%{sname}
 Version:	%{pg2version}
-Release:	45PGDG%{?dist}
+Release:	46PGDG%{?dist}
 # The exceptions allow linking to OpenSSL and PostgreSQL's libpq
 License:	LGPLv3+ with exceptions
 Url:		https://www.psycopg.org
@@ -238,6 +238,10 @@ find %{buildroot}%{python3_sitearch}/%{sname}/tests -name '*.py' | xargs sed -i 
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.13-46PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Oct 13 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.13-45PGDG
 - Merge the pgdg-python3-psycopg2 spec (the python3.12 / python3.13
   alt-stack flavor) into this one: on RHEL 8, RHEL 9 and Amazon Linux 2023,

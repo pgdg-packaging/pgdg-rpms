@@ -50,7 +50,7 @@
 
 Name:		%{sname}313
 Version:	%{gdalmajorversion}.4
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 Summary:	GIS file format library
 License:	MIT
 URL:		https://www.gdal.org
@@ -637,6 +637,10 @@ sed -i '1s|^#!python$|#!%{__python3}|' %{buildroot}%{gdalinstdir}/bin/*.py
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.4-4PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.4-3PGDG
 - RHEL 9 and 10: Rebuild against pgdg-libarrow 27.0.0, whose library soname
   changed from 2600 to 2700. Per

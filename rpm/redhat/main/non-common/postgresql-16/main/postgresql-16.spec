@@ -62,9 +62,9 @@ Version:	16.16
 %if 0%{?suse_version} >= 1315
 # SuSE upstream packages have release numbers like 150200.5.19.1
 # which overrides our packages. Increase our release number on SuSE.
-Release:	420003PGDG%{?dist}
+Release:	420004PGDG%{?dist}
 %else
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 %endif
 License:	PostgreSQL
 Url:		https://www.postgresql.org/
@@ -1347,6 +1347,10 @@ fi
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 16.16-4PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Thu Nov 19 2026 Devrim Gündüz <devrim@gunduz.org> - 16.16-3PGDG
 - Provide user(postgres) and group(postgres) in the -server subpackage, as
   PostgreSQL 17 and later already do. SUSE's rpm does not generate them from

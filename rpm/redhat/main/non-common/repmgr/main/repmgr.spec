@@ -17,7 +17,7 @@
 
 Name:		%{sname}_%{pgmajorversion}
 Version:	5.5.2
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -233,6 +233,10 @@ fi
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 5.5.2-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Mon Nov 30 2026 Devrim Gunduz <devrim@gunduz.org> - 5.5.2-1PGDG
 - Update to 5.5.2 per changes described at
   https://github.com/EnterpriseDB/repmgr/releases/tag/v5.5.2 . It properly

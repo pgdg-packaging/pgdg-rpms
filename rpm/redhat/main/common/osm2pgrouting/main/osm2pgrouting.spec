@@ -3,7 +3,7 @@
 Summary:	Import tool for OpenStreetMap data to pgRouting database
 Name:		%{sname}
 Version:	3.0.1
-Release:	1PGDG%{dist}
+Release:	2PGDG%{dist}
 License:	GPLv2
 Source0:	https://github.com/pgRouting/%{sname}/archive/v%{version}.tar.gz
 URL:		https://github.com/pgRouting/%{sname}/
@@ -89,6 +89,10 @@ cd build/
 %{_datadir}/%{sname}/mapconfig_for_pedestrian.xml
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.1-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Thu Dec 24 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.1-1PGDG
 - Update to 3.0.1 per changes described at:
   https://github.com/pgRouting/osm2pgrouting/releases/tag/v3.0.1

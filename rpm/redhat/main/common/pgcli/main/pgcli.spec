@@ -37,7 +37,7 @@
 Summary:	A PostgreSQL client that does auto-completion and syntax highlighting
 Name:		pgcli
 Version:	4.7.1
-Release:	5PGDG%{?dist}
+Release:	6PGDG%{?dist}
 # The exceptions allow linking to OpenSSL and PostgreSQL's libpq
 License:	LGPLv3+ with exceptions
 Url:		https://github.com/dbcli/%{name}
@@ -129,6 +129,10 @@ if grep -qi 'setuptools.scm' pyproject.toml; then exit 1; fi
 %doc LICENSE.txt
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 4.7.1-6PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Sun Oct 11 2026 Devrim Gunduz <devrim@gunduz.org> - 4.7.1-5PGDG
 - There is no python3.12-setuptools_scm on RHEL 8: do not BuildRequire it
   there, and write the version into pyproject.toml instead. Per

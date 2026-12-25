@@ -25,7 +25,7 @@
 Summary:	A PostgreSQL Foreign Data Wrapper for Redis
 Name:		%{sname}_%{pgmajorversion}
 Version:	3.0.0
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -121,6 +121,10 @@ valkey-cli shutdown nosave
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.0-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.0-1PGDG
 - Update to 3.0.0 per changes described at:
   https://github.com/pg-redis-fdw/redis_fdw/releases/tag/v3.0.0

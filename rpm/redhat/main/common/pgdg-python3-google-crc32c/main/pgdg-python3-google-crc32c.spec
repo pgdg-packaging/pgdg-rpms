@@ -58,7 +58,7 @@
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
 Version:	1.9.1
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	A python wrapper of the C library 'Google CRC32C'
 %if ! 0%{?suse_version}
 # This package was called python3.X-<module> before this release, and was
@@ -135,6 +135,10 @@ export LDFLAGS="%{?build_ldflags} -L$PWD/pgdg-crc32c/lib"
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.9.1-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 1.9.1-1PGDG
 - Update to 1.9.1 per changes described at:
   https://pypi.org/project/google-crc32c/1.9.1/

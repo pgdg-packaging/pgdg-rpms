@@ -7,7 +7,7 @@
 
 Name:		%{sname}_%{pgmajorversion}
 Version:	2.12.1
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -103,6 +103,10 @@ export LC_ALL=C.UTF-8
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.12.1-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 2.12.1-1PGDG
 - Update to 2.12.1 per changes described at:
   https://github.com/okbob/plpgsql_check/releases/tag/v2.12.1

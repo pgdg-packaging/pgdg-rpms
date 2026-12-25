@@ -4,7 +4,7 @@
 Summary:	Job scheduler for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	4.2.3
-Release:	14PGDG%{?dist}
+Release:	15PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -175,6 +175,10 @@ fi
 %{pginstdir}/share/extension/%{sname}.control
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 4.2.3-15PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Nov 13 2026 Devrim Gündüz <devrim@gunduz.org> - 4.2.3-14PGDG
 - Fix the %%pre scriptlet on RHEL 8: the systemd-sysusers here-document
   terminator of the EL-8 %%sysusers_create_package macro has a trailing

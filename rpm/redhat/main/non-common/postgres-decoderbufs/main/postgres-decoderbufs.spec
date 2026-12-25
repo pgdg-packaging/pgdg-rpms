@@ -18,7 +18,7 @@
 
 Name:		%{sname}_%{pgmajorversion}
 Version:	3.8.0~%{prerel}
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -105,6 +105,10 @@ PATH=%{pginstdir}/bin/:$PATH %make_install %{with_llvm_arg}
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.8.0~Beta1-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Thu Dec 10 2026 Devrim Gündüz <devrim@gunduz.org> - 3.8.0~Beta1-1PGDG
 - Update to 3.8.0 Beta1 per changes described at:
   https://github.com/debezium/postgres-decoderbufs/releases/tag/v3.8.0.Beta1

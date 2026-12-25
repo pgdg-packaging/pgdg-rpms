@@ -17,7 +17,7 @@
 Summary:	Get and set the nice priorities of PostgreSQL backends
 Name:		%{pname}_%{pgmajorversion}
 Version:	1.0.4
-Release:	13PGDG%{?dist}
+Release:	14PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -99,6 +99,10 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} DESTDIR=%{buildroot} %{?_smp_m
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.0.4-14PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Nov 17 2026 Devrim Gündüz <devrim@gunduz.org> - 1.0.4-13PGDG
 - Pass USE_EXTENSION=yes to make: the upstream Makefile's pre-9.1 check
   (grep -E " 8\.|9\.0") also matches "19.0", so the PostgreSQL 19 build

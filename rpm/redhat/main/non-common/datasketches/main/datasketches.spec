@@ -33,7 +33,7 @@
 Summary:	Approximate algorithms (sketches) for PostgreSQL from Apache DataSketches
 Name:		%{sname}_%{pgmajorversion}
 Version:	1.7.0
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -151,6 +151,10 @@ fi
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.7.0-4PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Nov 10 2026 Devrim Gündüz <devrim@gunduz.org> - 1.7.0-3PGDG
 - Fix the bitcode build on SLES 15, where clang picked a newer GCC
   installation without C++ headers.

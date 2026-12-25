@@ -35,7 +35,7 @@
 
 Name:		python%{python3_pkgversion}-systemd
 Version:	235
-Release:	46PGDG%{?dist}
+Release:	47PGDG%{?dist}
 Summary:	Python module wrapping libsystemd functionality
 
 License:	LGPL-2.1-or-later
@@ -83,6 +83,10 @@ sed -i 's/py\.test/pytest/' Makefile
 %{python3_sitearch}/systemd_python-%{version}.dist-info
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 235-47PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Oct 23 2026 Devrim Gunduz <devrim@gunduz.org> - 235-46PGDG
 - Add the missing python%%{python3_pkgversion}-wheel BR: setuptools on RHEL 8
   (68) cannot build wheels without it. Per

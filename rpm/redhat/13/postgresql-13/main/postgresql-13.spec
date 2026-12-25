@@ -81,9 +81,9 @@ Version:	13.23
 %if 0%{?suse_version} >= 1315
 # SuSE upstream packages have release numbers like 150200.5.19.1
 # which overrides our packages. Increase our release number on SuSE.
-Release:	420004PGDG%{?dist}
+Release:	420005PGDG%{?dist}
 %else
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 %endif
 License:	PostgreSQL
 Url:		https://www.postgresql.org/
@@ -1386,6 +1386,10 @@ fi
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 13.23-5PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Nov 19 2025 Devrim Gündüz <devrim@gunduz.org> - 13.23-4PGDG
 - Rebuild on RHEL 7 because of package signing issue
 

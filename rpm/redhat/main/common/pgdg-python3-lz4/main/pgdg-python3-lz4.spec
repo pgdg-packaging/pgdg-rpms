@@ -8,7 +8,7 @@
 
 Name:		python%{python3_pkgversion}-%{srcname}
 Version:	4.4.5
-Release:	44PGDG%{?dist}
+Release:	45PGDG%{?dist}
 URL:		https://github.com/python-%{srcname}/python-%{srcname}
 Summary:	LZ4 Bindings for Python
 # Automatically converted from old format: BSD - review is highly recommended.
@@ -113,6 +113,10 @@ find %{buildroot}%{python3_sitearch} -name 'lz4*.so' \
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 4.4.5-45PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 4.4.5-44PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per

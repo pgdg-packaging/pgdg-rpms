@@ -23,7 +23,7 @@
 Summary:	pdf type for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	0.1.0
-Release:	10PGDG%{?dist}
+Release:	11PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -137,6 +137,10 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 0.1.0-11PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Nov 17 2026 Devrim Gündüz <devrim@gunduz.org> - 0.1.0-10PGDG
 - Add a patch to fix the build against PostgreSQL 19: VARSIZE_ANY_EXHDR()
   and VARDATA_ANY() are now inline functions that take a pointer, not a

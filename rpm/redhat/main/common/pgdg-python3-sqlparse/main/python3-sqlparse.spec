@@ -25,7 +25,7 @@
 
 Name:		python%{python3_pkgversion}-%{sname}
 Version:	0.6.1
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	Non-validating SQL parser module for Python
 
 License:	BSD-3-Clause
@@ -80,6 +80,10 @@ support for parsing, splitting and formatting SQL statements.
 %{python3_sitelib}/%{sname}-%{version}.dist-info/
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 0.6.1-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Mon Nov 2 2026 Devrim Gündüz <devrim@gunduz.org> - 0.6.1-1PGDG
 - Update to 0.6.1, which fixes CVE-2026-112307 and a denial of service in
   format(). This is the final upstream release. Per

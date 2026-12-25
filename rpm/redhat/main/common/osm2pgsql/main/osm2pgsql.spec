@@ -18,7 +18,7 @@
 Summary:	Import map data from OpenStreetMap to a PostgreSQL database
 Name:		%{sname}
 Version:	2.3.1
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 License:	GPLv2
 Source0:	https://github.com/%{sname}-dev/%{sname}/archive/refs/tags/%{version}.tar.gz
 URL:		https://github.com/%{sname}-dev/%{sname}
@@ -133,6 +133,10 @@ popd
 %{_datadir}/%{sname}/*.style
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.3.1-5PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Oct 21 2026 Devrim Gunduz <devrim@gunduz.org> - 2.3.1-4PGDG
 - RHEL: build against our nlohmann_json package instead of the EPEL json
   package, and do not BuildRequire Catch2, which is only used by the tests.

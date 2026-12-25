@@ -18,7 +18,7 @@
 Summary:	Native BM25 ranked full-text index access method for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	1.1.0
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -109,6 +109,10 @@ pgdg_installcheck %{with_llvm_arg} TAP_TESTS=
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.1.0-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Dec 23 2026 Devrim Gunduz <devrim@gunduz.org> - 1.1.0-1PGDG
 - Update to 1.1.0 per changes described at:
   https://github.com/pgexperts/pgx-bm25/releases/tag/v1.1.0

@@ -56,7 +56,7 @@
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
 Version:	3.47.2
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 Summary:	Google BigQuery API client library
 %if ! 0%{?suse_version}
 # This package was called python3.X-<module> before this release, and was
@@ -122,6 +122,10 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.47.2-2PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 11 2026 Devrim Gunduz <devrim@gunduz.org> - 3.47.2-1PGDG
 - Update to 3.47.2 per changes described at:
   https://pypi.org/project/google-cloud-bigquery/3.47.2/

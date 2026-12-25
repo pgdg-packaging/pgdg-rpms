@@ -56,7 +56,7 @@
 Name:		%{pgdg_pyname}-%{modname}
 %pgdg_python3_obsoletes_prev
 Version:	1.75.5
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 Summary:	Common protobufs used in Google APIs
 %if ! 0%{?suse_version}
 # This package was called python3.X-<module> before this release, and was
@@ -107,6 +107,10 @@ This package installs the module into the private PGDG Python tree,
 %{pgdg_pysitelib}/
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.75.5-5PGDG
+- Add SLES 16.1 support. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Nov 04 2026 Devrim Gunduz <devrim@gunduz.org> - 1.75.5-4PGDG
 - Fedora 45: Obsolete the Fedora 44 package, pgdg-python3.14-googleapis-common-protos, with
   %%pgdg_python3_obsoletes_prev from pgdg-srpm-macros 2.6.0. It was not
