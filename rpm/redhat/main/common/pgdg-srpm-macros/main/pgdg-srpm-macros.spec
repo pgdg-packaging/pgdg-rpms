@@ -6,7 +6,7 @@
 %endif
 
 Name:		pgdg-srpm-macros
-Version:	2.6.0
+Version:	2.6.1
 Release:	1PGDG%{?dist}
 Summary:	SRPM macros for building PostgreSQL PGDG Packages
 
@@ -36,6 +36,12 @@ echo no build stage needed
 %{_rpmconfigdir}/pgdg-check-functions.sh
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.6.1-1PGDG
+- Update to 2.6.1 per changes described at:
+  https://github.com/pgdg-packaging/pgdg-srpm-macros/releases/tag/2.6.1
+- Adds SLES 16.1 support to %%pgdg_python3_setup. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Wed Nov 04 2026 Devrim Gündüz <devrim@gunduz.org> - 2.6.0-1PGDG
 - Update to 2.6.0 per changes described at:
   https://github.com/pgdg-packaging/pgdg-srpm-macros/releases/tag/2.6.0
