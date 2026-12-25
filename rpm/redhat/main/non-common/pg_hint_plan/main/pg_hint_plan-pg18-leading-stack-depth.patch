@@ -1,0 +1,31 @@
+From 5b6abb5d11255320c3c0be221969826d4e78b664 Mon Sep 17 00:00:00 2001
+From: Michael Paquier <michael@paquier.xyz>
+Date: Sun, 29 Nov 2026 16:22:47 +0900
+Subject: [PATCH] Guard against stack overflow from deeply-nested Leading hints
+
+parse_parentheses_Leading_in() recurses once per level of parenthesis
+nesting in a Leading hint.  A query carrying a deeply-nested Leading
+hint could make the parser run into a continuous recursion, crashing the
+backend with a stack overflow.
+
+Let's add a check_stack_depth() to protect against a stack overflow,
+issuing an ERROR instead of crashing.
+
+Backpatch-through: 15
+---
+ pg_hint_plan.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pg_hint_plan.c b/pg_hint_plan.c
+index 75bc0dc1..1e1f4a84 100644
+--- a/pg_hint_plan.c
++++ b/pg_hint_plan.c
+@@ -1741,6 +1741,8 @@ parse_parentheses_Leading_in(const char *str, OuterInnerRels **outer_inner)
+ {
+ 	List	   *outer_inner_pair = NIL;
+ 
++	check_stack_depth();
++
+ 	if ((str = skip_parenthesis(str, '(')) == NULL)
+ 		return NULL;
+ 

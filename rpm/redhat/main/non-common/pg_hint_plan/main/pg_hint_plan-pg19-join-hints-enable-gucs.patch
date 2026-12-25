@@ -1,0 +1,352 @@
+From 77dae53a1d74d190e0f40521cb816654705e8e76 Mon Sep 17 00:00:00 2001
+From: Michael Paquier <michael@paquier.xyz>
+Date: Wed, 9 Dec 2026 15:55:17 +0900
+Subject: [PATCH] Fix join hints overriding enable_material and enable_memoize
+
+set_join_config_options() rebuilds the join bits of pgs_mask for each
+join covered by a hint, enabling unconditionally:
+- Enabling Materialize for nested loops and merge joins
+- Enabling Memoize for nested loops.
+
+Hence, enable_material and enable_memoize had no effect on joins hinted
+with NestLoop, MergeJoin, negative join hints or Leading, even with a
+Set hint in the same comment.  Up to v18, these hints did not override
+either GUC, so the refactoring done by e42246a82589 in v19 has broken
+things.
+
+These bits are now set only if their GUC is enabled, like
+standard_planner().  As in core, a merge join requiring a Materialize
+with enable_material off is now marked as disabled.
+
+Per issue #257.
+
+Author: Yanjie Xu <yanjiex@amazon.com>
+Backpatch-through: 19
+---
+ Makefile                      |   2 +-
+ expected/join_enable_gucs.out | 201 ++++++++++++++++++++++++++++++++++
+ pg_hint_plan.c                |  19 +++-
+ sql/join_enable_gucs.sql      |  60 ++++++++++
+ 4 files changed, 278 insertions(+), 4 deletions(-)
+ create mode 100644 expected/join_enable_gucs.out
+ create mode 100644 sql/join_enable_gucs.sql
+
+diff --git a/Makefile b/Makefile
+index e927e4cb..6435bef8 100644
+--- a/Makefile
++++ b/Makefile
+@@ -14,7 +14,7 @@ HINTPLANVER = 1.9.0
+ 
+ REGRESS = init base_plan pg_hint_plan ut-init ut-A ut-S ut-J ut-L ut-G ut-R \
+ 	ut-fdw ut-W ut-T ut-fini plpgsql hint_table hypopg disable_index \
+-	query_parser oldextversions
++	join_enable_gucs query_parser oldextversions
+ REGRESS_OPTS = --encoding=UTF8
+ 
+ EXTENSION = pg_hint_plan
+diff --git a/expected/join_enable_gucs.out b/expected/join_enable_gucs.out
+new file mode 100644
+index 00000000..20011d45
+--- /dev/null
++++ b/expected/join_enable_gucs.out
+@@ -0,0 +1,201 @@
++-- Join hints with enable_material and enable_memoize
++LOAD 'pg_hint_plan';
++SET pg_hint_plan.debug_print TO on;
++SET client_min_messages TO LOG;
++SET max_parallel_workers_per_gather TO 0;
++CREATE SCHEMA join_enable_gucs;
++SET search_path TO join_enable_gucs;
++CREATE TABLE t_outer (k int);
++CREATE TABLE t_inner (k int PRIMARY KEY, v text);
++INSERT INTO t_outer SELECT g % 50 FROM generate_series(1, 10000) g;
++INSERT INTO t_inner SELECT g, 'x' FROM generate_series(0, 49) g;
++-- Append cannot restore a scan position, so a merge join with bp as inner
++-- side requires a Materialize.
++CREATE TABLE a (k int, pad text);
++CREATE INDEX ON a (k);
++CREATE TABLE bp (k int, pad text) PARTITION BY RANGE (k);
++CREATE TABLE bp1 PARTITION OF bp FOR VALUES FROM (0) TO (5);
++CREATE TABLE bp2 PARTITION OF bp FOR VALUES FROM (5) TO (10);
++CREATE INDEX ON bp (k);
++INSERT INTO a SELECT g % 10, 'a' FROM generate_series(1, 3000) g;
++INSERT INTO bp SELECT g % 10, 'b' FROM generate_series(1, 3000) g;
++ANALYZE t_outer, t_inner, a, bp;
++-- NestLoop and Materialize
++/*+ Set(enable_material off) NestLoop(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k <> t_inner.k;
++LOG:  pg_hint_plan:
++used hint:
++NestLoop(t_inner t_outer)
++Set(enable_material off)
++not used hint:
++duplication hint:
++error hint:
++
++               QUERY PLAN                
++-----------------------------------------
++ Nested Loop
++   Join Filter: (t_outer.k <> t_inner.k)
++   ->  Seq Scan on t_inner
++   ->  Seq Scan on t_outer
++(4 rows)
++
++/*+ NestLoop(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k <> t_inner.k;
++LOG:  pg_hint_plan:
++used hint:
++NestLoop(t_inner t_outer)
++not used hint:
++duplication hint:
++error hint:
++
++               QUERY PLAN                
++-----------------------------------------
++ Nested Loop
++   Join Filter: (t_outer.k <> t_inner.k)
++   ->  Seq Scan on t_outer
++   ->  Materialize
++         ->  Seq Scan on t_inner
++(5 rows)
++
++-- NestLoop and Memoize
++SET enable_memoize TO off;
++/*+ NestLoop(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
++LOG:  pg_hint_plan:
++used hint:
++NestLoop(t_inner t_outer)
++not used hint:
++duplication hint:
++error hint:
++
++                   QUERY PLAN                   
++------------------------------------------------
++ Nested Loop
++   ->  Seq Scan on t_outer
++   ->  Index Scan using t_inner_pkey on t_inner
++         Index Cond: (k = t_outer.k)
++(4 rows)
++
++-- Memoize hint wins over enable_memoize
++/*+ NestLoop(t_outer t_inner) Memoize(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
++LOG:  pg_hint_plan:
++used hint:
++NestLoop(t_inner t_outer)
++Memoize(t_inner t_outer)
++not used hint:
++duplication hint:
++error hint:
++
++                      QUERY PLAN                      
++------------------------------------------------------
++ Nested Loop
++   ->  Seq Scan on t_outer
++   ->  Memoize
++         Cache Key: t_outer.k
++         Cache Mode: logical
++         ->  Index Scan using t_inner_pkey on t_inner
++               Index Cond: (k = t_outer.k)
++(7 rows)
++
++RESET enable_memoize;
++-- Memoize allowed, even if enable_nestloop is off
++SET enable_nestloop TO off;
++/*+ NestLoop(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
++LOG:  pg_hint_plan:
++used hint:
++NestLoop(t_inner t_outer)
++not used hint:
++duplication hint:
++error hint:
++
++                      QUERY PLAN                      
++------------------------------------------------------
++ Nested Loop
++   ->  Seq Scan on t_outer
++   ->  Memoize
++         Cache Key: t_outer.k
++         Cache Mode: logical
++         ->  Index Scan using t_inner_pkey on t_inner
++               Index Cond: (k = t_outer.k)
++(7 rows)
++
++RESET enable_nestloop;
++-- MergeJoin and Materialize
++SET enable_sort TO off;
++SET enable_material TO off;
++/*+ MergeJoin(a bp) */
++EXPLAIN (COSTS OFF) SELECT count(*) FROM a JOIN bp ON a.k = bp.k;
++LOG:  pg_hint_plan:
++used hint:
++MergeJoin(a bp)
++not used hint:
++duplication hint:
++error hint:
++
++                          QUERY PLAN                           
++---------------------------------------------------------------
++ Aggregate
++   ->  Merge Join
++         Merge Cond: (bp.k = a.k)
++         ->  Append
++               ->  Index Only Scan using bp1_k_idx on bp1 bp_1
++               ->  Index Only Scan using bp2_k_idx on bp2 bp_2
++         ->  Index Only Scan using a_k_idx on a
++(7 rows)
++
++-- Materialize required, so the join is disabled
++/*+ MergeJoin(x y) */
++EXPLAIN (COSTS OFF) SELECT count(*) FROM bp x JOIN bp y ON x.k = y.k;
++LOG:  pg_hint_plan:
++used hint:
++MergeJoin(x y)
++not used hint:
++duplication hint:
++error hint:
++
++                             QUERY PLAN                             
++--------------------------------------------------------------------
++ Aggregate
++   ->  Merge Join
++         Disabled: true
++         Merge Cond: (x.k = y.k)
++         ->  Append
++               ->  Index Only Scan using bp1_k_idx on bp1 x_1
++               ->  Index Only Scan using bp2_k_idx on bp2 x_2
++         ->  Materialize
++               ->  Append
++                     ->  Index Only Scan using bp1_k_idx on bp1 y_1
++                     ->  Index Only Scan using bp2_k_idx on bp2 y_2
++(11 rows)
++
++RESET enable_material;
++/*+ MergeJoin(a bp) */
++EXPLAIN (COSTS OFF) SELECT count(*) FROM a JOIN bp ON a.k = bp.k;
++LOG:  pg_hint_plan:
++used hint:
++MergeJoin(a bp)
++not used hint:
++duplication hint:
++error hint:
++
++                             QUERY PLAN                              
++---------------------------------------------------------------------
++ Aggregate
++   ->  Merge Join
++         Merge Cond: (a.k = bp.k)
++         ->  Index Only Scan using a_k_idx on a
++         ->  Materialize
++               ->  Append
++                     ->  Index Only Scan using bp1_k_idx on bp1 bp_1
++                     ->  Index Only Scan using bp2_k_idx on bp2 bp_2
++(8 rows)
++
++RESET enable_sort;
++DROP SCHEMA join_enable_gucs CASCADE;
++NOTICE:  drop cascades to 4 other objects
++DETAIL:  drop cascades to table t_outer
++drop cascades to table t_inner
++drop cascades to table a
++drop cascades to table bp
+diff --git a/pg_hint_plan.c b/pg_hint_plan.c
+index d4e92214..3933217e 100644
+--- a/pg_hint_plan.c
++++ b/pg_hint_plan.c
+@@ -2856,12 +2856,25 @@ set_join_config_options(JoinPathExtraData *extra,
+ 	extra->pgs_mask &= ~PGS_JOIN_ANY;
+ 	extra->pgs_mask |= PGS_FOREIGNJOIN;
+ 
++	/*
++	 * Materialize and Memoize remain controlled by enable_material and
++	 * enable_memoize, like in standard_planner().
++	 */
+ 	if (mask & ENABLE_NESTLOOP)
+-		extra->pgs_mask |= PGS_NESTLOOP_PLAIN |
+-			PGS_NESTLOOP_MATERIALIZE | PGS_NESTLOOP_MEMOIZE;
++	{
++		extra->pgs_mask |= PGS_NESTLOOP_PLAIN;
++		if (enable_material)
++			extra->pgs_mask |= PGS_NESTLOOP_MATERIALIZE;
++		if (enable_memoize)
++			extra->pgs_mask |= PGS_NESTLOOP_MEMOIZE;
++	}
+ 
+ 	if (mask & ENABLE_MERGEJOIN)
+-		extra->pgs_mask |= PGS_MERGEJOIN_PLAIN | PGS_MERGEJOIN_MATERIALIZE;
++	{
++		extra->pgs_mask |= PGS_MERGEJOIN_PLAIN;
++		if (enable_material)
++			extra->pgs_mask |= PGS_MERGEJOIN_MATERIALIZE;
++	}
+ 
+ 	if (mask & ENABLE_HASHJOIN)
+ 		extra->pgs_mask |= PGS_HASHJOIN;
+diff --git a/sql/join_enable_gucs.sql b/sql/join_enable_gucs.sql
+new file mode 100644
+index 00000000..c1aafc69
+--- /dev/null
++++ b/sql/join_enable_gucs.sql
+@@ -0,0 +1,60 @@
++-- Join hints with enable_material and enable_memoize
++
++LOAD 'pg_hint_plan';
++SET pg_hint_plan.debug_print TO on;
++SET client_min_messages TO LOG;
++SET max_parallel_workers_per_gather TO 0;
++
++CREATE SCHEMA join_enable_gucs;
++SET search_path TO join_enable_gucs;
++
++CREATE TABLE t_outer (k int);
++CREATE TABLE t_inner (k int PRIMARY KEY, v text);
++INSERT INTO t_outer SELECT g % 50 FROM generate_series(1, 10000) g;
++INSERT INTO t_inner SELECT g, 'x' FROM generate_series(0, 49) g;
++-- Append cannot restore a scan position, so a merge join with bp as inner
++-- side requires a Materialize.
++CREATE TABLE a (k int, pad text);
++CREATE INDEX ON a (k);
++CREATE TABLE bp (k int, pad text) PARTITION BY RANGE (k);
++CREATE TABLE bp1 PARTITION OF bp FOR VALUES FROM (0) TO (5);
++CREATE TABLE bp2 PARTITION OF bp FOR VALUES FROM (5) TO (10);
++CREATE INDEX ON bp (k);
++INSERT INTO a SELECT g % 10, 'a' FROM generate_series(1, 3000) g;
++INSERT INTO bp SELECT g % 10, 'b' FROM generate_series(1, 3000) g;
++ANALYZE t_outer, t_inner, a, bp;
++
++-- NestLoop and Materialize
++/*+ Set(enable_material off) NestLoop(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k <> t_inner.k;
++/*+ NestLoop(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k <> t_inner.k;
++
++-- NestLoop and Memoize
++SET enable_memoize TO off;
++/*+ NestLoop(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
++-- Memoize hint wins over enable_memoize
++/*+ NestLoop(t_outer t_inner) Memoize(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
++RESET enable_memoize;
++-- Memoize allowed, even if enable_nestloop is off
++SET enable_nestloop TO off;
++/*+ NestLoop(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
++RESET enable_nestloop;
++
++-- MergeJoin and Materialize
++SET enable_sort TO off;
++SET enable_material TO off;
++/*+ MergeJoin(a bp) */
++EXPLAIN (COSTS OFF) SELECT count(*) FROM a JOIN bp ON a.k = bp.k;
++-- Materialize required, so the join is disabled
++/*+ MergeJoin(x y) */
++EXPLAIN (COSTS OFF) SELECT count(*) FROM bp x JOIN bp y ON x.k = y.k;
++RESET enable_material;
++/*+ MergeJoin(a bp) */
++EXPLAIN (COSTS OFF) SELECT count(*) FROM a JOIN bp ON a.k = bp.k;
++RESET enable_sort;
++
++DROP SCHEMA join_enable_gucs CASCADE;

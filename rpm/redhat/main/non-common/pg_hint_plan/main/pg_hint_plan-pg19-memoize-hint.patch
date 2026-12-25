@@ -1,0 +1,118 @@
+From b31488d4a08cb8fc57ceb5ef5afb87f73ea14fdd Mon Sep 17 00:00:00 2001
+From: Michael Paquier <michael@paquier.xyz>
+Date: Thu, 10 Dec 2026 12:49:09 +0900
+Subject: [PATCH] Fix Memoize hint forcing a memoized nested loop
+
+Since e42246a82589, a Memoize hint disabled the plain variant of nested
+loops and its Materialize variant, enabling Memoize unconditionally.
+Rather than allowing a Memoize as documented, this forced one, even for
+joins where no nested loop is allowed, like the join directions rejected
+by a Leading hint.
+
+For example, let's take the following hint:
+Leading((b a)) NestLoop(a b) Memoize(a b)
+This could produce a nested loop with "a" as outer relation.
+
+Up to v18, a Memoize hint only switched enable_memoize on for the join,
+and is not enforced (this part is documented).  The refactoring done in
+e42246a82589 has broken this old promise, leading to a behavior that was
+backward-incompatible.  PGS_NESTLOOP_MEMOIZE is now set only if a plain
+nested loop is allowed, like standard_planner() for enable_memoize.
+
+Issue discovered while digging at dc9993506fc0.  Some regression tests
+are added to track this behavior.
+
+Backpatch-through: 19
+---
+ expected/join_enable_gucs.out | 41 +++++++++++++++++++++++++++++++++++
+ pg_hint_plan.c                |  6 ++++-
+ sql/join_enable_gucs.sql      |  6 +++++
+ 3 files changed, 52 insertions(+), 1 deletion(-)
+
+diff --git a/expected/join_enable_gucs.out b/expected/join_enable_gucs.out
+index 20011d4..88a17cf 100644
+--- a/expected/join_enable_gucs.out
++++ b/expected/join_enable_gucs.out
+@@ -122,6 +122,47 @@ error hint:
+ (7 rows)
+ 
+ RESET enable_nestloop;
++-- Memoize hint allows Memoize, without forcing it
++/*+ NestLoop(t_outer t_inner) Memoize(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k <> t_inner.k;
++LOG:  pg_hint_plan:
++used hint:
++NestLoop(t_inner t_outer)
++Memoize(t_inner t_outer)
++not used hint:
++duplication hint:
++error hint:
++
++               QUERY PLAN                
++-----------------------------------------
++ Nested Loop
++   Join Filter: (t_outer.k <> t_inner.k)
++   ->  Seq Scan on t_outer
++   ->  Materialize
++         ->  Seq Scan on t_inner
++(5 rows)
++
++-- Memoize keeps the join order of Leading
++/*+ Leading((t_inner t_outer)) NestLoop(t_outer t_inner) Memoize(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
++LOG:  pg_hint_plan:
++used hint:
++NestLoop(t_inner t_outer)
++Leading((t_inner t_outer))
++Memoize(t_inner t_outer)
++not used hint:
++duplication hint:
++error hint:
++
++               QUERY PLAN               
++----------------------------------------
++ Nested Loop
++   Join Filter: (t_inner.k = t_outer.k)
++   ->  Seq Scan on t_inner
++   ->  Materialize
++         ->  Seq Scan on t_outer
++(5 rows)
++
+ -- MergeJoin and Materialize
+ SET enable_sort TO off;
+ SET enable_material TO off;
+diff --git a/pg_hint_plan.c b/pg_hint_plan.c
+index 3933217..8de1cae 100644
+--- a/pg_hint_plan.c
++++ b/pg_hint_plan.c
+@@ -4633,8 +4633,12 @@ pg_hint_plan_join_path_setup(PlannerInfo *root, RelOptInfo *joinrel,
+ 	{
+ 		memoize_hint->base.state = HINT_STATE_USED;
+ 
++		/* Memoize is allowed only if a nested loop is allowed */
+ 		if (memoize_hint->base.hint_keyword == HINT_KEYWORD_MEMOIZE)
+-			extra->pgs_mask = (extra->pgs_mask & ~PGS_NESTLOOP_ANY) | PGS_NESTLOOP_MEMOIZE;
++		{
++			if (extra->pgs_mask & PGS_NESTLOOP_PLAIN)
++				extra->pgs_mask |= PGS_NESTLOOP_MEMOIZE;
++		}
+ 		else
+ 			extra->pgs_mask = extra->pgs_mask & ~PGS_NESTLOOP_MEMOIZE;
+ 	}
+diff --git a/sql/join_enable_gucs.sql b/sql/join_enable_gucs.sql
+index c1aafc6..df023e1 100644
+--- a/sql/join_enable_gucs.sql
++++ b/sql/join_enable_gucs.sql
+@@ -43,6 +43,12 @@ SET enable_nestloop TO off;
+ /*+ NestLoop(t_outer t_inner) */
+ EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
+ RESET enable_nestloop;
++-- Memoize hint allows Memoize, without forcing it
++/*+ NestLoop(t_outer t_inner) Memoize(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k <> t_inner.k;
++-- Memoize keeps the join order of Leading
++/*+ Leading((t_inner t_outer)) NestLoop(t_outer t_inner) Memoize(t_outer t_inner) */
++EXPLAIN (COSTS OFF) SELECT * FROM t_outer JOIN t_inner ON t_outer.k = t_inner.k;
+ 
+ -- MergeJoin and Materialize
+ SET enable_sort TO off;

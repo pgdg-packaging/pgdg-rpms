@@ -47,7 +47,7 @@
 Summary:	Tweak PostgreSQL execution plans using so-called "hints" in SQL comments
 Name:		%{sname}_%{pgmajorversion}
 Version:	%{pghintplanversion}
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -61,6 +61,20 @@ Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 %endif
 License:	BSD
 Source0:	https://github.com/ossc-db/pg_hint_plan/archive/refs/tags/REL%{pgmajorversion}_%{git_tag}.tar.gz
+# Upstream fix for a backend crash with deeply-nested Leading hints. Upstream
+# backpatched it through PostgreSQL 15. Remove at the next upstream releases.
+%if %{pgmajorversion} >= 18
+Patch0:		%{sname}-pg18-leading-stack-depth.patch
+%endif
+%if %{pgmajorversion} >= 15 && %{pgmajorversion} <= 17
+Patch0:		%{sname}-pg15-leading-stack-depth.patch
+%endif
+# Upstream fixes for join hint regressions in 1.9.0 (PostgreSQL 19 only).
+# Patch2 needs Patch1. Remove at the next upstream release.
+%if %{pgmajorversion} == 19
+Patch1:		%{sname}-pg19-join-hints-enable-gucs.patch
+Patch2:		%{sname}-pg19-memoize-hint.patch
+%endif
 URL:		https://github.com/ossc-db/%{sname}/
 BuildRequires:	postgresql%{pgmajorversion}-devel flex
 Requires:	postgresql%{pgmajorversion}-server
@@ -108,6 +122,13 @@ This package provides JIT support for pg_hint_plan
 
 %prep
 %setup -q -n %{sname}-REL%{pgmajorversion}_%{git_tag}
+%if %{pgmajorversion} >= 15
+%patch -P 0 -p1
+%endif
+%if %{pgmajorversion} == 19
+%patch -P 1 -p1
+%patch -P 2 -p1
+%endif
 
 %build
 USE_PGXS=1 PATH=%{pginstdir}/bin:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg}
@@ -158,6 +179,18 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - %{pghintplanversion}-3PGDG
+- Add upstream patches to guard against a stack overflow (backend crash)
+  from deeply-nested Leading hints, for PostgreSQL 15 and above:
+  https://github.com/ossc-db/pg_hint_plan/commit/5b6abb5d11255320c3c0be221969826d4e78b664
+  https://github.com/ossc-db/pg_hint_plan/commit/bab5ea41247b16b467144f981399f958e775aa33
+  https://github.com/ossc-db/pg_hint_plan/commit/ebb5540bcc1825fd51d6c88d02e04839d19ba271
+- Add upstream patches to fix join hints overriding enable_material and
+  enable_memoize, and the Memoize hint forcing a memoized nested loop, for
+  PostgreSQL 19:
+  https://github.com/ossc-db/pg_hint_plan/commit/77dae53a1d74d190e0f40521cb816654705e8e76
+  https://github.com/ossc-db/pg_hint_plan/commit/b31488d4a08cb8fc57ceb5ef5afb87f73ea14fdd
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 1.8.1-2PGDG
 - Rebuild against latest PostgreSQL minor releases
 - Require at least the PostgreSQL minor release that the package is
