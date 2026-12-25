@@ -1,10 +1,10 @@
 Name:		pgdg-opensuse-leap-repo
 Version:	42.0
-Release:	54PGDG
+Release:	55PGDG
 Summary:	PostgreSQL PGDG RPMs - Zypper Repository Configuration for OpenSuSE Leap
 License:	PostgreSQL
 URL:		https://zypp.postgresql.org
-%if %{?suse_version} == 1600
+%if %{?suse_version} >= 1600
 Source0:	pgdg-opensuse-all-leap16.repo
 Source1:	PGDG-RPM-GPG-KEY-LEAP16
 %endif
@@ -36,6 +36,9 @@ This package contains zypper configuration for OpenSuSE Leap
 %{_sysconfdir}/pki/PGDG-RPM-GPG-KEY-LEAP1*
 
 %changelog
+* Fri Dec 25 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-55PGDG
+- Add LEAP 16.1 support, per https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-54PGDG
 - Remove v14 repos
 
