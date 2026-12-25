@@ -1,11 +1,16 @@
 Name:		pgdg-redhat-nonfree-repo
 Version:	42.0
-Release:	24PGDG
+Release:	25PGDG
 Summary:	PostgreSQL PGDG RPMs - DNF Repository Configuration for RHEL / Rocky Linux / AlmaLinux NonFree
 License:	PostgreSQL
 URL:		https://yum.postgresql.org
 Source0:	https://yum.postgresql.org/keys/PGDG-RPM-GPG-KEY-RHEL-nonfree
+# PostgreSQL 19 and later are not supported on RHEL 8:
+%if 0%{?rhel} == 8
+Source2:	pgdg-redhat-nonfree-all-rhel8.repo
+%else
 Source2:	pgdg-redhat-nonfree-all.repo
+%endif
 BuildArch:	noarch
 Requires:	/etc/redhat-release
 
@@ -71,6 +76,10 @@ exit 0
 %{_sysconfdir}/pki/rpm-gpg/*
 
 %changelog
+* Fri Dec 25 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-25PGDG
+- Remove v19 and v20 repos from RHEL 8, as v18 is the last major release
+  for that distro. Use a separate repo file for RHEL 8.
+
 * Mon Dec 14 2026 Devrim Gündüz <devrim@gunduz.org> - 42.0-24PGDG
 - Remove v14 repos
 
