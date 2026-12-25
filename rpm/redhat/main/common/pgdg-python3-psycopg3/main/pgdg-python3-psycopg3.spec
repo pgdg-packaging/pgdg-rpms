@@ -46,7 +46,7 @@
 %global python3_sitelib %(%{__ospython} -c "from distutils.sysconfig import get_python_lib; print(get_python_lib())")
 %endif
 
-%if 0%{?fedora} >= 42 || 0%{?rhel} >= 10 || 0%{?rhel} == 8 || 0%{?suse_version} == 1600 || 0%{?amzn} == 2023
+%if 0%{?fedora} >= 42 || 0%{?rhel} >= 10 || 0%{?rhel} == 8 || 0%{?suse_version} >= 1600 || 0%{?amzn} == 2023
 %{expand: %%global py3ver %(echo `%{__ospython} -c "import sys; sys.stdout.write(sys.version[:4])"`)}
 %else
 %{expand: %%global py3ver %(echo `%{__ospython} -c "import sys; sys.stdout.write(sys.version[:3])"`)}
@@ -89,7 +89,7 @@ BuildRequires:	python3.12-Cython
 %else
 BuildRequires:	python3-wheel
 BuildRequires:	python3-devel python3-pip python3-setuptools
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	python313-Cython
 %else
 BuildRequires:	python3-cython
@@ -358,7 +358,7 @@ fi
 %{python3_sitelib}/psycopg/types/*.py*
 %{python3_sitelib}/psycopg/py.typed
 
-%if 0%{?fedora} >= 42 || 0%{?rhel} >= 8 || 0%{?suse_version} == 1600 || 0%{?amzn} == 2023
+%if 0%{?fedora} >= 42 || 0%{?rhel} >= 8 || 0%{?suse_version} >= 1600 || 0%{?amzn} == 2023
 %{python3_sitelib}/psycopg/__pycache__/*.pyc
 %{python3_sitelib}/psycopg/crdb/__pycache__/*.py*
 %{python3_sitelib}/psycopg/pq/__pycache__/*.py*

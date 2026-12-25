@@ -15,7 +15,7 @@
 %global ppg2midver 9
 %global ppg2minver 6
 %endif
-# (Check that suse_version is set: "0%{?suse_version} <= 1599" alone is also
+# (Check that suse_version is set: "0%%{?suse_version} <= 1599" alone is also
 # true on RHEL 8, which then got 2.9.12, which does not build with its
 # python3.6.)
 %if 0%{?rhel} == 9 || 0%{?amzn} == 2023 || ( 0%{?suse_version} && 0%{?suse_version} <= 1599 )
@@ -66,7 +66,7 @@
 %if 0%{?rhel} == 8
 %global	py3ver 3.6
 %else
-%if 0%{?fedora} >= 43 || 0%{?rhel} >= 10 || 0%{?suse_version} == 1600
+%if 0%{?fedora} >= 43 || 0%{?rhel} >= 10 || 0%{?suse_version} >= 1600
 %{expand: %%global py3ver %(echo `%{__ospython} -c "import sys; sys.stdout.write(sys.version[:4])"`)}
 %else
 %{expand: %%global py3ver %(echo `%{__ospython} -c "import sys; sys.stdout.write(sys.version[:3])"`)}

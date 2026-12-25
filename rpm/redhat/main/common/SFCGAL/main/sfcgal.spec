@@ -8,7 +8,7 @@ Release:	5PGDG%{?dist}
 BuildRequires:	cgal-devel
 %endif
 
-%if 0%{?suse_version} && 0%{?suse_version} == 1600
+%if 0%{?suse_version} && 0%{?suse_version} >= 1600
 Version:	2.3.1
 Release:	1PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 6.1
@@ -65,7 +65,7 @@ BuildRequires:	libboost_date_time1_66_0 libboost_thread1_66_0
 BuildRequires:	libboost_system1_66_0-devel libboost_serialization1_66_0
 BuildRequires:	libboost_serialization1_66_0-devel libboost_atomic1_66_0-devel
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	libboost_date_time1_86_0 libboost_thread1_86_0
 BuildRequires:	libboost_system1_86_0-devel libboost_serialization1_86_0
 BuildRequires:	libboost_serialization1_86_0-devel libboost_atomic1_86_0-devel
@@ -153,7 +153,7 @@ sed -i -e 's/COMPONENTS Core REQUIRED/REQUIRED/' \
 %{_includedir}/%{name}/
 %if 0%{?fedora} || 0%{?rhel} >= 8 || 0%{?suse_version} >= 1500 || 0%{?amzn}
 %{_libdir}/pkgconfig/sfcgal.pc
-%if 0%{?suse_version} == 1600 || 0%{?rhel} >= 9 || 0%{?fedora} >= 41 || 0%{?amzn}
+%if 0%{?suse_version} >= 1600 || 0%{?rhel} >= 9 || 0%{?fedora} >= 41 || 0%{?amzn}
 %{_libdir}/cmake/%{name}/%{name}*cmake
 %endif
 %endif

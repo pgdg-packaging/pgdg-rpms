@@ -43,7 +43,7 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 BuildRequires:	llvm17-devel clang17-devel
 Requires:	llvm17
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	llvm19-devel clang19-devel
 Requires:	llvm19
 %endif

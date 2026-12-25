@@ -4,7 +4,7 @@
 # 4.12.2 for python3.13; 0.86 and later need >= 4.14, SLES 16 has 4.13.2) and
 # httpx2, which are not available there. pg_statviz only uses the Messages
 # API, which 0.40.0 supports.
-%if 0%{?rhel} == 9 || 0%{?rhel} == 10 || 0%{?amzn} == 2023 || 0%{?suse_version} == 1600
+%if 0%{?rhel} == 9 || 0%{?rhel} == 10 || 0%{?amzn} == 2023 || 0%{?suse_version} >= 1600
 %global	oldsdk 1
 %else
 %global	oldsdk 0

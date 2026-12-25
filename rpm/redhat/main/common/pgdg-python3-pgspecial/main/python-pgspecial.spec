@@ -16,7 +16,7 @@
 %if 0%{?suse_version} == 1500
 %global python3_pkgversion 311
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 %global python3_pkgversion 313
 %endif
 
@@ -35,7 +35,7 @@ License:	BSD
 URL:		https://pypi.python.org/pypi/pgspecial
 Source0:	https://files.pythonhosted.org/packages/source/%(n=%{sname}; echo ${n:0:1})/%{sname}/%{sname}-%{version}.tar.gz
 
-%if 0%{?fedora} || 0%{?rhel} == 10 || 0%{?suse_version} == 1600
+%if 0%{?fedora} || 0%{?rhel} == 10 || 0%{?suse_version} >= 1600
 # Up to 1:2.2.1-3 this package was named python3-pgspecial. On these
 # platforms python3 is the same Python as above, so the old package installs
 # the same files; replace it on upgrade.

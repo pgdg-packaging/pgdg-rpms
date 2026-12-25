@@ -28,7 +28,7 @@
 %global	python3_pkgversion 311
 %global	pgdg_pyver 3.11
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 %global	__python3 %{_bindir}/python3.13
 %global	python3_pkgversion 313
 %global	pgdg_pyver 3.13

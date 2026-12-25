@@ -35,7 +35,7 @@ BuildRequires:	java-21-openjdk-devel javapackages-local-openjdk21
 %if 0%{?suse_version} == 1500
 BuildRequires:	java-11-openjdk-devel javapackages-local
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	java-21-openjdk-devel javapackages-local
 %endif
 %if 0%{?amzn}

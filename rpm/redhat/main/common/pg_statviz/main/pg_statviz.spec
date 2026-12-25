@@ -90,7 +90,7 @@ Requires:	python%{python3_pkgversion}-openai
 Requires:	python%{python3_pkgversion}-google-genai
 %endif
 
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 # Claude:
 Requires:	python%{python3_pkgversion}-anthropic
 # Local (0.4.7 of SLES 16 has no "think" argument in chat(), which

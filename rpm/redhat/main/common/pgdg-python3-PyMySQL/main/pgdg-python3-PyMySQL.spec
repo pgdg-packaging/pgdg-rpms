@@ -8,7 +8,7 @@
 # the default python3 (3.6):
 %global	pythons python311
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 %global	__python3 %{_bindir}/python3.13
 %global	python3_pkgversion 313
 %endif

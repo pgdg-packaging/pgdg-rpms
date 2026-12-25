@@ -12,9 +12,14 @@ BuildRequires:	gcc-c++ libpqxx-devel libpq5-devel
 BuildRequires:	libexpat-devel libboost_program_options1_66_0-devel
 Requires:	libboost_program_options1_66_0 libpqxx-6_4
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	libexpat-devel libboost_program_options1_86_0-devel
-Requires:	libboost_program_options1_86_0 libpqxx-6_4
+Requires:	libboost_program_options1_86_0
+%if 0%{?suse_version} >= 1610
+Requires:	libpqxx-7_10
+%else
+Requires:	libpqxx-6_4
+%endif
 %endif
 %if 0%{?fedora} || 0%{?rhel} >= 8
 BuildRequires:	expat-devel
@@ -41,8 +46,8 @@ Import tool for OpenStreetMap data to pgRouting database.
 
 %prep
 %setup -q -n %{sname}-%{version}
-%if 0%{?suse_version} == 1600
-# The libpqxx 6.4 headers of SLES 16 need C++17:
+%if 0%{?suse_version} >= 1600
+# The libpqxx headers of SLES 16 (6.4 on 16.0, 7.10 on 16.1) need C++17:
 sed -i 's/CMAKE_CXX_STANDARD 14/CMAKE_CXX_STANDARD 17/' CMakeLists.txt
 %endif
 %build

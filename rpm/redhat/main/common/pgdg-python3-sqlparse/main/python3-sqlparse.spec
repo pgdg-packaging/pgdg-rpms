@@ -19,7 +19,7 @@
 %if 0%{?suse_version} == 1500
 %global python3_pkgversion 311
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 %global python3_pkgversion 313
 %endif
 

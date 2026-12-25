@@ -25,7 +25,7 @@
 %global	pythons python311
 %global	python3_sitelib %{_prefix}/lib/python3.11/site-packages
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 %global python3_pkgversion 313
 %global pybasever 3.13
 %endif
@@ -41,7 +41,7 @@ URL:		https://github.com/dbcli/cli_helpers
 Source0:	https://github.com/dbcli/cli_helpers/archive/refs/tags/v%{version}.tar.gz
 BuildArch:	noarch
 
-%if 0%{?fedora} || 0%{?rhel} == 10 || 0%{?suse_version} == 1600
+%if 0%{?fedora} || 0%{?rhel} == 10 || 0%{?suse_version} >= 1600
 # Up to 2.15.1-2 this package was named python3-cli-helpers. On these
 # platforms python3 is the same Python as above, so the old package installs
 # the same files; replace it on upgrade.

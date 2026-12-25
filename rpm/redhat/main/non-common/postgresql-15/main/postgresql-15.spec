@@ -177,7 +177,7 @@ BuildRequires:	llvm6-devel clang6-devel
 %if 0%{?suse_version} == 1500
 BuildRequires:	llvm17-devel clang17-devel
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	llvm19-devel clang19-devel
 %endif
 %if 0%{?amzn}
@@ -325,7 +325,7 @@ Requires:	libopenssl1_0_0
 %if 0%{?suse_version} == 1500
 Requires:	libopenssl3
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 Requires:	libopenssl3
 %endif
 %if 0%{?fedora} >= 41 || 0%{?rhel} >= 8 || 0%{?amzn}
@@ -431,7 +431,7 @@ Requires:	llvm6-devel clang6-devel
 %if 0%{?suse_version} == 1500
 Requires:	llvm17-devel clang17-devel
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 Requires:	llvm19-devel clang19-devel
 %endif
 %if 0%{?amzn}
@@ -504,7 +504,7 @@ Requires:	llvm
 %if 0%{?suse_version} == 1500
 Requires:	libLLVM17
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 Requires:	libLLVM19
 %endif
 %if 0%{?amzn}

@@ -35,7 +35,7 @@ BuildRequires:	zlib-devel
 BuildRequires:	protozero-devel libosmium-devel
 %endif
 
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	libboost_headers1_86_0-devel libbz2-devel
 BuildRequires:	Catch2-2-devel clang-tools
 BuildRequires:	libexpat-devel nlohmann_json-devel

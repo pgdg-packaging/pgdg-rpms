@@ -22,7 +22,7 @@ BuildRequires:	gcc make
 %if 0%{?suse_version} == 1500
 BuildRequires:	llvm17-devel clang17-devel
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	llvm19-devel clang19-devel
 %endif
 %if 0%{?amzn}

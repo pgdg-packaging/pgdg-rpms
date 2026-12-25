@@ -51,7 +51,7 @@ BuildRequires:	lz4-devel
 %if 0%{?suse_version} >= 1500
 BuildRequires:	liblz4-devel
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 # For the Python dependency generators:
 BuildRequires:	python-rpm-packaging
 %endif

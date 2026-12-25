@@ -67,7 +67,7 @@ Requires:	libcares2 >= 1.19
 BuildRequires:	openldap2-devel
 Requires:	libldap-2_4-2
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	openldap2-devel
 Requires:	libldap-2
 %endif

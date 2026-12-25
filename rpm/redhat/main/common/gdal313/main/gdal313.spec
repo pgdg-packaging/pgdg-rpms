@@ -37,7 +37,7 @@
 %global projinstdir %proj98instdir
 %endif
 
-%if 0%{?suse_version} <= 1600
+%if 0%{?suse_version} < 1700
 %global	g2clib_enabled 0
 %else
 %global	g2clib_enabled 1
@@ -169,7 +169,7 @@ Requires:	muParser
 BuildRequires:	muparser-devel
 Requires:	libmuparser2_3_3
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	muparser-devel
 Requires:	libmuparser2_3_4
 %endif
@@ -212,7 +212,7 @@ BuildRequires:	python311-devel
 BuildRequires:	libshp-devel libcurl-devel >= 7.68
 BuildRequires:	java-11-openjdk-devel
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	hdf5 hdf5-devel
 BuildRequires:	libexpat-devel libjson-c-devel
 BuildRequires:	libjasper-devel

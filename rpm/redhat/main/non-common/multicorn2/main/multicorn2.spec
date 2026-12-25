@@ -24,7 +24,7 @@
 # The SUSE macro points to the default python3 (3.6):
 %global	python3_sitearch %{_libdir}/python3.11/site-packages
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 # python313-devel does not pull in the macros that define this:
 %global	python3_sitearch %{_libdir}/python3.13/site-packages
 %endif
@@ -77,7 +77,7 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 BuildRequires:	llvm17-devel clang17-devel
 Requires:	llvm17
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	llvm19-devel clang19-devel
 Requires:	llvm19
 %endif

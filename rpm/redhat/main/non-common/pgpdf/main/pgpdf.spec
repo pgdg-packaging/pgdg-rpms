@@ -46,9 +46,13 @@ BuildRequires:	postgresql%{pgmajorversion}-devel
 BuildRequires:	libpoppler-glib-devel
 Requires:	libpoppler135 libpoppler-glib8
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	libpoppler-glib-devel
+%if 0%{?suse_version} >= 1610
+Requires:	libpoppler157 libpoppler-glib8
+%else
 Requires:	libpoppler148 libpoppler-glib8
+%endif
 %endif
 %if 0%{?fedora} >= 42 || 0%{?rhel} >= 8  || 0%{?amzn}
 BuildRequires:	poppler-glib-devel
@@ -73,7 +77,7 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 BuildRequires:	llvm17-devel clang17-devel
 Requires:	llvm17
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	llvm19-devel clang19-devel
 Requires:	llvm19
 %endif

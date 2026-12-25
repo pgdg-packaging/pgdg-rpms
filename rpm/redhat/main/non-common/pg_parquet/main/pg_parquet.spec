@@ -49,7 +49,7 @@ BuildRequires:	postgresql%{pgmajorversion}-devel
 # "cargo pgrx init" in %%build runs initdb:
 BuildRequires:	postgresql%{pgmajorversion}-server
 # pgrx-pg-sys generates the bindings of the PostgreSQL headers with bindgen:
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 BuildRequires:	llvm19-devel clang19-devel
 %endif
 %if 0%{?amzn}

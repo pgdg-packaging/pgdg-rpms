@@ -23,7 +23,7 @@
 %global	pythons python311
 %global	python3_sitelib %{_prefix}/lib/python3.11/site-packages
 %endif
-%if 0%{?suse_version} == 1600
+%if 0%{?suse_version} >= 1600
 %global	python3_pkgversion 313
 %global	pybasever 3.13
 %endif
