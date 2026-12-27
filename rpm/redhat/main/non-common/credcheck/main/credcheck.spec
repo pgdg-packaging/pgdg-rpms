@@ -15,8 +15,8 @@
 %endif
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	6.0
-Release:	3PGDG%{?dist}
+Version:	6.1
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -95,9 +95,17 @@ USE_PGXS=1 PATH=%{pginstdir}/bin:$PATH %{__make} %{?_smp_mflags} install DESTDIR
 
 %check
 %if %runselftest
+# One of the TAP tests needs a UTF-8 database, but the build environment may
+# run with LANG=C, which would make the test cluster SQL_ASCII. The TAP
+# modules of PostgreSQL unset LC_ALL, so LANG is needed, too:
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
 # Some of the tests need credcheck in shared_preload_libraries
 %pgdg_check_init
 pgdg_check_start main "shared_preload_libraries = 'credcheck'"
+# The TAP tests read the server log, but the default configuration of our
+# PostgreSQL packages sends it to the logging collector:
+echo "logging_collector = off" > pgdg_test.conf
+export TEMP_CONFIG=$PWD/pgdg_test.conf
 pgdg_installcheck %{with_llvm_arg}
 %endif
 
@@ -114,6 +122,16 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 6.1-1PGDG
+- Update to 6.1 per changes described at:
+  https://github.com/HexaCluster/credcheck/releases/tag/v6.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/990
+- If you use the optional login event trigger (event_trigger.sql), also run
+  this in each database where it was installed, to complete the security fix:
+  ALTER FUNCTION warning_valid_until() SET search_path = pg_catalog, pg_temp;
+- Turn off the logging collector in %%check, as the new TAP tests read the
+  server log. Also run the tests in a UTF-8 locale.
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 6.0-3PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
