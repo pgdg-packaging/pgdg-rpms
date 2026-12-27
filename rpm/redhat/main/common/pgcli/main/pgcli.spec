@@ -36,8 +36,8 @@
 
 Summary:	A PostgreSQL client that does auto-completion and syntax highlighting
 Name:		pgcli
-Version:	4.7.1
-Release:	6PGDG%{?dist}
+Version:	4.8.0
+Release:	1PGDG%{?dist}
 # The exceptions allow linking to OpenSSL and PostgreSQL's libpq
 License:	LGPLv3+ with exceptions
 Url:		https://github.com/dbcli/%{name}
@@ -57,7 +57,7 @@ BuildRequires:	python%{python3_pkgversion}-setuptools_scm
 BuildRequires:	python%{python3_pkgversion}-wheel
 
 Requires:	python3-%{name} = %{version}-%{release}
-Requires:	python%{pybasever}dist(cli-helpers) >= 2.4.0
+Requires:	python%{pybasever}dist(cli-helpers) >= 2.15.2
 Requires:	python%{pybasever}dist(click) >= 4.1
 Requires:	python%{pybasever}dist(configobj) >= 5.0.6
 Requires:	python%{pybasever}dist(pgspecial) >= 2.0.0
@@ -97,9 +97,13 @@ This is a build of the pgcli for the debug build of Python 3.
 # it to the older PEP 621 {text = ...} form, which every setuptools in
 # our build matrix accepts.
 sed -i 's/^license = "BSD-3-Clause"$/license = {text = "BSD-3-Clause"}/' pyproject.toml
+# Upstream forgot to bump __version__ in 4.8.0, so "pgcli --version" says
+# 4.7.1. This is a no-op when upstream has the right version:
+sed -i 's/^__version__ = .*$/__version__ = "%{version}"/' pgcli/__init__.py
+grep -q '^__version__ = "%{version}"$' pgcli/__init__.py
 %if 0%{?rhel} == 8
 # There is no python3.12-setuptools_scm on RHEL 8. Write the version into
-# pyproject.toml instead (pgcli/__init__.py already has it):
+# pyproject.toml instead:
 sed -i -e 's|^dynamic = \["version"\]$|version = "%{version}"|' \
 	-e 's|^requires = \["setuptools>=64.0", "setuptools-scm>=8"\]$|requires = ["setuptools>=64.0"]|' \
 	-e '/^\[tool.setuptools_scm\]$/d' pyproject.toml
@@ -129,6 +133,14 @@ if grep -qi 'setuptools.scm' pyproject.toml; then exit 1; fi
 %doc LICENSE.txt
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 4.8.0-1PGDG
+- Update to 4.8.0 per changes described at:
+  https://github.com/dbcli/pgcli/releases/tag/v4.8.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/991
+- Require cli-helpers >= 2.15.2, like upstream does.
+- Fix the version number that "pgcli --version" prints. Upstream forgot to
+  update it in this release.
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 4.7.1-6PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
