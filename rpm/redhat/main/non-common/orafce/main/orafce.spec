@@ -4,7 +4,7 @@
 %global sname orafce
 %global orafcemajver 4
 %global orafcemidver 17
-%global orafceminver 3
+%global orafceminver 4
 
 %{!?llvm:%global llvm 1}
 %{!?runselftest:%global runselftest 0}
@@ -90,6 +90,11 @@ export PATH=%{pginstdir}/bin:$PATH
 %{pginstdir}/share/extension/%{sname}--*.sql
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 4.17.4-1PGDG
+- Update to 4.17.4 per changes described at:
+  https://github.com/orafce/orafce/releases/tag/VERSION_4_17_4
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/985
+
 * Mon Nov 30 2026 Devrim Gunduz <devrim@gunduz.org> - 4.17.3-1PGDG
 - Update to 4.17.3 per changes described at:
   https://github.com/orafce/orafce/releases/tag/VERSION_4_17_3
