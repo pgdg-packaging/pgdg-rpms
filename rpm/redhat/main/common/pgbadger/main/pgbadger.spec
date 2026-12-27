@@ -1,6 +1,6 @@
 Summary:	A fast PostgreSQL log analyzer
 Name:		pgbadger
-Version:	13.4
+Version:	14.0
 Release:	1PGDG%{?dist}
 License:	PostgreSQL
 URL:		https://github.com/darold/%{name}
@@ -44,6 +44,11 @@ compressed file.
 %{_mandir}/man1/%{name}.1p.gz
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 14.0-1PGDG
+- Update to 14.0 per changes described at:
+  https://github.com/darold/pgbadger/releases/tag/v14.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/987
+
 * Fri Dec 4 2026 - Devrim Gündüz <devrim@gunduz.org> 13.4-1PGDG
 - Update to 13.4, per changes described at:
   https://github.com/darold/pgbadger/releases/tag/v13.4
