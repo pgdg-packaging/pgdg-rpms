@@ -97,6 +97,10 @@ This is a build of the pgcli for the debug build of Python 3.
 # it to the older PEP 621 {text = ...} form, which every setuptools in
 # our build matrix accepts.
 sed -i 's/^license = "BSD-3-Clause"$/license = {text = "BSD-3-Clause"}/' pyproject.toml
+# Classifiers are informational only; drop the Python 3.15 one, which the
+# trove-classifiers release of SLES 16 and Amazon Linux 2023 does not know
+# yet:
+sed -i '/"Programming Language :: Python :: 3.15"/d' pyproject.toml
 # Upstream bumps __version__ by hand, and forgot it in 4.7.0 and 4.8.0, so
 # "pgcli --version" was wrong. No-op when upstream has the right version:
 sed -i 's/^__version__ = .*$/__version__ = "%{version}"/' pgcli/__init__.py
@@ -137,6 +141,8 @@ if grep -qi 'setuptools.scm' pyproject.toml; then exit 1; fi
 - Update to 4.8.1 per changes described at:
   https://github.com/dbcli/pgcli/releases/tag/v4.8.1
   Per https://github.com/pgdg-packaging/pgdg-rpms/issues/991
+- Drop the Python 3.15 classifier, which the trove-classifiers of SLES 16 and
+  Amazon Linux 2023 does not know. Fixes the builds there.
 
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 4.8.0-1PGDG
 - Update to 4.8.0 per changes described at:
