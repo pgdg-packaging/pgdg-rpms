@@ -36,7 +36,7 @@
 
 Summary:	A PostgreSQL client that does auto-completion and syntax highlighting
 Name:		pgcli
-Version:	4.8.0
+Version:	4.8.1
 Release:	1PGDG%{?dist}
 # The exceptions allow linking to OpenSSL and PostgreSQL's libpq
 License:	LGPLv3+ with exceptions
@@ -97,8 +97,8 @@ This is a build of the pgcli for the debug build of Python 3.
 # it to the older PEP 621 {text = ...} form, which every setuptools in
 # our build matrix accepts.
 sed -i 's/^license = "BSD-3-Clause"$/license = {text = "BSD-3-Clause"}/' pyproject.toml
-# Upstream forgot to bump __version__ in 4.8.0, so "pgcli --version" says
-# 4.7.1. This is a no-op when upstream has the right version:
+# Upstream bumps __version__ by hand, and forgot it in 4.7.0 and 4.8.0, so
+# "pgcli --version" was wrong. No-op when upstream has the right version:
 sed -i 's/^__version__ = .*$/__version__ = "%{version}"/' pgcli/__init__.py
 grep -q '^__version__ = "%{version}"$' pgcli/__init__.py
 %if 0%{?rhel} == 8
@@ -133,6 +133,11 @@ if grep -qi 'setuptools.scm' pyproject.toml; then exit 1; fi
 %doc LICENSE.txt
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 4.8.1-1PGDG
+- Update to 4.8.1 per changes described at:
+  https://github.com/dbcli/pgcli/releases/tag/v4.8.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/991
+
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 4.8.0-1PGDG
 - Update to 4.8.0 per changes described at:
   https://github.com/dbcli/pgcli/releases/tag/v4.8.0
