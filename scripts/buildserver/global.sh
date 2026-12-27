@@ -627,6 +627,13 @@ preset_gpg_passphrase() {
 		return 1
 	fi
 
+	# gpg-preset-passphrase does not start the agent, so make sure that it is
+	# running. Keep stderr, as it has the reason when the agent cannot start:
+	if ! gpg-connect-agent /bye > /dev/null; then
+		echo "${red}ERROR:${reset} Could not start gpg-agent"
+		return 1
+	fi
+
 	if echo "$GPG_PASSWORD" | "$preset_cmd" --preset "$keygrip"; then
 		echo "${green}GPG passphrase preset successfully${reset}"
 		return 0
