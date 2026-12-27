@@ -6,8 +6,8 @@
 %{!?llvm:%global llvm 0}
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	2.12.1
-Release:	2PGDG%{?dist}
+Version:	2.12.2
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -72,6 +72,10 @@ This package provides JIT support for plpgsql_check
 
 %build
 export PATH=%{pginstdir}/bin:$PATH
+# Unlike PGXS, the meson build does not use the CPPFLAGS of PostgreSQL. Without
+# _GNU_SOURCE memmem() is declared implicitly on older compilers, which
+# truncates the pointer it returns, and crashes the backend:
+export CFLAGS="%{optflags} -D_GNU_SOURCE"
 %{__install} -d build
 %meson
 %meson_build
@@ -103,6 +107,13 @@ export LC_ALL=C.UTF-8
 %endif
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 2.12.2-1PGDG
+- Update to 2.12.2 per changes described at:
+  https://github.com/okbob/plpgsql_check/releases/tag/v2.12.2
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/984
+- Build with _GNU_SOURCE, to fix a crash when a function has the
+  @plpgsql_check_options comment.
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.12.1-2PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
