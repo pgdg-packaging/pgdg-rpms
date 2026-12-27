@@ -8,7 +8,7 @@
 Summary:	Anonymization & Data Masking for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	3.4.0
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -50,8 +50,11 @@ BuildRequires:	postgresql%{pgmajorversion}-devel
 # "cargo pgrx init" in %%build runs initdb
 BuildRequires:	postgresql%{pgmajorversion}-server
 # pgrx-pg-sys generates the bindings of the PostgreSQL headers with bindgen:
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 BuildRequires:	llvm19-devel clang19-devel
+%endif
+%if 0%{?suse_version} >= 1610
+BuildRequires:	llvm21-devel clang21-devel
 %endif
 %if 0%{?amzn}
 BuildRequires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -127,6 +130,10 @@ install -pm 0644 data/*.csv data/en_US/fake/*.csv %{buildroot}%{pginstdir}/share
 %{pginstdir}/share/extension/anon/
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 3.4.0-4PGDG
+- Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.4.0-3PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979

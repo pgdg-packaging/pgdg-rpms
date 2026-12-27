@@ -20,11 +20,11 @@
 # rpm on EL-8 (4.14) does not support %%elif, so use nested %%if blocks.
 %if %{pgmajorversion} == 17
 %global ageversion 1.7.0
-%global agerelease rc0_7
+%global agerelease rc0_8
 %else
 %if %{pgmajorversion} == 18 || %{pgmajorversion} == 19
 %global ageversion 1.8.0
-%global agerelease rc0_4
+%global agerelease rc0_5
 %else
 %{error:age is not available for PostgreSQL %{pgmajorversion}}
 %endif
@@ -82,9 +82,13 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 BuildRequires:	llvm17-devel clang17-devel
 Requires:	llvm17
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 BuildRequires:	llvm19-devel clang19-devel
 Requires:	llvm19
+%endif
+%if 0%{?suse_version} >= 1610
+BuildRequires:	llvm21-devel clang21-devel
+Requires:	llvm21
 %endif
 %if 0%{?amzn}
 BuildRequires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -135,6 +139,10 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 1.8.0-rc0_5PGDG (1.7.0-rc0_8PGDG for PostgreSQL 17)
+- Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.8.0-rc0_4PGDG (1.7.0-rc0_7PGDG for PostgreSQL 17)
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979

@@ -24,7 +24,7 @@
 Summary:		Pgpool is a connection pooling/replication server for PostgreSQL
 Name:			%{sname}
 Version:		4.8.0
-Release:		2PGDG%{?dist}
+Release:		3PGDG%{?dist}
 License:		BSD
 URL:			https://pgpool.net
 Source0:		https://www.pgpool.net/source/%{sname}-%{version}.tar.gz
@@ -41,8 +41,11 @@ BuildRequires:		gcc
 %if 0%{?suse_version} == 1500
 BuildRequires:	llvm17-devel clang17-devel
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 BuildRequires:	llvm19-devel clang19-devel
+%endif
+%if 0%{?suse_version} >= 1610
+BuildRequires:	llvm21-devel clang21-devel
 %endif
 %if 0%{?amzn}
 BuildRequires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -294,6 +297,10 @@ fi
 %{_libdir}/libpgpoolpcp.so*
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 4.8.0-3PGDG
+- Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 4.8.0-2PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979

@@ -18,7 +18,7 @@
 Summary:	PgFincore is a set of functions to manage blocks in memory
 Name:		%{sname}_%{pgmajorversion}
 Version:	1.4.0
-Release:	6PGDG%{?dist}
+Release:	7PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -52,9 +52,13 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 BuildRequires:	llvm17-devel clang17-devel
 Requires:	llvm17
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 BuildRequires:	llvm19-devel clang19-devel
 Requires:	llvm19
+%endif
+%if 0%{?suse_version} >= 1610
+BuildRequires:	llvm21-devel clang21-devel
+Requires:	llvm21
 %endif
 %if 0%{?amzn}
 BuildRequires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -110,6 +114,10 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_ar
 %endif
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 1.4.0-7PGDG
+- Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.4.0-6PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979

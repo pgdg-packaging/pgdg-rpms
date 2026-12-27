@@ -19,7 +19,7 @@
 Summary:	2-gram (bigram) index for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	%{pgbigmver}_%{pgbigmpackagever}
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -53,9 +53,13 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 BuildRequires:	llvm17-devel clang17-devel
 Requires:	llvm17
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 BuildRequires:	llvm19-devel clang19-devel
 Requires:	llvm19
+%endif
+%if 0%{?suse_version} >= 1610
+BuildRequires:	llvm21-devel clang21-devel
+Requires:	llvm21
 %endif
 %if 0%{?amzn}
 BuildRequires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -110,6 +114,10 @@ export LC_ALL=C.UTF-8
 %endif
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 1.2_20261118-3PGDG
+- Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 1.2_20261118-2PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979

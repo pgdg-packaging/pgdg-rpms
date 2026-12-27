@@ -142,8 +142,11 @@ BuildRequires:	liburing-devel
 %if 0%{?suse_version} == 1500
 BuildRequires:	llvm17-devel clang17-devel
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 BuildRequires:	llvm19-devel clang19-devel
+%endif
+%if 0%{?suse_version} >= 1610
+BuildRequires:	llvm21-devel clang21-devel
 %endif
 %if 0%{?amzn}
 BuildRequires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -267,8 +270,11 @@ Requires:	libicu-devel
 %if 0%{?suse_version} == 1500
 Requires:	llvm17-devel clang17-devel
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 Requires:	llvm19-devel clang19-devel
+%endif
+%if 0%{?suse_version} >= 1610
+Requires:	llvm21-devel clang21-devel
 %endif
 %if 0%{?amzn}
 Requires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -398,8 +404,11 @@ Requires:	%{name}-server%{?_isa} = %{version}-%{release}
 %if 0%{?suse_version} >= 1500
 Requires:	libLLVM17
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 Requires:	libLLVM19
+%endif
+%if 0%{?suse_version} >= 1610
+Requires:	libLLVM21
 %endif
 %if 0%{?amzn}
 Requires:	llvm >= 15

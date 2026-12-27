@@ -48,9 +48,9 @@ Version:	17.12
 %if 0%{?suse_version} >= 1500
 # SuSE upstream packages have release numbers like 150200.5.19.1
 # which overrides our packages. Increase our release number on SuSE.
-Release:	420003PGDG%{?dist}
+Release:	420004PGDG%{?dist}
 %else
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 %endif
 License:	PostgreSQL
 Url:		https://www.postgresql.org/
@@ -123,8 +123,11 @@ Requires:	libicu
 %if 0%{?suse_version} == 1500
 BuildRequires:	llvm17-devel clang17-devel
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 BuildRequires:	llvm19-devel clang19-devel
+%endif
+%if 0%{?suse_version} >= 1610
+BuildRequires:	llvm21-devel clang21-devel
 %endif
 %if 0%{?amzn}
 BuildRequires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -329,8 +332,11 @@ Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 %if 0%{?suse_version} == 1500
 Requires:	llvm17-devel clang17-devel
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 Requires:	llvm19-devel clang19-devel
+%endif
+%if 0%{?suse_version} >= 1610
+Requires:	llvm21-devel clang21-devel
 %endif
 %if 0%{?amzn}
 Requires:	llvm-devel >= 15.0 clang-devel >= 15.0
@@ -386,8 +392,11 @@ Requires:	%{name}-server%{?_isa} = %{version}-%{release}
 %if 0%{?suse_version} == 1500
 Requires:	libLLVM17
 %endif
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} == 1600
 Requires:	libLLVM19
+%endif
+%if 0%{?suse_version} >= 1610
+Requires:	libLLVM21
 %endif
 %if 0%{?amzn}
 Requires:	llvm >= 15
@@ -1337,6 +1346,10 @@ fi
 %endif
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 17.12-4PGDG
+- Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 17.12-3PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
