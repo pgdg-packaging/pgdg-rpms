@@ -5,7 +5,7 @@
 
 Summary:	PostgreSQL performance monitoring and auditing tool
 Name:		pgcluu
-Version:	5.0
+Version:	5.1
 Release:	1PGDG%{?dist}
 License:	PostgreSQL
 Source0:	https://github.com/darold/%{name}/archive/v%{version}.tar.gz
@@ -96,6 +96,11 @@ of the PostgreSQL cluster and the system utilization
 %{_unitdir}/%{name}.timer
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 5.1-1PGDG
+- Update to 5.1 per changes described at:
+  https://github.com/darold/pgcluu/releases/tag/v5.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/988
+
 * Mon Oct 19 2026 Devrim Gündüz <devrim@gunduz.org> - 5.0-1PGDG
 - Update to 5.0 per changes described at:
   https://github.com/darold/pgcluu/releases/tag/v5.0 . Per
