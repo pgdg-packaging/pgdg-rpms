@@ -34,8 +34,8 @@ Summary:	Python helpers for common CLI tasks
 Name:		python%{python3_pkgversion}-cli-helpers
 %pgdg_python3_obsoletes_prev
 %pgdg_python3_obsoletes_prev python%{python3_pkgversion}-cli-helpers+styles
-Version:	3.0.1
-Release:	2PGDG%{?dist}
+Version:	3.1.0
+Release:	1PGDG%{?dist}
 License:	BSD-3-Clause
 URL:		https://github.com/dbcli/cli_helpers
 Source0:	https://github.com/dbcli/cli_helpers/archive/refs/tags/v%{version}.tar.gz
@@ -121,6 +121,11 @@ echo '__version__ = version = "%{version}"' > cli_helpers/_version.py
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 3.1.0-1PGDG
+- Update to 3.1.0 per changes described at:
+  https://github.com/dbcli/cli_helpers/blob/v3.1.0/CHANGELOG
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/982
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.1-2PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
