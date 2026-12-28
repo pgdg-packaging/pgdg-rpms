@@ -8,7 +8,7 @@
 
 Name:		python3-plac
 Version:	1.4.6
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 Summary:	The smartest command line arguments parser in the world
 License:	BSD-2-Clause
 URL:		https://github.com/ialbert/plac
@@ -19,7 +19,6 @@ Source1:	plac_runner.py.1
 BuildArch:	noarch
 
 BuildRequires:	python%{python3_pkgversion}-devel python%{python3_pkgversion}-setuptools
-Requires:	python%{python3_pkgversion}-%{name}
 
 Provides:	python3-%{sname}%{?_isa} = %{version}-%{release}
 Provides:	python%{python3_pkgversion}dist(%{name}) = %{version}-%{release}
@@ -69,6 +68,11 @@ in your source code.}
 %{python3_sitelib}/__pycache__/%{sname}*pyc
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 1.4.6-4PGDG
+- Remove the dependency on python3.X-python3-plac. There is no such
+  package, so the package could not be installed. plac only needs the
+  Python standard library.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 1.4.6-3PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per

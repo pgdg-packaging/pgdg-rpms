@@ -26,7 +26,7 @@ Release:	42PGDG%{?dist}
 %else
 Name:		python3-%{pymodname}
 Version:	4.69.1
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %endif
 Summary:	Tools to manipulate font files
 
@@ -59,7 +59,6 @@ BuildRequires:	gcc
 
 Requires:	python3-munkres
 Requires:	python3-lxml
-Requires:	python3-scipy
 Requires:	python3-fs
 %endif
 
@@ -272,6 +271,12 @@ export FONTTOOLS_WITH_CYTHON=1
 %endif
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 4.69.1-2PGDG
+- SLES: Remove the python3-scipy dependency. SLES 16 does not have this
+  package, so the package could not be installed. Only the optional
+  fontTools.varLib.interpolatable module uses it. The other
+  distributions do not need a rebuild.
+
 * Thu Nov 26 2026 Devrim Gunduz <devrim@gunduz.org> - 4.69.1-42PGDG
 - Update to 4.69.1 on RHEL 9 and 10, Amazon Linux 2023 and SLES 16
   (4.69.1-1PGDG there, from 4.63.0), per changes described at

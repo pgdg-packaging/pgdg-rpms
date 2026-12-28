@@ -1,12 +1,12 @@
 Summary:	Break a PostgreSQL dump file into pre-data and post-data segments
 Name:		split_postgres_dump
 Version:	1.3.3
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 License:	BSD
 Source0:	https://github.com/bucardo/Split_postgres_dump/archive/%{version}.tar.gz
 Source2:	README.%{name}
 URL:		https://github.com/bucardo/Split_postgres_dump
-Requires:	perl-Data-Dumper
+Requires:	perl(Data::Dumper)
 BuildArch:	noarch
 
 %description
@@ -36,6 +36,11 @@ indexes, constraints, and triggers.
 %attr(644,root,root) %{_docdir}/%{name}/README.%{name}
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 1.3.3-4PGDG
+- Require perl(Data::Dumper) instead of perl-Data-Dumper. SLES does not
+  have a package with this name (the module is a part of the perl-base
+  package), so the package could not be installed.
+
 * Wed Feb 21 2024 Devrim Gündüz <devrim@gunduz.org> - 1.3.3-3PGDG
 - Add PGDG branding
 

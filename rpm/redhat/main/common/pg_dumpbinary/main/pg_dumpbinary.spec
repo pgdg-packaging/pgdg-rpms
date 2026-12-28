@@ -1,11 +1,15 @@
 Summary:	Dump a PostgreSQL database with data dumped in binary format
 Name:		pg_dumpbinary
 Version:	2.20
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 License:	BSD
 Source0:	https://github.com/lzlabs/%{name}/archive/v%{version}.tar.gz
 URL:		https://github.com/lzlabs/%{name}
-Requires:	perl-Time-HiRes
+Requires:	perl(Time::HiRes)
+%if 0%{?suse_version} >= 1500
+# perl-generators adds these on the other distributions:
+Requires:	perl(DBI) perl(DBD::Pg)
+%endif
 BuildRequires:	make
 BuildRequires:	perl-ExtUtils-MakeMaker
 BuildArch:	noarch
@@ -42,6 +46,13 @@ pg_restorebinary.
 %{_mandir}/man1/pg_restorebinary.1p.gz
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 2.20-3PGDG
+- Require perl(Time::HiRes) instead of perl-Time-HiRes. SLES 16 does
+  not have a package with this name (the module is a part of the perl
+  package), so the package could not be installed.
+- SLES: Require perl(DBI) and perl(DBD::Pg), as pg_dumpbinary does not
+  start without them. They are added automatically elsewhere.
+
 * Thu Sep 10 2026 Devrim Gündüz <devrim@gunduz.org> - 2.20-2PGDG
 - Add missing BR
 

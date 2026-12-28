@@ -5,7 +5,7 @@
 
 Name:		selinux-pgsql-pgdg
 Version:	1.5.0
-Release:	3PGDG%{dist}
+Release:	4PGDG%{dist}
 Summary:	SELinux policy module for PostgreSQL from the PGDG
 License:	PostgreSQL
 Url:		http://github.com/dalibo/%{name}
@@ -17,8 +17,8 @@ BuildRequires:	selinux-policy-devel
 
 Requires:	selinux-policy >= %{selinux_policyver}
 Requires:	selinux-policy-targeted
-Requires(post):	/usr/sbin/semodule, /sbin/restorecon
-Requires(postun):	/usr/sbin/semodule, /sbin/restorecon
+Requires(post):	/usr/sbin/semodule, /usr/sbin/restorecon
+Requires(postun):	/usr/sbin/semodule, /usr/sbin/restorecon
 
 %description
 SELinux policy module for PostgreSQL packages provided by the
@@ -50,7 +50,7 @@ do
 	%{_sbindir}/semodule -s ${selinuxvariant} -u \
 	%{_datadir}/selinux/${selinuxvariant}/%{modulename}.pp &> /dev/null || :
 done
-/sbin/restorecon -R ${relabelpath} || :
+/sbin/restorecon -R %{relabelpath} || :
 
 %postun
 if [ $1 -eq 0 ] ; then
@@ -67,6 +67,13 @@ fi
 %doc README.md
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 1.5.0-4PGDG
+- Require /usr/sbin/restorecon instead of /sbin/restorecon. SLES 16 does
+  not provide the latter, so the package could not be installed.
+- Fix the restorecon call in %%post: it used an empty shell variable
+  instead of the relabelpath macro, so the files under /usr/pgsql-* were
+  not relabelled when the package was installed.
+
 * Mon Feb 19 2024 Devrim Gündüz <devrim@gunduz.org> - 1.5.0-3PGDG
 - Add PGDG branding
 - Fix rpmlint warning
