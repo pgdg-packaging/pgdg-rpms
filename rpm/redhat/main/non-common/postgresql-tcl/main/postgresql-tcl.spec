@@ -5,7 +5,7 @@
 
 Name:		postgresql%{pgmajorversion}-tcl
 Version:	%{pgtclmajorversion}.2
-Release:	1PGDG%{?dist}
+Release:	2PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -24,7 +24,12 @@ License:	BSD
 
 Source0:	https://github.com/flightaware/Pgtcl/archive/v%{version}.tar.gz
 
+%if 0%{?suse_version}
+# The tcl package of SUSE does not provide tcl(abi):
+Requires:	tcl >= 8.5
+%else
 Requires:	tcl(abi) >= 8.5
+%endif
 
 BuildRequires:	gcc postgresql%{pgmajorversion}-devel tcl-devel
 BuildRequires:	autoconf
@@ -72,6 +77,11 @@ autoconf
 %{pgtclprefix}-%{pgmajorversion}/share/man/mann/*
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.2-2PGDG
+- SLES: Require tcl instead of tcl(abi), which the tcl package of SUSE does
+  not provide, so the package could not be installed. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Dec 8 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.2-1PGDG
 - Update to 3.3.2 per changes described at:
   https://github.com/flightaware/Pgtcl/releases/tag/v3.3.2
