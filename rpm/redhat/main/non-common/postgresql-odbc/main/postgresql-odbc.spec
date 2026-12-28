@@ -2,7 +2,7 @@
 
 %global pgodbcmajver 18
 %global pgodbcmidver 00
-%global pgodbcminver 0010
+%global pgodbcminver 0011
 
 Name:		postgresql%{pgmajorversion}-odbc
 Summary:	PostgreSQL ODBC driver
@@ -129,6 +129,11 @@ pgdg_installcheck server_version=%{pgmajorversion} CFLAGS_ADD=-pthread
 %license license.txt
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 18.00.0011-1PGDG
+- Update to 18.00.0011 per changes described at:
+  https://github.com/postgresql-interfaces/psqlodbc/blob/REL-18_00_0011/Changelog.md
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/993
+
 * Thu Dec 24 2026 Devrim Gündüz <devrim@gunduz.org> - 18.00.0010-1PGDG
 - Update to 18.00.0010 per changes described at:
   https://github.com/postgresql-interfaces/psqlodbc/blob/REL-18_00_0010/Changelog.md
