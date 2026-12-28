@@ -23,7 +23,7 @@
 
 Name:		%{pyname}-%{sname}
 Version:	0.10.0
-Release:	6PGDG%{?dist}
+Release:	7PGDG%{?dist}
 Summary:	Pretty-print tabular data in Python, a library and a command-line utility
 
 License:	MIT
@@ -41,6 +41,13 @@ BuildRequires:	python-rpm-macros
 %else
 BuildRequires:	pyproject-rpm-macros
 %endif
+
+%if 0%{?suse_version} >= 1600
+# SUSE ships the same files in python313-tabulate. Replace that package:
+Provides:	python313-%{sname} = %{version}-%{release}
+Obsoletes:	python313-%{sname} < %{version}-%{release}
+%endif
+
 # widechars support
 %{?python_extras_subpkg:Recommends: %{name}+widechars}
 %{!?python_extras_subpkg:Recommends: python%{python3_version}dist(wcwidth)}
@@ -106,6 +113,10 @@ EOF
 %{python3_sitelib}/%{sname}/
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 0.10.0-7PGDG
+- SLES 16: Obsolete and provide python313-tabulate, as SUSE ships the same
+  files in that package, so the two packages conflicted.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 0.10.0-6PGDG
 - SLES 15: Build python311-tabulate, as %%pgdg_python3_setup builds with
   python3.11 there: python3-tabulate did not build anymore. It was built
