@@ -1,20 +1,15 @@
 Summary:	PostgreSQL monitoring script
 Name:		check_postgres
 Version:	2.26.0
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 License:	BSD
 Source0:	https://github.com/bucardo/%{name}/archive/%{version}.tar.gz
 URL:		https://bucardo.org/wiki/Check_postgres
 BuildArch:	noarch
 BuildRequires:	perl-ExtUtils-MakeMaker make
 BuildRequires:	perl-DBD-Pg >= 2.0 perl-DBI >= 1.51
-Requires:	perl-File-Temp perl-Time-HiRes perl-Digest-MD5
-%if 0%{?fedora} || 0%{?rhel}
-Requires:	perl-Getopt-Long
-%endif
-%if 0%{?suse_version} >= 1500
-Requires:	perl-Getopt-Long-Descriptive
-%endif
+Requires:	perl(File::Temp) perl(Time::HiRes) perl(Digest::MD5)
+Requires:	perl(Getopt::Long)
 
 %description
 check_postgres is a script for monitoring various attributes of your
@@ -32,11 +27,6 @@ scripts.
 %{__rm} -rf %{buildroot}
 %{__make} %{?_smp_mflags} pure_install DESTDIR=%{buildroot}
 
-%if 0%{?suse_version} >= 1500
-%perl_process_packlist
-%perl_gen_filelist
-%endif
-
 %files
 %defattr(-,root,root,-)
 %doc %{name}.pl.html README.md
@@ -44,6 +34,13 @@ scripts.
 %{_bindir}/%{name}.pl
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 2.26.0-4PGDG
+- Do not use the packlist and filelist macros on SLES: the package has no Perl
+  modules, so %%perl_gen_filelist fails on SLES 16, and its output was not
+  used anyway. Per https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+- Require the Perl modules with their perl() names, as SLES 16 does not have
+  perl-File-Temp and perl-Time-HiRes packages.
+
 * Mon Apr 7 2025 - Devrim Gündüz <devrim@gunduz.org> 2.26.0-3PGDG
 - Add missing BR
 - Build with NO_PACKLIST=1
