@@ -1,12 +1,12 @@
 Summary:	PostgreSQL Log Analyzer Script
 Name:		pgsi
 Version:	1.7.1
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 License:	BSD
 Source0:	http://bucardo.org/downloads/%{name}-%{version}.tar.gz
 URL:		http://bucardo.org/pgsi
 Requires:	perl(Data::Dumper) perl(Getopt::Long) perl(IO::Handle) perl(Time::Local)
-BuildRequires:	make perl-Pod-Html
+BuildRequires:	make perl(Pod::Html)
 BuildRequires:	perl-Test-Simple >= 0.80 perl-ExtUtils-MakeMaker
 BuildArch:	noarch
 
@@ -45,6 +45,11 @@ produce wiki-ready system impact reports.
 %{_docdir}/%{name}-%{version}/*
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 1.7.1-4PGDG
+- BuildRequire perl(Pod::Html) instead of perl-Pod-Html, as it is a part of
+  the perl package on SLES. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Thu Sep 10 2026 Devrim Gündüz <devrim@gunduz.org> - 1.7.1-3PGDG
 - Add missing BR
 

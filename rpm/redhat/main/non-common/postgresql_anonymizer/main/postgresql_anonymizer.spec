@@ -8,7 +8,7 @@
 Summary:	Anonymization & Data Masking for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	3.4.0
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -43,7 +43,7 @@ BuildRequires:	cargo >= 1.96
 BuildRequires:	rustfmt
 %endif
 %if 0%{?suse_version} >= 1600
-BuildRequires:	rust1.98
+BuildRequires:	/usr/bin/rustfmt
 %endif
 BuildRequires:	cargo-pgrx019 = %{pgrx_version}
 BuildRequires:	postgresql%{pgmajorversion}-devel
@@ -130,6 +130,11 @@ install -pm 0644 data/*.csv data/en_US/fake/*.csv %{buildroot}%{pginstdir}/share
 %{pginstdir}/share/extension/anon/
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 3.4.0-5PGDG
+- SLES 16: BuildRequire /usr/bin/rustfmt instead of rust1.98, which conflicts
+  with the newer Rust version that the rust package installs. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 3.4.0-4PGDG
 - Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979

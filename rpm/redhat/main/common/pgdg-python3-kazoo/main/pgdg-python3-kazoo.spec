@@ -3,7 +3,8 @@
 # This spec builds one flavor, depending on the distribution:
 #
 # - the python3.12 / python311 alt-stack flavor (python3.12-kazoo on RHEL 8
-#   and RHEL 9, python311-kazoo on SLES), for Patroni,
+#   and RHEL 9, python311-kazoo on SLES 15, python313-kazoo on SLES 16),
+#   for Patroni,
 # - the default python3 flavor (python3-kazoo and python3-kazoo-doc) on
 #   RHEL 10 and Amazon Linux 2023. This used to be the separate python3-kazoo
 #   directory, merged here per
@@ -14,10 +15,15 @@
 %global	alt_pyver 3.12
 %global	alt_pkgversion 3.12
 %endif
-%if 0%{?suse_version} >= 1500
+%if 0%{?suse_version} == 1500
 %global	pgdg_altstack 1
 %global	alt_pyver 3.11
 %global	alt_pkgversion 311
+%endif
+%if 0%{?suse_version} >= 1600
+%global	pgdg_altstack 1
+%global	alt_pyver 3.13
+%global	alt_pkgversion 313
 %endif
 
 %if %{pgdg_altstack}
@@ -28,7 +34,7 @@ Name:		python%{alt_pkgversion}-%{modname}
 Name:		python3-%{modname}
 %endif
 Version:	2.11.0
-Release:	3PGDG%{?dist}
+Release:	4PGDG%{?dist}
 Summary:	Higher level Python Zookeeper client
 
 License:	Apache-2.0
@@ -113,6 +119,10 @@ sphinx-build docs html
 %endif
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 2.11.0-4PGDG
+- Build python313-kazoo on SLES 16, which does not have Python 3.11. Per
+  https://github.com/pgdg-packaging/pgdg-rpms/issues/979
+
 * Tue Oct 13 2026 Devrim Gunduz <devrim@gunduz.org> - 2.11.0-3PGDG
 - Merge the python3-kazoo spec (default python3 flavor) into this one:
   build python3.12-kazoo on RHEL 8 and RHEL 9 and python311-kazoo on SLES as
