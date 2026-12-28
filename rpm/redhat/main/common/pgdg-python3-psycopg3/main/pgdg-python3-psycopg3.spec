@@ -63,7 +63,7 @@ Version:	3.2.13
 Release:	5PGDG%{?dist}
 %else
 Version:	3.3.11
-Release:	43PGDG%{?dist}
+Release:	44PGDG%{?dist}
 %endif
 # The exceptions allow linking to OpenSSL and PostgreSQL's libpq
 License:	LGPLv3+ with exceptions
@@ -124,6 +124,12 @@ Requires:	python3.12-typing-extensions >= 4.6
 Requires:	python3-typing-extensions
 %endif
 
+%if 0%{?suse_version} >= 1600
+# SUSE ships the same files in python313-psycopg. Replace that package:
+Provides:	python313-psycopg = %{?epoch:%{epoch}:}%{version}-%{release}
+Obsoletes:	python313-psycopg < %{?epoch:%{epoch}:}%{version}-%{release}
+%endif
+
 %description
 Psycopg is the most popular PostgreSQL adapter for the Python
 programming language. At its core it fully implements the Python DB
@@ -166,6 +172,12 @@ Requires:	python3-%{sname} = %{?epoch:%{epoch}:}%{version}-%{release}
 # once, fighting over the same site-packages/psycopg_c files.
 Obsoletes:	python3-%{sname}_c <= 99.0
 Provides:	python3-%{sname}_c = %{?epoch:%{epoch}:}%{version}-%{release}
+
+%if 0%{?suse_version} >= 1600
+# SUSE ships the same files in python313-psycopg-c. Replace that package:
+Provides:	python313-psycopg-c = %{?epoch:%{epoch}:}%{version}-%{release}
+Obsoletes:	python313-psycopg-c < %{?epoch:%{epoch}:}%{version}-%{release}
+%endif
 
 %description c
 This package contains the C extensions for enhanced performance in Psycopg 3.
@@ -401,6 +413,11 @@ fi
 %{python3_sitearch}/psycopg_c/py.typed
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.11-44PGDG
+- SLES 16: Obsolete and provide python313-psycopg and python313-psycopg-c,
+  as SUSE ships the same files in those packages, so they conflicted with
+  ours.
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.3.11-43PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979

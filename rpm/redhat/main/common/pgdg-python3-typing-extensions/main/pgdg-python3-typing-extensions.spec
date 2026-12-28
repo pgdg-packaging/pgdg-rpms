@@ -35,7 +35,7 @@ Version:	4.12.2
 Release:	4PGDG%{?dist}
 %else
 Version:	4.16.0
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 %endif
 Summary:	Backported and experimental type hints for Python
 
@@ -68,6 +68,13 @@ BuildRequires:	python3-flit-core
 %if 0%{?rhel} == 8
 # The RHEL 8 dependency generator may not create this for python3.12:
 Provides:	python%{python3_pkgversion}dist(typing-extensions) = %{version}
+%endif
+
+%if 0%{?suse_version} >= 1600
+# SUSE ships the same files in python313-typing_extensions. Replace that package:
+Provides:	python313-typing_extensions = %{version}-%{release}
+Provides:	python313-typing-extensions = %{version}-%{release}
+Obsoletes:	python313-typing_extensions < %{version}-%{release}
 %endif
 
 %description
@@ -141,6 +148,10 @@ echo rpm > $(echo %{buildroot}%{os_sitelib}/*.dist-info)/INSTALLER
 %endif
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 4.16.0-5PGDG
+- SLES 16: Obsolete and provide python313-typing_extensions, as SUSE ships
+  the same files in that package, so the two packages conflicted.
+
 * Tue Nov 03 2026 Devrim Gunduz <devrim@gunduz.org> - 4.12.2-4PGDG
 - Remove the __ospython definition, which nothing used. 4.16.0 on SLES 16
   gets the same bump, to 4.16.0-4PGDG. Per

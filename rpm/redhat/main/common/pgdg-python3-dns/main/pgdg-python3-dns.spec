@@ -2,7 +2,7 @@
 
 Name:		python%{python3_pkgversion}-dns
 Version:	2.9.2
-Release:	43PGDG%{?dist}
+Release:	44PGDG%{?dist}
 Summary:	DNS toolkit for Python
 
 Group:		Development/Languages
@@ -25,6 +25,12 @@ BuildRequires:	pyproject-rpm-macros
 %endif
 
 Provides:	python%{python3_pkgversion}dist(dnspython) = %{version}-%{release}
+
+%if 0%{?suse_version} >= 1600
+# SUSE ships the same files in python313-dnspython. Replace that package:
+Provides:	python313-dnspython = %{version}-%{release}
+Obsoletes:	python313-dnspython < %{version}-%{release}
+%endif
 
 %description
 dnspython is a DNS toolkit for Python. It supports almost all record
@@ -60,6 +66,10 @@ find examples -type f | xargs chmod a-x
 %{python3_sitelib}/dns
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.2-44PGDG
+- SLES 16: Obsolete and provide python313-dnspython, as SUSE ships the same
+  files in that package, so the two packages conflicted.
+
 * Wed Nov 4 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.2-43PGDG
 - Remove the Provides: python3-%%{sname} line: sname is not defined, so
   the package provided the literal "python3-%%{sname}" string.
