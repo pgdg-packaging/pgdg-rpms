@@ -6,7 +6,7 @@
 Summary:	Unit testing for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
 Version:	1.3.4
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 License:	PostgreSQL
 URL:		https://github.com/theory/%{sname}
 Source0:	https://github.com/theory/%{sname}/archive/refs/tags/v%{version}.tar.gz
@@ -23,7 +23,7 @@ BuildRequires:	perl-Module-Build perl-Test-Pod perl-Test-Pod-Coverage
 BuildRequires:	perl-macros
 BuildArch:	noarch
 
-Requires:	postgresql%{pgmajorversion}-server, perl-Test-Harness >= 3.0
+Requires:	postgresql%{pgmajorversion}-server, perl(Test::Harness) >= 3.0
 
 %description
 pgTAP is a unit testing framework for PostgreSQL written in PL/pgSQL and
@@ -72,6 +72,11 @@ popd
 %{perl_privlib}/TAP/Parser/SourceHandler/pgTAP.pm
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 1.3.4-5PGDG
+- Require perl(Test::Harness) instead of perl-Test-Harness. SLES 16 does
+  not have a package with this name (the module is a part of the perl
+  package), so the package could not be installed.
+
 * Mon Nov 9 2026 Devrim Gündüz <devrim@gunduz.org> - 1.3.4-4PGDG
 - Rebuild against latest PostgreSQL minor releases
 

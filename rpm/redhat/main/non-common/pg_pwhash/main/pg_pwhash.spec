@@ -13,7 +13,7 @@
 Summary:	A PostgreSQL extension which provides advanced password hashing methods based on adaptive implementations.
 Name:		%{sname}_%{pgmajorversion}
 Version:	1.0
-Release:	6PGDG%{?dist}
+Release:	7PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -29,7 +29,7 @@ License:	PostgreSQL
 Source0:	https://github.com/cybertec-postgresql/%{sname}/archive/v%{version}.tar.gz
 URL:		https://github.com/cybertec-postgresql/%{sname}
 BuildRequires:	postgresql%{pgmajorversion}-devel libxcrypt-devel meson gcc
-Requires:	postgresql%{pgmajorversion}-server libxcrypt
+Requires:	postgresql%{pgmajorversion}-server
 %if %runselftest
 BuildRequires:	postgresql%{pgmajorversion}-server pgdg-srpm-macros >= 2.0.0
 # The build uses meson; installcheck needs the PGXS Makefile
@@ -47,17 +47,16 @@ BuildRequires:	openssl-devel
 BuildRequires:	pgdg-srpm-macros >= 2.3.0
 BuildRequires:	pgdg-libargon2-devel pgdg-libscrypt-devel
 Requires:	pgdg-libargon2%{?_isa} pgdg-libscrypt%{?_isa}
-%else
-Requires:	libscrypt
-BuildRequires:	libscrypt-devel
 %endif
 %if 0%{?suse_version} >= 1500
 BuildRequires:	argon2-devel libscrypt-devel
-Requires:	libargon2-1 libscrypt0
+Requires:	libargon2-1 libscrypt0 libcrypt1
+%else
+Requires:	libxcrypt
 %endif
 %if 0%{?fedora} >= 41
-BuildRequires:	libargon2-devel
-Requires:	libargon2
+BuildRequires:	libargon2-devel libscrypt-devel
+Requires:	libargon2 libscrypt
 %endif
 
 %description
@@ -104,6 +103,11 @@ export PATH=%{pginstdir}/bin:$PATH
 %{pginstdir}/lib/%{sname}.so
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 1.0-7PGDG
+- SLES: Require libscrypt0 and libcrypt1 only, not libscrypt and libxcrypt.
+  SUSE does not have packages with these names, so the package could not
+  be installed.
+
 * Tue Nov 10 2026 Devrim Gündüz <devrim@gunduz.org> - 1.0-6PGDG
 - Amazon Linux 2023: build against pgdg-libargon2 and pgdg-libscrypt, as
   libargon2-devel and libscrypt-devel are not available on that platform.
