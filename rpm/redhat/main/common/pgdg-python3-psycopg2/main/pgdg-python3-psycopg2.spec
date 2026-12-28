@@ -76,7 +76,7 @@
 Summary:	A PostgreSQL database adapter for Python 3
 Name:		python3-%{sname}
 Version:	%{pg2version}
-Release:	46PGDG%{?dist}
+Release:	47PGDG%{?dist}
 # The exceptions allow linking to OpenSSL and PostgreSQL's libpq
 License:	LGPLv3+ with exceptions
 Url:		https://www.psycopg.org
@@ -96,6 +96,12 @@ BuildRequires:	python%{alt_pyver}-devel python%{alt_pyver}-setuptools
 Requires:	libpq5 >= 10.0
 
 Conflicts:	python-%{sname}-zope < %{version}
+
+%if 0%{?suse_version} >= 1600
+# SUSE ships the same files in python313-psycopg2. Replace that package:
+Provides:	python313-%{sname} = %{version}-%{release}
+Obsoletes:	python313-%{sname} < %{version}-%{release}
+%endif
 
 %description
 Psycopg is the most popular PostgreSQL adapter for the Python
@@ -238,6 +244,11 @@ find %{buildroot}%{python3_sitearch}/%{sname}/tests -name '*.py' | xargs sed -i 
 %endif
 
 %changelog
+* Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.13-47PGDG
+- SLES 16: Replace the python313-psycopg2 package of SUSE, which has the
+  same files. Fixes file conflicts, and lets plprofiler-client use this
+  package.
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.13-46PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
