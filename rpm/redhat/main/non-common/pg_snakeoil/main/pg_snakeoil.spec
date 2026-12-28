@@ -16,7 +16,7 @@
 Summary:	The PostgreSQL Antivirus
 Name:		%{sname}_%{pgmajorversion}
 Version:	1.4
-Release:	8PGDG%{?dist}
+Release:	9PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -32,7 +32,22 @@ License:	BSD
 Source0:	https://github.com/df7cb/%{sname}/archive/refs/tags/v%{version}.tar.gz
 URL:		https://github.com/df7cb//%{sname}
 BuildRequires:	postgresql%{pgmajorversion}-devel clamav-devel
-Requires:	postgresql%{pgmajorversion}-server clamav-lib clamav-freshclam
+Requires:	postgresql%{pgmajorversion}-server
+%if 0%{?suse_version} >= 1500
+# freshclam is in the clamav package on SUSE, which also pulls in libclamav:
+Requires:	clamav
+# clamav.h includes the OpenSSL headers, but clamav-devel does not require them:
+BuildRequires:	libopenssl-3-devel
+%endif
+%if 0%{?amzn}
+# Amazon Linux has the ClamAV version in the package names. This one also pulls
+# in clamav1.4-lib. When switching to 1.5, require the clamav1.5 package, too:
+# freshclam 1.5 needs /etc/certs/clamav.crt, which is in that package.
+Requires:	clamav1.4-freshclam
+%endif
+%if ( 0%{?fedora} || 0%{?rhel} ) && !0%{?amzn}
+Requires:	clamav-lib clamav-freshclam
+%endif
 
 %description
 pg_snakeoil provides ClamAV scanning of all data in PostgreSQL in a way
@@ -95,6 +110,16 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_ar
 %endif
 
 %changelog
+* Mon Dec 28 2026 Devrim Gündüz <devrim@gunduz.org> - 1.4-9PGDG
+- SLES: Require clamav instead of clamav-lib and clamav-freshclam. SUSE
+  does not have packages with these names, so the package could not be
+  installed.
+- SLES: Add libopenssl-3-devel to BuildRequires, as clamav.h needs the
+  OpenSSL headers. Fixes builds in a clean build root.
+- Amazon Linux 2023: Require clamav1.4-freshclam instead of clamav-lib and
+  clamav-freshclam. The package names have the ClamAV version there, so
+  the package could not be installed.
+
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 1.4-8PGDG
 - Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
