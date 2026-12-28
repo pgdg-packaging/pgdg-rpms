@@ -4,8 +4,8 @@
 %global	pymodname annotated_types
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	0.7.0
-Release:	43PGDG%{?dist}
+Version:	0.9.0
+Release:	42PGDG%{?dist}
 Summary:	Reusable constraint types to use with typing.Annotated
 
 License:	MIT
@@ -33,6 +33,13 @@ intend these metadata to be interpreted.
 
 %prep
 %autosetup -n %{pymodname}-%{version}
+# Classifiers are informational only; drop the Python 3.15 one, which the
+# trove-classifiers release of Amazon Linux 2023 does not know yet:
+sed -i '/"Programming Language :: Python :: 3.15"/d' pyproject.toml
+# The PEP 639 license-files list needs hatchling 1.27; RHEL 9 has our 1.25.
+# Its default license file patterns pick up the same file:
+sed -i '/^license-files = \["LICENSE"\]$/d' pyproject.toml
+if grep -q '^license-files' pyproject.toml; then exit 1; fi
 
 %build
 %pyproject_wheel
@@ -47,6 +54,16 @@ intend these metadata to be interpreted.
 %{python3_sitelib}/%{pymodname}-%{version}.dist-info/
 
 %changelog
+* Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 0.9.0-42PGDG
+- Update to 0.9.0 per changes described at:
+  https://github.com/annotated-types/annotated-types/releases/tag/v0.8.0
+  https://github.com/annotated-types/annotated-types/releases/tag/v0.9.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/992
+- Drop the Python 3.15 classifier, which the trove-classifiers of Amazon
+  Linux 2023 does not know.
+- Remove the PEP 639 license-files list from pyproject.toml, which needs
+  hatchling 1.27. RHEL 9 has 1.25.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 0.7.0-43PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
