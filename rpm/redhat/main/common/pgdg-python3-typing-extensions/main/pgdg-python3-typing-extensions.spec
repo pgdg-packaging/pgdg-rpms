@@ -32,7 +32,7 @@
 Name:		python%{python3_pkgversion}-%{modname}
 %if %{pgdg_altstack}
 Version:	4.12.2
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 %else
 Version:	4.16.0
 Release:	5PGDG%{?dist}
@@ -151,6 +151,8 @@ echo rpm > $(echo %{buildroot}%{os_sitelib}/*.dist-info)/INSTALLER
 * Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 4.16.0-5PGDG
 - SLES 16: Obsolete and provide python313-typing_extensions, as SUSE ships
   the same files in that package, so the two packages conflicted.
+- 4.12.2 on RHEL 8 and 9 gets the same bump, to 4.12.2-5PGDG, without any
+  changes.
 
 * Tue Nov 03 2026 Devrim Gunduz <devrim@gunduz.org> - 4.12.2-4PGDG
 - Remove the __ospython definition, which nothing used. 4.16.0 on SLES 16
