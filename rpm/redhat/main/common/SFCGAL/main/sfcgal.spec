@@ -4,13 +4,13 @@ Summary:	C++ wrapper library around CGAL for PostGIS
 Name:		SFCGAL
 %if 0%{?suse_version} && 0%{?suse_version} == 1500
 Version:	1.4.1
-Release:	6PGDG%{?dist}
+Release:	7PGDG%{?dist}
 BuildRequires:	cgal-devel
 %endif
 
 %if 0%{?suse_version} && 0%{?suse_version} >= 1600
 Version:	2.3.1
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 6.1
 BuildRequires:	nlohmann_json-devel >= 3.11
 %endif
@@ -20,7 +20,7 @@ BuildRequires:	nlohmann_json-devel >= 3.11
 # SFCGAL 1.5 (the latest 1.x release) and CGAL 5.6 (our CGAL56 package):
 %if 0%{?rhel} && 0%{?rhel} == 8
 Version:	1.5.2
-Release:	6PGDG%{?dist}
+Release:	7PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 5.6
 # Boost 1.66 cannot byte swap floating point values in the WKB writer:
 Patch0:		sfcgal-1.5-boost-endian.patch
@@ -28,14 +28,14 @@ Patch0:		sfcgal-1.5-boost-endian.patch
 
 %if 0%{?rhel} && 0%{?rhel} >= 9
 Version:	2.3.1
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 6.1
 BuildRequires:	nlohmann_json-devel >= 3.11
 %endif
 
 %if 0%{?fedora} && 0%{?fedora} >= 41
 Version:	2.3.1
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 5.6
 BuildRequires:	json-devel >= 3.11
 %endif
@@ -43,7 +43,7 @@ BuildRequires:	json-devel >= 3.11
 # Amazon Linux 2023 does not ship CGAL and nlohmann_json, so we package them:
 %if 0%{?amzn} == 2023
 Version:	2.3.1
-Release:	2PGDG%{?dist}
+Release:	3PGDG%{?dist}
 BuildRequires:	CGAL-devel >= 6.1
 BuildRequires:	nlohmann_json-devel >= 3.11
 %endif
@@ -92,12 +92,24 @@ can be either 2D or 3D.
 %package libs
 Summary:	The shared libraries required for SFCGAL
 
+%if 0%{?suse_version} == 1500
+# SUSE ships the same library in libSFCGAL1. Replace that package:
+Provides:	libSFCGAL1 = %{version}-%{release}
+Obsoletes:	libSFCGAL1 < %{version}-%{release}
+%endif
+
 %description libs
 The sfcgal-libs package provides the essential shared libraries for SFCGAL.
 
 %package devel
 Summary:	The development files for SFCGAL
 Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+
+%if 0%{?suse_version} == 1500
+# SUSE ships the same files in sfcgal-devel. Replace that package:
+Provides:	sfcgal-devel = %{version}-%{release}
+Obsoletes:	sfcgal-devel < %{version}-%{release}
+%endif
 
 %description devel
 Development headers and libraries for SFCGAL.
@@ -147,10 +159,11 @@ sed -i -e 's/COMPONENTS Core REQUIRED/REQUIRED/' \
 %files
 %doc AUTHORS README.md NEWS example/
 %license LICENSE
-%{_bindir}/sfcgal-config
 
 %files devel
+%{_bindir}/sfcgal-config
 %{_includedir}/%{name}/
+%{_libdir}/libSFCGAL.so
 %if 0%{?fedora} || 0%{?rhel} >= 8 || 0%{?suse_version} >= 1500 || 0%{?amzn}
 %{_libdir}/pkgconfig/sfcgal.pc
 %if 0%{?suse_version} >= 1600 || 0%{?rhel} >= 9 || 0%{?fedora} >= 41 || 0%{?amzn}
@@ -159,9 +172,17 @@ sed -i -e 's/COMPONENTS Core REQUIRED/REQUIRED/' \
 %endif
 
 %files libs
-%{_libdir}/libSFCGAL.so*
+%{_libdir}/libSFCGAL.so.*
 
 %changelog
+* Tue Dec 29 2026 Devrim Gunduz <devrim@gunduz.org> - 2.3.1-3PGDG
+- SLES 15: Obsolete and provide libSFCGAL1 and sfcgal-devel, as SUSE ships
+  the same files in those packages, so they conflicted with ours. Bump up
+  the 1.4.1 release for SLES 15 to 7PGDG.
+- Move the unversioned libSFCGAL.so and sfcgal-config to the devel
+  subpackage, as they are only needed for development. 1.5.2 on RHEL 8
+  gets the same change, in 7PGDG.
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.3.1-2PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
