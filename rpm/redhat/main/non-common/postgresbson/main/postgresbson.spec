@@ -25,8 +25,8 @@
 %endif
 
 Name:		%{sname}_%{pgmajorversion}
-Version:	2.2.0
-Release:	5PGDG%{?dist}
+Version:	2.2.1
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -42,9 +42,6 @@ Summary:	BSON data type for PostgreSQL
 License:	MIT
 URL:		https://github.com/buzzm/%{sname}
 Source0:	https://api.pgxn.org/dist/%{pgxnname}/%{version}/%{pgxnname}-%{version}.zip
-# Support libbson 2.x (Fedora 45+, EPEL 10.3+), per
-# https://github.com/buzzm/postgresbson/pull/8
-Patch0:		%{sname}-libbson2.patch
 
 BuildRequires:	postgresql%{pgmajorversion}-devel unzip pkgconfig
 # Not built on SLES and Amazon Linux 2023: they do not ship libbson.
@@ -94,31 +91,26 @@ This package provides JIT support for postgresbson
 
 %prep
 %setup -q -n %{pgxnname}-%{version}
-%patch -P0 -p1
-
-# libbson 1.x and 2.x both ship bson/bson.h under the include directory
-# that pkg-config reports, but only 1.x has a top level bson.h:
-sed -i 's:^#include "bson.h":#include <bson/bson.h>:' %{pname}.c
 
 %build
+# The Makefile finds libbson with pkg-config, and prefers libbson 2.x. On RHEL
+# let it see only pgdg-libmongoc, so that an EPEL libbson on the build server
+# is never picked up. rpmbuild adds the system directories to PKG_CONFIG_PATH,
+# so replace that, too:
 %if 0%{?rhel}
-export PKG_CONFIG_PATH=%{pgdg_libmongocinstdir}/lib64/pkgconfig
+export PKG_CONFIG_LIBDIR=%{pgdg_libmongocinstdir}/lib64/pkgconfig
+export PKG_CONFIG_PATH=$PKG_CONFIG_LIBDIR
 %endif
-# libbson 2.x renamed the pkg-config module and the library:
-if pkg-config --exists bson2; then
-	bsonpc=bson2
-else
-	bsonpc=libbson-1.0
-fi
-
-# Upstream passes BSON_INCLUDES through PG_CFLAGS, which PGXS does not hand
-# to clang when building the bitcode, so use PG_CPPFLAGS instead:
 USE_PGXS=1 PATH=%{pginstdir}/bin:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg} \
-	BSON_INCLUDES= PG_CPPFLAGS="$(pkg-config --cflags $bsonpc)" \
-	BSON_SHLIB="$(pkg-config --libs $bsonpc) %{bson_rpath}"
+	PG_LDFLAGS="%{bson_rpath}"
 
 %install
 %{__rm} -rf %{buildroot}
+# The Makefile runs pkg-config in this step, too:
+%if 0%{?rhel}
+export PKG_CONFIG_LIBDIR=%{pgdg_libmongocinstdir}/lib64/pkgconfig
+export PKG_CONFIG_PATH=$PKG_CONFIG_LIBDIR
+%endif
 USE_PGXS=1 PATH=%{pginstdir}/bin:$PATH %{__make} %{with_llvm_arg} DESTDIR=%{buildroot} install
 
 %files
@@ -136,6 +128,15 @@ USE_PGXS=1 PATH=%{pginstdir}/bin:$PATH %{__make} %{with_llvm_arg} DESTDIR=%{buil
 %endif
 
 %changelog
+* Tue Dec 29 2026 Devrim Gunduz <devrim@gunduz.org> - 2.2.1-1PGDG
+- Update to 2.2.1 per changes described at
+  https://github.com/buzzm/postgresbson/releases/tag/v2.2.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/998
+- Remove the libbson 2.x patch and the bson.h and PG_CPPFLAGS workarounds,
+  which are in upstream now.
+- RHEL: Let pkg-config see only pgdg-libmongoc, so that an EPEL libbson on the
+  build server cannot be picked up.
+
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 2.2.0-5PGDG
 - Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
