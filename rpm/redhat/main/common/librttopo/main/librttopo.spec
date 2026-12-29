@@ -7,7 +7,7 @@
 
 Name:		librttopo
 Version:	1.1.0
-Release:	45PGDG%{?dist}
+Release:	46PGDG%{?dist}
 Summary:	Create and manage SQL/MM topologies
 License:	GPLv2+
 URL:		https://git.osgeo.org/gitea/rttopo/%{name}
@@ -17,6 +17,12 @@ BuildRequires:	autoconf automake gcc libtool make
 BuildRequires:	pgdg-srpm-macros >= 1.0.24
 BuildRequires:	geos%{geosmajorversion}-devel >= %{geosfullversion}
 Requires:	geos%{geosmajorversion} >= %{geosfullversion}
+
+%if 0%{?suse_version} >= 1500
+# SUSE ships the same library in librttopo1. Replace that package:
+Provides:	librttopo1 = %{version}-%{release}
+Obsoletes:	librttopo1 < %{version}-%{release}
+%endif
 
 %description
 The RT Topology Library exposes an API to create and manage standard
@@ -49,14 +55,20 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %license COPYING
 %doc CREDITS NEWS.md README.md TODO
 %{_libdir}/%{name}.so.*
-%{_libdir}/%{name}.so
 
 %files devel
 %{_includedir}/%{name}.h
 %{_includedir}/%{name}_geom.h
+%{_libdir}/%{name}.so
 %{_libdir}/pkgconfig/rttopo.pc
 
 %changelog
+* Tue Dec 29 2026 Devrim Gündüz <devrim@gunduz.org> - 1.1.0-46PGDG
+- SLES: Obsolete and provide librttopo1, as SUSE ships the same library in
+  that package, so the two packages conflicted.
+- Move the unversioned librttopo.so to the devel subpackage. It conflicted
+  with librttopo-devel of SUSE, and is only needed for development.
+
 * Mon Oct 12 2026 Devrim Gündüz <devrim@gunduz.org> - 1.1.0-45PGDG
 - Rebuild against GEOS 3.15. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/359
