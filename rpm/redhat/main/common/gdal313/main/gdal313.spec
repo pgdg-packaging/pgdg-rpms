@@ -50,7 +50,7 @@
 
 Name:		%{sname}313
 Version:	%{gdalmajorversion}.4
-Release:	4PGDG%{?dist}
+Release:	5PGDG%{?dist}
 Summary:	GIS file format library
 License:	MIT
 URL:		https://www.gdal.org
@@ -384,6 +384,12 @@ BuildRequires:	python%{python3_pkgversion}-devel python%{python3_pkgversion}-set
 Requires:	python%{python3_pkgversion}-numpy
 Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 
+%if 0%{?suse_version} >= 1600
+# SUSE ships the same files in python3-GDAL. Do not obsolete that package: qgis
+# of SUSE needs it, along with the older GDAL library that it is built against.
+Conflicts:	python3-GDAL
+%endif
+
 %description python3
 The GDAL Python 3 modules provide support to handle multiple GIS file formats.
 
@@ -637,6 +643,10 @@ sed -i '1s|^#!python$|#!%{__python3}|' %{buildroot}%{gdalinstdir}/bin/*.py
 %endif
 
 %changelog
+* Tue Dec 29 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.4-5PGDG
+- SLES 16: Add a conflict with python3-GDAL to the python3 subpackage, as
+  SUSE ships the same files in that package.
+
 * Fri Dec 25 2026 Devrim Gunduz <devrim@gunduz.org> - 3.13.4-4PGDG
 - Add SLES 16.1 support. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
