@@ -26,10 +26,11 @@ BuildRequires:	pyproject-rpm-macros
 
 Provides:	python%{python3_pkgversion}dist(dnspython) = %{version}-%{release}
 
-%if 0%{?suse_version} >= 1600
-# SUSE ships the same files in python313-dnspython. Replace that package:
-Provides:	python313-dnspython = %{version}-%{release}
-Obsoletes:	python313-dnspython < %{version}-%{release}
+%if 0%{?suse_version} >= 1500
+# SUSE ships the same files in python311-dnspython (SLES 15) and
+# python313-dnspython (SLES 16). Replace that package:
+Provides:	python%{python3_pkgversion}-dnspython = %{version}-%{release}
+Obsoletes:	python%{python3_pkgversion}-dnspython < %{version}-%{release}
 %endif
 
 %description
@@ -69,6 +70,7 @@ find examples -type f | xargs chmod a-x
 * Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.2-44PGDG
 - SLES 16: Obsolete and provide python313-dnspython, as SUSE ships the same
   files in that package, so the two packages conflicted.
+- SLES 15: Do the same for python311-dnspython.
 
 * Wed Nov 4 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.2-43PGDG
 - Remove the Provides: python3-%%{sname} line: sname is not defined, so
