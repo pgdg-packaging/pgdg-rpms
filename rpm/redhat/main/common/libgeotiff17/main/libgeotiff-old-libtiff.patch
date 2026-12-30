@@ -1,0 +1,134 @@
+--- bin/tiff_tools.h
++++ bin/tiff_tools.h
+@@ -11,6 +11,86 @@
+ #include <float.h>
+ #include <limits.h>
+ 
++/* For HAVE_TIFFClientOpenExt */
++#include "xtiffio.h"
++
++#ifndef TIFF_ATTRIBUTE
++#if defined(__GNUC__) || defined(__clang__)
++#define TIFF_ATTRIBUTE(x) __attribute__(x)
++#else
++#define TIFF_ATTRIBUTE(x)
++#endif
++#endif
++
++#ifndef TIFF_TMSIZE_T_MAX
++#define TIFF_TMSIZE_T_MAX (tmsize_t)(SIZE_MAX >> 1)
++#endif
++
++/* Not in libtiff 4.0.9. Values are from newer tiff.h versions. Libraries without
++ * these codecs reject them at run time. */
++#ifndef COMPRESSION_LERC
++#define COMPRESSION_LERC 34887
++#endif
++#ifndef COMPRESSION_ZSTD
++#define COMPRESSION_ZSTD 50000
++#endif
++#ifndef COMPRESSION_WEBP
++#define COMPRESSION_WEBP 50001
++#endif
++#ifndef TIFFTAG_LERC_VERSION
++#define TIFFTAG_LERC_VERSION 65565
++#endif
++#ifndef TIFFTAG_LERC_ADD_COMPRESSION
++#define TIFFTAG_LERC_ADD_COMPRESSION 65566
++#endif
++#ifndef LERC_ADD_COMPRESSION_DEFLATE
++#define LERC_ADD_COMPRESSION_DEFLATE 1
++#endif
++#ifndef LERC_ADD_COMPRESSION_ZSTD
++#define LERC_ADD_COMPRESSION_ZSTD 2
++#endif
++#ifndef TIFFTAG_LERC_MAXZERROR
++#define TIFFTAG_LERC_MAXZERROR 65567
++#endif
++#ifndef TIFFTAG_ZSTD_LEVEL
++#define TIFFTAG_ZSTD_LEVEL 65564
++#endif
++#ifndef TIFFTAG_DEFLATE_SUBCODEC
++#define TIFFTAG_DEFLATE_SUBCODEC 65570
++#endif
++#ifndef TIFFTAG_WEBP_LEVEL
++#define TIFFTAG_WEBP_LEVEL 65568
++#endif
++#ifndef TIFFTAG_WEBP_LOSSLESS
++#define TIFFTAG_WEBP_LOSSLESS 65569
++#endif
++
++#ifndef HAVE_TIFFClientOpenExt
++/*
++ * libtiff < 4.5.0 has neither TIFFOpenOptions nor TIFFErrorExtR(). The only
++ * option that the tools set is the limit for a single memory allocation in
++ * libtiff, which these versions do not support, so open the files without it.
++ * The tools still apply the limit to their own allocations.
++ */
++#include <stdint.h>
++#include <stdlib.h>
++
++typedef struct
++{
++    tmsize_t max_single_mem_alloc;
++} TIFFOpenOptions;
++
++#define TIFFOpenOptionsAlloc()                                                 \
++    ((TIFFOpenOptions *)calloc(1, sizeof(TIFFOpenOptions)))
++#define TIFFOpenOptionsFree(opts) free(opts)
++#define TIFFOpenOptionsSetMaxSingleMemAlloc(opts, limit)                       \
++    ((opts)->max_single_mem_alloc = (limit))
++#define XTIFFOpenExt(name, mode, opts) ((void)(opts), XTIFFOpen(name, mode))
++#define XTIFFFdOpenExt(fd, name, mode, opts)                                   \
++    ((void)(opts), XTIFFFdOpen(fd, name, mode))
++#define TIFFErrorExtR(tif, ...) ((void)(tif), TIFFError(__VA_ARGS__))
++#endif
++
+ #ifdef __cplusplus
+ extern "C"
+ {
+--- libxtiff/xtiff.c
++++ libxtiff/xtiff.c
+@@ -188,6 +188,8 @@
+     return tif;
+ }
+ 
++#ifdef HAVE_TIFFClientOpenExt
++
+ TIFF*
+ XTIFFOpenExt(const char* name, const char* mode, TIFFOpenOptions* opts)
+ {
+@@ -246,6 +248,7 @@
+ 
+     return tif;
+ }
++#endif
+ 
+ /**
+  * Close a file opened with XTIFFOpen().
+--- libxtiff/xtiffio.h
++++ libxtiff/xtiffio.h
+@@ -77,11 +77,12 @@
+                                       TIFFSizeProc,
+                                       TIFFMapFileProc, TIFFUnmapFileProc);
+ 
+-#if TIFFLIB_VERSION <= 20220520
+-#error "libtiff >= 4.5.0 required"
+-#endif
++#if TIFFLIB_VERSION > 20220520
++/* TIFFClientOpenExt() available in libtiff >= 4.5.0, which is strictly later after 20220520 */
+ #define HAVE_TIFFClientOpenExt
++#endif
+ 
++#ifdef HAVE_TIFFClientOpenExt
+ extern TIFF GTIF_DLL * XTIFFOpenExt(const char* name, const char* mode, TIFFOpenOptions* opts);
+ extern TIFF GTIF_DLL * XTIFFFdOpenExt(int fd, const char* name, const char* mode, TIFFOpenOptions* opts);
+ extern TIFF GTIF_DLL * XTIFFClientOpenExt(const char* name, const char* mode,
+@@ -91,6 +92,7 @@
+                                           TIFFSizeProc,
+                                           TIFFMapFileProc, TIFFUnmapFileProc,
+                                           TIFFOpenOptions* opts);
++#endif
+ 
+ #if defined(__cplusplus)
+ }

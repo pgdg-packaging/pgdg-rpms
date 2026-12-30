@@ -15,17 +15,19 @@
 %global projinstdir %proj98instdir
 %endif
 Name:		%{sname}%{libgeotiffversion}
-Version:	1.7.4
-Release:	6PGDG%{?dist}
+Version:	1.7.5
+Release:	1PGDG%{?dist}
 Summary:	GeoTIFF format library
 License:	MIT
 URL:		https://github.com/OSGeo/%{sname}
 Source0:	https://github.com/OSGeo/%{sname}/releases/download/%{version}/%{sname}-%{version}.tar.gz
 Source2:	%{name}-pgdg-libs.conf
 Patch0:		%{sname}_cmake.patch
-Patch1:		%{sname}-1.7.4-proj.patch
+# 1.7.5 requires libtiff >= 4.5.0, but RHEL 8, RHEL 9 and Amazon Linux 2023 have
+# older versions. The patch has no effect with newer libtiff versions.
+Patch1:		%{sname}-old-libtiff.patch
 BuildRequires:	libtiff-devel libjpeg-devel proj%{projmajorversion}-devel zlib-devel
-BuildRequires:	pgdg-srpm-macros >= 1.0.53 cmake gcc gcc-c++
+BuildRequires:	pgdg-srpm-macros >= 2.6.0 cmake gcc gcc-c++
 
 %description
 GeoTIFF represents an effort by over 160 different remote sensing,
@@ -139,6 +141,15 @@ EOF
 %{libgeotiff17instdir}/lib/pkgconfig/%{name}.pc
 
 %changelog
+* Wed Dec 30 2026 Devrim Gunduz <devrim@gunduz.org> - 1.7.5-1PGDG
+- Update to 1.7.5 per changes described at:
+  https://github.com/OSGeo/libgeotiff/releases/tag/1.7.5
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/1001
+- Fixes several memory safety issues in the library and geotifcp.
+- Add a patch to build with libtiff < 4.5.0, so that RHEL 8, RHEL 9 and
+  Amazon Linux 2023 get these fixes as well.
+- Remove the PROJ patch, which is in upstream now.
+
 * Tue Oct 20 2026 Devrim Gunduz <devrim@gunduz.org> - 1.7.4-6PGDG
 - Do not build with ccache, which is not available on Amazon Linux 2023
   and has no use in clean build roots.
