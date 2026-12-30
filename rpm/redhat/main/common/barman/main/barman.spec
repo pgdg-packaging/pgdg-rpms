@@ -8,8 +8,8 @@
 
 Summary:	Backup and Recovery Manager for PostgreSQL
 Name:		barman
-Version:	3.21.0
-Release:	43PGDG%{?dist}
+Version:	3.21.1
+Release:	42PGDG%{?dist}
 License:	GPLv3
 Url:		https://www.pgbarman.org/
 Source0:	https://github.com/EnterpriseDB/%{name}/archive/refs/tags/release/%{version}.tar.gz
@@ -51,7 +51,8 @@ BuildRequires:	python3-snappy python3-cramjam python3-boto3
 BuildRequires:	python3-azure-identity python3-azure-storage-blob
 BuildRequires:	python3-azure-mgmt-compute python3-google-cloud-storage
 %endif
-%if 0%{?fedora}
+# Fedora 45 does not have python3-mock, %%check uses unittest.mock there:
+%if 0%{?fedora} && 0%{?fedora} <= 44
 BuildRequires:	python3-mock
 %endif
 %if 0%{?rhel} && 0%{?rhel} <= 9
@@ -232,6 +233,13 @@ PYTHONPATH=%{buildroot}%{python_sitelib}${PYTHONPATH:+:$PYTHONPATH} pytest-%{pyb
 %{python_sitelib}/%{name}/
 
 %changelog
+* Wed Dec 30 2026 Devrim Gunduz <devrim@gunduz.org> - 3.21.1-42PGDG
+- Update to 3.21.1 per changes described at:
+  https://github.com/EnterpriseDB/barman/releases/tag/release%%2F3.21.1
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/1003
+- Do not BuildRequire python3-mock for the tests on Fedora 45, which does
+  not have it. %%check already falls back to unittest.mock.
+
 * Wed Nov 18 2026 Devrim Gündüz <devrim@gunduz.org> - 3.21.0-43PGDG
 - Provide user(barman) and group(barman) on SUSE, where rpm does not
   generate them from the sysusers.d file, so that barman can be installed.
