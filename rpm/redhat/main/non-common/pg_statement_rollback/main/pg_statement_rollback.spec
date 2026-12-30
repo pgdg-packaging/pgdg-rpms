@@ -16,8 +16,8 @@
 
 Summary:	Server side rollback at statement level for PostgreSQL
 Name:		%{sname}_%{pgmajorversion}
-Version:	1.6
-Release:	7PGDG%{?dist}
+Version:	1.7
+Release:	1PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -31,8 +31,6 @@ Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 %endif
 License:	ISC
 Source0:	https://github.com/HexaCluster/%{sname}/archive/v%{version}.tar.gz
-# Remove when upstream applies the patch:
-Patch0:		%{sname}-memctx-assert.patch
 
 URL:		https://github.com/HexaCluster/%{sname}
 BuildRequires:	postgresql%{pgmajorversion}-devel
@@ -76,7 +74,6 @@ This package provides JIT support for pg_statement_rollback
 
 %prep
 %setup -q -n %{sname}-%{version}
-%patch -P0 -p1
 
 %build
 USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_arg}
@@ -106,6 +103,12 @@ USE_PGXS=1 PATH=%{pginstdir}/bin/:$PATH %{__make} %{?_smp_mflags} %{with_llvm_ar
 %endif
 
 %changelog
+* Wed Dec 30 2026 Devrim Gunduz <devrim@gunduz.org> - 1.7-1PGDG
+- Update to 1.7 per changes described at:
+  https://github.com/HexaCluster/pg_statement_rollback/releases/tag/v1.7
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/1004
+- Remove the memory context patch, which is in upstream now.
+
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 1.6-7PGDG
 - Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
