@@ -8,8 +8,8 @@
 %global	pymodname invoke
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	3.0.3
-Release:	43PGDG%{?dist}
+Version:	3.0.4
+Release:	42PGDG%{?dist}
 Summary:	Pythonic task execution
 
 License:	BSD-2-Clause
@@ -51,6 +51,11 @@ Invoke is a Python task execution tool and library. paramiko uses it.
 %doc README.rst
 
 %changelog
+* Tue Dec 29 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.4-42PGDG
+- Update to 3.0.4 per changes described at:
+  https://github.com/pyinvoke/invoke/blob/3.0.4/sites/www/changelog.rst
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/1000
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 3.0.3-43PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
