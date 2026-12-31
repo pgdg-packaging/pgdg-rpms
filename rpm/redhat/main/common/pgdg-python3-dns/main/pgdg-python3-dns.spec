@@ -2,7 +2,7 @@
 
 Name:		python%{python3_pkgversion}-dns
 Version:	2.9.2
-Release:	44PGDG%{?dist}
+Release:	45PGDG%{?dist}
 Summary:	DNS toolkit for Python
 
 Group:		Development/Languages
@@ -67,6 +67,10 @@ find examples -type f | xargs chmod a-x
 %{python3_sitelib}/dns
 
 %changelog
+* Thu Dec 31 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.2-45PGDG
+- Escape the macro in changelog item, otherwise it expands and shows full
+  macro.
+
 * Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 2.9.2-44PGDG
 - SLES 16: Obsolete and provide python313-dnspython, as SUSE ships the same
   files in that package, so the two packages conflicted.
@@ -129,7 +133,7 @@ find examples -type f | xargs chmod a-x
 
 * Tue Aug 25 2026 Devrim Gunduz <devrim@gunduz.org> - 2.8.0-47PGDG
 - Also set __python3 (not just __ospython) for Amazon Linux 2023, so
-  %pyproject_wheel/%pyproject_install actually build against python3.13
+  %%pyproject_wheel/%%pyproject_install actually build against python3.13
   instead of silently falling back to the system default python3
   (__ospython only affects this repo's own macro computations, not
   RPM's own pyproject/site-packages macros).
