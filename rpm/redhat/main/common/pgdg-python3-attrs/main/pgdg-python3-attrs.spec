@@ -6,8 +6,8 @@
 %global python3_sitelib %(%{__python3} -Esc "import sysconfig; print(sysconfig.get_path('purelib', vars={'platbase': '/usr', 'base': '%{_prefix}'}))")
 
 Name:		python%{python3_pkgversion}-attrs
-Version:	26.1.0
-Release:	3PGDG%{?dist}
+Version:	26.2.0
+Release:	1PGDG%{?dist}
 Summary:	Python attributes without boilerplate
 
 License:	MIT
@@ -37,6 +37,9 @@ object protocols.
 # up the same file:
 %{__sed} -i '/^license-files = \["LICENSE"\]$/d' pyproject.toml
 if grep -q '^license-files' pyproject.toml; then exit 1; fi
+# hatchling rejects the classifiers that the installed trove-classifiers does
+# not know, and the older ones do not know Python 3.15:
+%{__sed} -i '/"Programming Language :: Python :: 3\.15",/d' pyproject.toml
 
 %build
 # There is no git metadata in the tarball for hatch-vcs:
@@ -58,6 +61,13 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %{python3_sitelib}/%{pypi_name}/__pycache__/*.pyc
 
 %changelog
+* Thu Dec 31 2026 Devrim Gunduz <devrim@gunduz.org> - 26.2.0-1PGDG
+- Update to 26.2.0 per changes described at:
+  https://github.com/python-attrs/attrs/releases/tag/26.2.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/1010
+- Remove the Python 3.15 classifier from pyproject.toml, as older
+  trove-classifiers versions do not know it.
+
 * Wed Oct 28 2026 Devrim Gunduz <devrim@gunduz.org> - 26.1.0-3PGDG
 - Use %%pgdg_python3_setup from pgdg-srpm-macros 2.5.0 instead of the
   per-distro Python block and the __ospython macro. Per
