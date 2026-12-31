@@ -5,7 +5,7 @@
 %global python3_sitelib %(%{__python3} -Esc "import sysconfig; print(sysconfig.get_path('purelib', vars={'platbase': '/usr', 'base': '%{_prefix}'}))")
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	0.9.6
+Version:	0.9.7
 Release:	1PGDG%{?dist}
 Summary:	Measures number of Terminal column cells of wide-character codes
 
@@ -66,6 +66,11 @@ export WCWIDTH_NO_EXTENSION=1
 %{python3_sitelib}/%{modname}/
 
 %changelog
+* Thu Dec 31 2026 Devrim Gunduz <devrim@gunduz.org> - 0.9.7-1PGDG
+- Update to 0.9.7 per changes described at:
+  https://github.com/jquast/wcwidth/releases/tag/0.9.7
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/1005
+
 * Fri Dec 4 2026 Devrim Gunduz <devrim@gunduz.org> - 0.9.6-1PGDG
 - Update to 0.9.6 per changes described at:
   https://github.com/jquast/wcwidth/releases/tag/0.9.6
