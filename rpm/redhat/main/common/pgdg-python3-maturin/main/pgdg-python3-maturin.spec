@@ -4,7 +4,7 @@
 %global	errnover 0.3.15
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	1.17.2
+Version:	1.17.3
 Release:	42PGDG%{?dist}
 Summary:	Build and publish crates with pyo3, cffi and uniffi bindings as Python packages
 # maturin is MIT OR Apache-2.0. The licenses of the crates that are compiled
@@ -129,6 +129,12 @@ export CARGO_NET_OFFLINE=true
 %{python3_sitearch}/%{modname}-%{version}.dist-info/
 
 %changelog
+* Wed Dec 30 2026 Devrim Gunduz <devrim@gunduz.org> - 1.17.3-42PGDG
+- Update to 1.17.3 per changes described at:
+  https://github.com/PyO3/maturin/releases/tag/v1.17.3
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/983
+- Update the vendored crates tarball for the new version.
+
 * Mon Dec 28 2026 Devrim Gunduz <devrim@gunduz.org> - 1.17.2-42PGDG
 - Update to 1.17.2 per changes described at:
   https://github.com/PyO3/maturin/releases/tag/v1.17.2
