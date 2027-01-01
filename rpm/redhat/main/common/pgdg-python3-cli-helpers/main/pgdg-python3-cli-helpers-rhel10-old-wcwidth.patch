@@ -1,0 +1,59 @@
+diff -ur a/cli_helpers/utils.py b/cli_helpers/utils.py
+--- a/cli_helpers/utils.py	2027-01-01 10:08:32.652025201 -0600
++++ b/cli_helpers/utils.py	2027-01-01 10:08:32.665863884 -0600
+@@ -8,7 +8,42 @@
+ from functools import lru_cache
+ from typing import TYPE_CHECKING, Dict, Tuple, Union
+ 
+-from wcwidth import clip, strip_sequences
++try:
++    from wcwidth import clip, strip_sequences
++except ImportError:
++    # RHEL 10 has wcwidth 0.2.13; these functions need 0.3.0 or later.
++    from wcwidth import wcwidth
++
++    _sequence_re = re.compile(
++        "\033(?:"
++        "\\[[0-?]*[ -/]*[@-~]"  # CSI, such as colors
++        "|\\][^\007\033]*(?:\007|\033\\\\)"  # OSC, such as hyperlinks
++        "|[ -/]*[0-Z\\\\^-~]"  # other escape sequences
++        ")"
++    )
++
++    def strip_sequences(text):
++        """Remove the terminal escape sequences from *text*."""
++        return _sequence_re.sub("", text)
++
++    def clip(text, start, end):
++        """Get columns *start* to *end* of *text*, keeping escape sequences."""
++        result = []
++        column = pos = 0
++        visible = False
++        while pos < len(text):
++            match = _sequence_re.match(text, pos)
++            if match:
++                result.append(match.group())
++                pos = match.end()
++                continue
++            width = max(0, wcwidth(text[pos]))
++            if start <= column and column + width <= end and column < end:
++                result.append(text[pos])
++                visible = True
++            column += width
++            pos += 1
++        return "".join(result) if visible else ""
+ 
+ if TYPE_CHECKING:
+     from pygments.style import StyleMeta
+diff -ur a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml	2027-01-01 10:08:32.652786671 -0600
++++ b/pyproject.toml	2027-01-01 10:08:32.666033382 -0600
+@@ -30,7 +30,7 @@
+ dependencies = [
+     "configobj >=5.0.5",
+     "tabulate[widechars] ~=0.10.0",
+-    "wcwidth >=0.3.0",
++    "wcwidth",
+ ]
+ 
+ [project.urls]

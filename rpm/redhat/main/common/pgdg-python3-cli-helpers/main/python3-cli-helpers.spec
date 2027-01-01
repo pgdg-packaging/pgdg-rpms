@@ -34,11 +34,14 @@ Summary:	Python helpers for common CLI tasks
 Name:		python%{python3_pkgversion}-cli-helpers
 %pgdg_python3_obsoletes_prev
 %pgdg_python3_obsoletes_prev python%{python3_pkgversion}-cli-helpers+styles
-Version:	3.1.0
+Version:	3.2.0
 Release:	1PGDG%{?dist}
 License:	BSD-3-Clause
 URL:		https://github.com/dbcli/cli_helpers
 Source0:	https://github.com/dbcli/cli_helpers/archive/refs/tags/v%{version}.tar.gz
+# RHEL 10 has wcwidth 0.2.13 in BaseOS, and cli-helpers 3.2.0 needs functions
+# which were added in 0.3.0. Applied on RHEL 10 only:
+Patch0:		pgdg-python3-cli-helpers-rhel10-old-wcwidth.patch
 BuildArch:	noarch
 
 %if 0%{?fedora} || 0%{?rhel} == 10 || 0%{?suse_version} >= 1600
@@ -73,7 +76,11 @@ Requires:	python%{python3_pkgversion}-configobj >= 5.0.5
 Requires:	python%{pybasever}dist(tabulate) >= 0.10
 # Require wcwidth by name: on SLES 16 PGDG and SUSE both ship a
 # python313-wcwidth, and only SUSE's provides python3-wcwidth.
+%if 0%{?rhel} == 10
 Requires:	python%{python3_pkgversion}-wcwidth
+%else
+Requires:	python%{python3_pkgversion}-wcwidth >= 0.3.0
+%endif
 
 %description
 CLI Helpers is a Python package that makes it easy to perform common
@@ -83,7 +90,10 @@ command-line interfaces.
 %{?python_extras_subpkg:%python_extras_subpkg -n python%{python3_pkgversion}-cli-helpers -i %{python3_sitelib}/%{pypi_name}-%{version}.dist-info styles}
 
 %prep
-%autosetup -n %{pypi_name}-%{version}
+%setup -q -n %{pypi_name}-%{version}
+%if 0%{?rhel} == 10
+%patch -P 0 -p1
+%endif
 # Upstream uses setuptools-scm for the version. RHEL 8 has no
 # python3.12-setuptools_scm, and the tarball has no git metadata anyway, so
 # write the version directly:
@@ -121,6 +131,13 @@ echo '__version__ = version = "%{version}"' > cli_helpers/_version.py
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Fri Jan 1 2027 Devrim Gunduz <devrim@gunduz.org> - 3.2.0-1PGDG
+- Update to 3.2.0 per changes described at:
+  https://github.com/dbcli/cli_helpers/releases/tag/v3.2.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/1011
+- Require wcwidth >= 0.3.0, like upstream does. RHEL 10 has 0.2.13, so add a
+  patch to support older versions there.
+
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 3.1.0-1PGDG
 - Update to 3.1.0 per changes described at:
   https://github.com/dbcli/cli_helpers/blob/v3.1.0/CHANGELOG
