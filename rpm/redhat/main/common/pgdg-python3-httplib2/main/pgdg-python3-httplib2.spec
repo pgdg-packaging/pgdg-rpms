@@ -9,13 +9,13 @@
 %global	pymodname httplib2
 
 Name:		python%{python3_pkgversion}-%{modname}
-Version:	0.32.1
+Version:	0.33.0
 Release:	1PGDG%{?dist}
 Summary:	A comprehensive HTTP client library
 
 License:	MIT
 URL:		https://github.com/httplib2/httplib2
-Source0:	https://files.pythonhosted.org/packages/source/h/httplib2/%{pymodname}-%{version}.tar.gz
+Source0:	https://github.com/httplib2/httplib2/archive/refs/tags/v%{version}.tar.gz#/%{pymodname}-%{version}.tar.gz
 BuildArch:	noarch
 
 BuildRequires:	python%{python3_pkgversion}-devel
@@ -42,6 +42,12 @@ out of other HTTP libraries.
 %doc README.md
 
 %changelog
+* Fri Jan 1 2027 Devrim Gunduz <devrim@gunduz.org> - 0.33.0-1PGDG
+- Update to 0.33.0 per changes described at:
+  https://github.com/httplib2/httplib2/releases/tag/v0.33.0
+  Per https://github.com/pgdg-packaging/pgdg-rpms/issues/1008
+- Use the GitHub archive as the source, as 0.33.0 is not on PyPI yet.
+
 * Thu Oct 29 2026 Devrim Gunduz <devrim@gunduz.org> - 0.32.1-1PGDG
 - Update to 0.32.1, per changes described at:
   https://github.com/httplib2/httplib2/releases/tag/v0.32.1
