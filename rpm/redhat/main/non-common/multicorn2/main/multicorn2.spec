@@ -34,7 +34,7 @@
 Summary:	Multicorn Python bindings for Postgres FDW
 Name:		%{sname}_%{pgmajorversion}
 Version:	3.2
-Release:	14PGDG%{?dist}
+Release:	15PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -47,9 +47,13 @@ BuildRequires:	postgresql%{pgmajorversion}-devel >= %{pgminorversion}
 Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 %endif
 License:	PostgreSQL
-Source0:	https://github.com/pgsql-io/%{sname}/archive/refs/tags/v%{version}.tar.gz
+# The upstream repository (pgsql-io/multicorn2) was removed, this is a mirror of it:
+Source0:	https://github.com/devrimgunduz/%{sname}/archive/refs/tags/v%{version}.tar.gz
 Patch0:		%{sname}-Makefile-removepip.patch
-URL:		https://github.com/pgsql-io/%{version}
+# https://github.com/ShaheedHaque/multicorn2/commit/ef55054e655fbf4041da4c42ddc598a58cf112a5
+Patch1:		%{sname}-log_to_postgres-refcount.patch
+Patch2:		%{sname}-qual-exprtype.patch
+URL:		https://github.com/devrimgunduz/%{sname}
 BuildRequires:	postgresql%{pgmajorversion}-devel
 BuildRequires:	python%{python3_pkgversion}-devel
 
@@ -101,6 +105,8 @@ This package provides JIT support for multicorn2
 %prep
 %setup -q -n %{sname}-%{version}
 %patch -P 0 -p0
+%patch -P 1 -p1
+%patch -P 2 -p1
 
 %build
 # Without PYTHON_OVERRIDE, multicorn links the libpython that PostgreSQL
@@ -131,6 +137,14 @@ PATH=%{pginstdir}/bin/:$PATH %{__make} DESTDIR=%{buildroot} %{?_smp_mflags} inst
 %endif
 
 %changelog
+* Thu Dec 31 2026 Devrim Gunduz <devrim@gunduz.org> - 3.2-15PGDG
+- Switch to a mirror of the upstream repository, as the pgsql-io
+  organisation was removed from GitHub. The sources are the same.
+- Add a patch to fix wrong reference counting in log_to_postgres(), which
+  was reported to crash the backend with Python 3.14.
+- Add a patch to fix "lookup failed for type" errors in queries that compare
+  a column with a converted run-time value, like col > $1::text.
+
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 3.2-14PGDG
 - Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979

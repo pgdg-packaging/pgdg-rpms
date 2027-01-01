@@ -1,0 +1,27 @@
+Use exprType() to find the type of a run-time qual value
+
+The expression is not always a Param: for "col > $1::text" it is a
+CoerceViaIO or FuncExpr, and reading it as a Param gives a garbage type OID:
+ERROR:  lookup failed for type 22049
+
+diff --git a/src/python.c b/src/python.c
+index 49f110d..ae88945 100644
+--- a/src/python.c
++++ b/src/python.c
+@@ -15,6 +15,7 @@
+ #include "utils/rel.h"
+ #include "utils/rel.h"
+ #include "executor/nodeSubplan.h"
++#include "nodes/nodeFuncs.h"
+ #include "bytesobject.h"
+ #include "mb/pg_wchar.h"
+ #include "access/xact.h"
+@@ -944,7 +945,7 @@ execute(ForeignScanState *node, ExplainState *es)
+ 											(PlanState *) node);
+ 					newqual->value = ExecEvalExpr(expr_state, econtext, &isNull);
+ 				}
+-				newqual->base.typeoid = ((Param*) ((MulticornParamQual *) qual)->expr)->paramtype;
++				newqual->base.typeoid = exprType((Node *) ((MulticornParamQual *) qual)->expr);
+ 				newqual->isnull = isNull;
+ 				break;
+ 			case T_Const:
