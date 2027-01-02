@@ -1,0 +1,198 @@
+diff --git a/Makefile b/Makefile
+index f58df87..ec11c90 100644
+--- a/Makefile
++++ b/Makefile
+@@ -13,7 +13,7 @@ PGFILEDESC = "pg_stat_plans - track per-plan call counts, execution times and EX
+ LDFLAGS_SL += $(filter -lm, $(LIBS))
+ 
+ REGRESS_OPTS = --temp-config $(srcdir)/pg_stat_plans.conf
+-REGRESS = select activity privileges cleanup
++REGRESS = select activity privileges rowmarks cleanup
+ 
+ PG_CFLAGS = $(shell pkg-config --cflags libzstd) $(shell pkg-config --cflags openssl)
+ PG_LDFLAGS = $(shell pkg-config --libs libzstd)
+@@ -42,7 +42,7 @@ ifneq (,$(findstring PostgreSQL 19,$(shell $(PG_CONFIG) --version)))
+ 	PLAN_ADVICE_LIB := $(wildcard $(shell $(PG_CONFIG) --pkglibdir)/pg_plan_advice.*)
+ 	ifneq (,$(PLAN_ADVICE_LIB))
+ 		REGRESS_OPTS = --temp-config $(srcdir)/pg_plan_advice.conf
+-		REGRESS = select activity privileges plan_advice cleanup
++		REGRESS = select activity privileges plan_advice rowmarks cleanup
+ 	endif
+ endif
+ 
+diff --git a/compat_16_17/expected/rowmarks.out b/compat_16_17/expected/rowmarks.out
+new file mode 100644
+index 0000000..6256680
+--- /dev/null
++++ b/compat_16_17/expected/rowmarks.out
+@@ -0,0 +1,34 @@
++--
++-- Nodes that only occur in plans must not cause warnings when calculating the
++-- plan ID
++--
++CREATE TABLE rowmarks (a int PRIMARY KEY, b int);
++CREATE TABLE rowmarks_part (a int, b int) PARTITION BY RANGE (a);
++CREATE TABLE rowmarks_part1 PARTITION OF rowmarks_part FOR VALUES FROM (0) TO (10);
++CREATE TABLE rowmarks_part2 PARTITION OF rowmarks_part FOR VALUES FROM (10) TO (20);
++-- Row marks
++SELECT * FROM rowmarks FOR UPDATE;
++ a | b 
++---+---
++(0 rows)
++
++SELECT * FROM rowmarks_part FOR SHARE SKIP LOCKED;
++ a | b 
++---+---
++(0 rows)
++
++UPDATE rowmarks SET b = p.b FROM rowmarks_part p WHERE p.a = rowmarks.a;
++DELETE FROM rowmarks USING rowmarks_part p WHERE p.a = rowmarks.a;
++MERGE INTO rowmarks USING rowmarks_part p ON p.a = rowmarks.a
++  WHEN MATCHED THEN DELETE;
++-- Partition pruning at execution time
++SET plan_cache_mode = force_generic_plan;
++PREPARE rowmarks_prune (int) AS SELECT * FROM rowmarks_part WHERE a = $1;
++EXECUTE rowmarks_prune (1);
++ a | b 
++---+---
++(0 rows)
++
++DEALLOCATE rowmarks_prune;
++RESET plan_cache_mode;
++DROP TABLE rowmarks, rowmarks_part;
+diff --git a/compat_18/expected/rowmarks.out b/compat_18/expected/rowmarks.out
+new file mode 100644
+index 0000000..6256680
+--- /dev/null
++++ b/compat_18/expected/rowmarks.out
+@@ -0,0 +1,34 @@
++--
++-- Nodes that only occur in plans must not cause warnings when calculating the
++-- plan ID
++--
++CREATE TABLE rowmarks (a int PRIMARY KEY, b int);
++CREATE TABLE rowmarks_part (a int, b int) PARTITION BY RANGE (a);
++CREATE TABLE rowmarks_part1 PARTITION OF rowmarks_part FOR VALUES FROM (0) TO (10);
++CREATE TABLE rowmarks_part2 PARTITION OF rowmarks_part FOR VALUES FROM (10) TO (20);
++-- Row marks
++SELECT * FROM rowmarks FOR UPDATE;
++ a | b 
++---+---
++(0 rows)
++
++SELECT * FROM rowmarks_part FOR SHARE SKIP LOCKED;
++ a | b 
++---+---
++(0 rows)
++
++UPDATE rowmarks SET b = p.b FROM rowmarks_part p WHERE p.a = rowmarks.a;
++DELETE FROM rowmarks USING rowmarks_part p WHERE p.a = rowmarks.a;
++MERGE INTO rowmarks USING rowmarks_part p ON p.a = rowmarks.a
++  WHEN MATCHED THEN DELETE;
++-- Partition pruning at execution time
++SET plan_cache_mode = force_generic_plan;
++PREPARE rowmarks_prune (int) AS SELECT * FROM rowmarks_part WHERE a = $1;
++EXECUTE rowmarks_prune (1);
++ a | b 
++---+---
++(0 rows)
++
++DEALLOCATE rowmarks_prune;
++RESET plan_cache_mode;
++DROP TABLE rowmarks, rowmarks_part;
+diff --git a/expected/rowmarks.out b/expected/rowmarks.out
+new file mode 100644
+index 0000000..6256680
+--- /dev/null
++++ b/expected/rowmarks.out
+@@ -0,0 +1,34 @@
++--
++-- Nodes that only occur in plans must not cause warnings when calculating the
++-- plan ID
++--
++CREATE TABLE rowmarks (a int PRIMARY KEY, b int);
++CREATE TABLE rowmarks_part (a int, b int) PARTITION BY RANGE (a);
++CREATE TABLE rowmarks_part1 PARTITION OF rowmarks_part FOR VALUES FROM (0) TO (10);
++CREATE TABLE rowmarks_part2 PARTITION OF rowmarks_part FOR VALUES FROM (10) TO (20);
++-- Row marks
++SELECT * FROM rowmarks FOR UPDATE;
++ a | b 
++---+---
++(0 rows)
++
++SELECT * FROM rowmarks_part FOR SHARE SKIP LOCKED;
++ a | b 
++---+---
++(0 rows)
++
++UPDATE rowmarks SET b = p.b FROM rowmarks_part p WHERE p.a = rowmarks.a;
++DELETE FROM rowmarks USING rowmarks_part p WHERE p.a = rowmarks.a;
++MERGE INTO rowmarks USING rowmarks_part p ON p.a = rowmarks.a
++  WHEN MATCHED THEN DELETE;
++-- Partition pruning at execution time
++SET plan_cache_mode = force_generic_plan;
++PREPARE rowmarks_prune (int) AS SELECT * FROM rowmarks_part WHERE a = $1;
++EXECUTE rowmarks_prune (1);
++ a | b 
++---+---
++(0 rows)
++
++DEALLOCATE rowmarks_prune;
++RESET plan_cache_mode;
++DROP TABLE rowmarks, rowmarks_part;
+diff --git a/jumblefuncs.c b/jumblefuncs.c
+index ed4f0ad..2dc47a6 100644
+--- a/jumblefuncs.c
++++ b/jumblefuncs.c
+@@ -557,6 +557,19 @@ JumbleNode(JumbleState *jstate, Node *node)
+ 			_jumbleList(jstate, expr);
+ 			break;
+ 
++			/*
++			 * These nodes are marked no_query_jumble in PostgreSQL, so there
++			 * are no generated functions for them, but plan nodes refer to
++			 * them.  The tag that was added above is enough: EXPLAIN shows
++			 * nothing of their contents, and statements that differ in their
++			 * locking clause have different query IDs.
++			 */
++		case T_PlanRowMark:
++#if PG_VERSION_NUM < 180000
++		case T_PartitionPruneInfo:
++#endif
++			break;
++
+ 		default:
+ 			/* Only a warning, since we can stumble along anyway */
+ 			elog(WARNING, "unrecognized node type: %d",
+diff --git a/sql/rowmarks.sql b/sql/rowmarks.sql
+new file mode 100644
+index 0000000..e0e07f4
+--- /dev/null
++++ b/sql/rowmarks.sql
+@@ -0,0 +1,26 @@
++--
++-- Nodes that only occur in plans must not cause warnings when calculating the
++-- plan ID
++--
++
++CREATE TABLE rowmarks (a int PRIMARY KEY, b int);
++CREATE TABLE rowmarks_part (a int, b int) PARTITION BY RANGE (a);
++CREATE TABLE rowmarks_part1 PARTITION OF rowmarks_part FOR VALUES FROM (0) TO (10);
++CREATE TABLE rowmarks_part2 PARTITION OF rowmarks_part FOR VALUES FROM (10) TO (20);
++
++-- Row marks
++SELECT * FROM rowmarks FOR UPDATE;
++SELECT * FROM rowmarks_part FOR SHARE SKIP LOCKED;
++UPDATE rowmarks SET b = p.b FROM rowmarks_part p WHERE p.a = rowmarks.a;
++DELETE FROM rowmarks USING rowmarks_part p WHERE p.a = rowmarks.a;
++MERGE INTO rowmarks USING rowmarks_part p ON p.a = rowmarks.a
++  WHEN MATCHED THEN DELETE;
++
++-- Partition pruning at execution time
++SET plan_cache_mode = force_generic_plan;
++PREPARE rowmarks_prune (int) AS SELECT * FROM rowmarks_part WHERE a = $1;
++EXECUTE rowmarks_prune (1);
++DEALLOCATE rowmarks_prune;
++RESET plan_cache_mode;
++
++DROP TABLE rowmarks, rowmarks_part;

@@ -17,7 +17,7 @@
 Summary:	Track per-plan call counts, execution times and EXPLAIN texts in Postgres
 Name:		%{sname}_%{pgmajorversion}
 Version:	2.1.1
-Release:	6PGDG%{?dist}
+Release:	7PGDG%{?dist}
 %if 0%{?pgminorversion:1}
 # pgminorversion is the PostgreSQL minor release that the build servers
 # build against (global/Makefile.global): require at least that one, at
@@ -32,6 +32,10 @@ Requires:	postgresql%{pgmajorversion}-libs%{?_isa} >= %{pgminorversion}
 License:	PostgreSQL
 URL:		https://github.com/pganalyze/%{sname}
 Source0:	https://github.com/pganalyze/%{sname}/archive/refs/tags/v%{version}.tar.gz
+# Not in upstream yet: no "unrecognized node type" warnings for row marks
+# and (on PostgreSQL 16 and 17) for partition pruning. Per
+# https://github.com/pganalyze/pg_stat_plans/issues/38
+Patch0:		%{sname}-%{version}-rowmarks.patch
 
 %if 0%{?suse_version} >= 1500
 BuildRequires:	libopenssl-3-devel
@@ -90,6 +94,7 @@ This packages provides JIT support for pg_stat_plans
 
 %prep
 %setup -q -n %{sname}-%{version}
+%patch -P 0 -p1
 
 %build
 PATH=%{pginstdir}/bin:$PATH %{__make} USE_PGXS=1 %{?_smp_mflags} %{with_llvm_arg}
@@ -108,9 +113,14 @@ PATH=%{pginstdir}/bin:$PATH %{__make} USE_PGXS=1 %{?_smp_mflags} %{with_llvm_arg
 
 %check
 %if %runselftest
-# The tests need pg_stat_plans in shared_preload_libraries
+# The tests need pg_stat_plans in shared_preload_libraries, and on
+# PostgreSQL 19+ also pg_plan_advice, for the plan_advice test
 %pgdg_check_init
+%if %{pgmajorversion} >= 19
+pgdg_check_start main "shared_preload_libraries = 'pg_stat_plans,pg_plan_advice'"
+%else
 pgdg_check_start main "shared_preload_libraries = 'pg_stat_plans'"
+%endif
 pgdg_installcheck %{with_llvm_arg}
 %endif
 
@@ -132,6 +142,14 @@ pgdg_installcheck %{with_llvm_arg}
 %endif
 
 %changelog
+* Fri Jan 1 2027 Devrim Gunduz <devrim@gunduz.org> - 2.1.1-7PGDG
+- Add a patch to fix "unrecognized node type" warnings, which flooded the
+  log on servers that run SELECT ... FOR UPDATE, UPDATE ... FROM,
+  DELETE ... USING or MERGE. Per
+  https://github.com/pganalyze/pg_stat_plans/issues/38
+- Preload pg_plan_advice in %%check on PostgreSQL 19+, as the plan_advice
+  test needs it.
+
 * Sun Dec 27 2026 Devrim Gunduz <devrim@gunduz.org> - 2.1.1-6PGDG
 - Build with LLVM 21 on SLES 16.1. SLES 16.0 still uses LLVM 19. Per
   https://github.com/pgdg-packaging/pgdg-rpms/issues/979
